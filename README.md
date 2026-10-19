@@ -1,2 +1,2 @@
 # csai-project
-Algroithyms, Data Structure and Connectionist AI
+Algroithms, Data Structure and Connectionist AI
