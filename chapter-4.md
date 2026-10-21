@@ -28,12 +28,12 @@ flowchart TD
     TM -->|"generate new state s'"| GT
     TM -->|"compute cost(s,a,s')"| AC
     GT -->|"not goal continue"| ACT
-    GT -->|"goal: solution found"| DONE
+    GT -->|"goal solution found"| DONE
 
     classDef core fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
     classDef elem fill:#f0fdf4,stroke:#15803d,color:#14532d
     classDef result fill:#fef9c3,stroke:#a16207,color:#713f12
 '''
-Chapter 4.1 : https://inst.eecs.berkeley.edu/~cs188/textbook/search/state.html
+ Chapter 4.1 : https://inst.eecs.berkeley.edu/~cs188/textbook/search/state.html
 
     
