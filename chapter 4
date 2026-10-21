@@ -1,1 +1,9 @@
+Chapter 4 : Searching and Planning
+State Spaces and Search Problem, Traversals, Breath First Search and Depth First Search
 
+Chpater 4.1 : State Spaces and Search Problem
+In order to create a rational planning agent, we need a way to mathematically express the given environment in which the agent will exist. 
+To do this, we must formally express a search problem -- given our agent’s current state.
+
+
+    
