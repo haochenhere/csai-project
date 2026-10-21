@@ -59,9 +59,7 @@ An application accepts input, processes it, and produces output. The operating s
 
 **Goal: distinguish an algorithm from a program, and describe success before building.**
 
-### 1.3 Define and test the requirement
-
-A **requirement** describes expected behaviour or a constraint. Example: “When room availability is unknown, ask for its status rather than assuming it is open.” A test gives specific inputs and the expect### 1.3 A plan and its implementation
+## 1.3 A plan and its implementation
 
 An **algorithm** is a clear plan. A **program** implements it in a programming language. “Collect needs, check facts, suggest a room” describes steps; code implements them.
 
@@ -72,24 +70,14 @@ An **algorithm** is a clear plan. A **program** implements it in a programming l
 | Implement | Express the design in code. |
 | Test and improve | Compare expected and actual results, then revise. |
 
-**Worked plan / A very small adviser**
-
-```text
-Input: needs_quiet, room_A_open
-If needs_quiet AND room_A_open:
-    display "Check quiet room A"
-Otherwise:
-    display "More information or another room needed"
-```
-ed result.
-
-| Need | Design choice | Concrete check |
-| --- | --- | --- |
-| Avoid missing information | Validate required inputs | Unknown status → ask |
-| Keep reasoning inspectable | Record rules used | Show rule IDs in explanation |
-| Allow corrections | Edit facts, then recompute | Changed status → rerun |
-
 **Software meets symbolic AI.** Symbolic AI represents knowledge explicitly and reasons over it. An if-statement alone does not automatically make an application AI.
+
+
+
+### 1.4 Define and test the requirement
+
+A **requirement** describes expected behaviour or a constraint. Example: “When room availability is unknown, ask for its status rather than assuming it is open.” A test gives specific inputs and the expect###  
+ 
 ### Activity 1: Design an app on paper
 
 Sketch a study-space adviser screen. Label two inputs and one output. Write a requirement for missing room-status information. Invent a test: give the input values and predict the exact message or action. Explain your design aloud.
