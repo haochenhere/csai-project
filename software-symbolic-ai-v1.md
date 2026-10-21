@@ -1,4 +1,12 @@
  # Software + Symbolic AI
+Version 1.0 - substantive Markdown learning module
+
+**Audience:** beginners who can follow ordinary IF/THEN instructions. No programming language is required. A **Boolean** value means true or false. **Pseudocode** is a readable plan for a program, rather than code in one particular language.
+
+**Topic in one sentence:** software is the program and supporting instructions/data used to perform a task; symbolic AI represents knowledge explicitly and reasons over that representation.
+
+**Status:** AI-assisted draft for the project team to review, personalise, and be ready to explain. The content checks are recorded separately; the required review by another team member is still pending. The package addresses the visible C and D instructions in the supplied screenshots, not any assignment sections that were not shown.
+ 
  ## Learning outcomes
 O
 By the end, a learner should be able to:
