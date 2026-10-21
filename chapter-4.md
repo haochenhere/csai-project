@@ -23,10 +23,10 @@ flowchart TD
     SP --> START
     SP --> GT
 
-    START -->|"current state"| ACT
-    ACT -->|"pick one action"| TM
-    TM -->|"generate new state'"| GT
-    TM -->|"compute cost"| AC
+    START -->|"current state s"| ACT
+    ACT -->|"pick one action a"| TM
+    TM -->|"generate new state s'"| GT
+    TM -->|"compute cost(s,a,s')"| AC
     GT -->|"not goal: continue"| ACT
     GT -->|"goal: solution found"| DONE
 
