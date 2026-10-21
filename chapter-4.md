@@ -27,7 +27,7 @@ flowchart TD
     ACT -->|"pick one action a"| TM
     TM -->|"generate new state s'"| GT
     TM -->|"compute cost(s,a,s')"| AC
-    GT -->|"not goal: continue"| ACT
+    GT -->|"not goal continue"| ACT
     GT -->|"goal: solution found"| DONE
 
     classDef core fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
