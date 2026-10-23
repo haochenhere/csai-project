@@ -38,7 +38,15 @@ quiet, solo, open
 3. Check R2. Both `suitable` and `open` are now known, so add `recommend`.
 4. Check whether anything else can be added. No new conclusion remains in this two-rule example, so stop.
 
-![Forward reasoning from quiet, solo, and open through R1 to suitable and R2 to recommend.](assets/forward-chain.png)
+```mermaid
+flowchart TD
+    quiet["Known: quiet"] --> r1["R1: quiet AND solo imply suitable"]
+    solo["Known: solo"] --> r1
+    r1 --> suitable["Derived: suitable"]
+    suitable --> r2["R2: suitable AND open imply recommend"]
+    openRoom["Known: open"] --> r2
+    r2 --> result["Derived: recommend"]
+```
 
 | Step | Rule checked | Conditions established? | New fact | Why? |
 | --- | --- | --- | --- | --- |
@@ -72,7 +80,15 @@ In this lesson, **unknown** means that the knowledge base does not establish the
 4. Check whether `quiet` and `solo` are input facts. If they are, R1 supports `suitable`.
 5. Check `open`. If it is supplied, R2 supports the main goal. If it is missing, obtain that information or report the proof gap.
 
-![Backward proof tree: recommend requires suitable and open; suitable requires quiet and solo.](assets/backward-chain.png)
+```mermaid
+flowchart TD
+    goal["Goal: recommend"] --> r2["Use R2: establish BOTH conditions"]
+    r2 --> suitable["Subgoal: suitable"]
+    r2 --> openRoom["Subgoal: open; check fact or ask"]
+    suitable --> r1["Use R1: establish BOTH conditions"]
+    r1 --> quiet["Check fact: quiet"]
+    r1 --> solo["Check fact: solo"]
+```
 
 Forward and backward chaining describe different directions of reasoning, not different meanings of these two rules. Backward reasoning is useful when one particular question is the focus. [R5]
 
