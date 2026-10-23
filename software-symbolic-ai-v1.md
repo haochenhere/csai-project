@@ -101,7 +101,7 @@ Attempt these before reading the answer key. Give reasons where requested.
 3. Name one input, one processing step, and one output for the adviser.
 4. Write an expected result for a test in which room availability is unknown. Why should you decide it before running the program?
 
-**Concept sources:** [R1][R1], [R2][R2]. The learner/room examples and diagrams are original teaching models.
+**Concept sources:** [R1], [R2]. The learner/room examples and diagrams are original teaching models.
 
 
 
