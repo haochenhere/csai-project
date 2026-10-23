@@ -50,9 +50,19 @@ All learner facts and room names below are fictional. A recommendation means “
 
 **Software** includes programs and supporting instructions and data. **Hardware** is the physical equipment that executes instructions. A study-space adviser is software; the phone running it is hardware.
 
-![Application software uses system-software support and physical hardware.](assets/software-layers.png)
+```mermaid
+flowchart TD
+    app["Application software: browser, game, adviser"]
+    system["System software: operating system and device support"]
+    hardware["Hardware: processor, memory, storage, devices"]
+    app -->|uses support from| system
+    system -->|manages and uses| hardware
+```
+
+Application software uses system-software support and physical hardware.
 
 *Figure: Application software uses system-software support and physical hardware. Original diagram.*
+
 ### 1.2 Inputs become useful outputs
 
 An application accepts input, processes it, and produces output. The operating system supports tasks such as managing files, memory, and devices. Keeping these roles separate makes a system easier to describe.
