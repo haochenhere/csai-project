@@ -27,6 +27,8 @@ flowchart LR
     course -->|taught in| room
 ```
 
+Mina is enrolled in AI101; AI101 is taught in room R2.
+
 *Figure: Mina is enrolled in AI101; AI101 is taught in room R2. Original diagram.*
 
 ### 2.3 Use a small knowledge base
