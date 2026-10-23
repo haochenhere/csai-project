@@ -23,7 +23,7 @@ R1: IF quiet AND solo THEN suitable
 R2: IF suitable AND open THEN recommend
 ```
 
-The general reasoning pattern is: if a rule's conditions are established, its conclusion may be added. For `A → B`, knowing A supports B. Knowing B alone does not establish A. [R3][R3] [R4][R4]
+The general reasoning pattern is: if a rule's conditions are established, its conclusion may be added. For `A → B`, knowing A supports B. Knowing B alone does not establish A. [R3] [R4]
 
 ### 3.2 Worked example: forward chaining
 
@@ -74,7 +74,7 @@ In this lesson, **unknown** means that the knowledge base does not establish the
 
 ![Backward proof tree: recommend requires suitable and open; suitable requires quiet and solo.](assets/backward-chain.png)
 
-Forward and backward chaining describe different directions of reasoning, not different meanings of these two rules. Backward reasoning is useful when one particular question is the focus. [R5][R5]
+Forward and backward chaining describe different directions of reasoning, not different meanings of these two rules. Backward reasoning is useful when one particular question is the focus. [R5]
 
 ### 3.5 Common mistakes and how to detect them
 
@@ -116,4 +116,4 @@ Attempt these before reading the answer key. Give reasons where requested.
 3. If open is missing, which rule is blocked? Does this prove that the room is closed?
 4. What should a useful explanation record, and why does an explanation not by itself guarantee a true real-world conclusion?
 
-**Concept sources:** [R4][R4], [R5][R5]. The learner/room examples and diagrams are original teaching models.
+**Concept sources:** [R4], [R5]. The learner/room examples and diagrams are original teaching models.
