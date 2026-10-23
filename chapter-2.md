@@ -18,7 +18,14 @@ Symbolic AI represents relevant things, relationships, and rules explicitly, the
 
 A **fact** is a statement accepted for the current case. A **predicate** names a property or relationship. Enrolled(Mina, AI101) says that Mina is enrolled in AI101; argument order is part of its meaning.
 
-![Mina is enrolled in AI101; AI101 is taught in room R2.](assets/knowledge-relations.png)
+```mermaid
+flowchart LR
+    mina["Mina: learner"]
+    course["AI101: course"]
+    room["R2: room"]
+    mina -->|enrolled in| course
+    course -->|taught in| room
+```
 
 *Figure: Mina is enrolled in AI101; AI101 is taught in room R2. Original diagram.*
 
