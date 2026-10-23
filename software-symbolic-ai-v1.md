@@ -84,7 +84,7 @@ An **algorithm** is a clear plan. A **program** implements it in a programming l
 
 ### 1.4 Define and test the requirement
 
-A **requirement** describes expected behaviour or a constraint. Example: “When room availability is unknown, ask for its status rather than assuming it is open.” A test gives specific inputs and the expect###  
+A **requirement** describes expected behaviour or a constraint. Example: “When room availability is unknown, ask for its status rather than assuming it is open.” A test gives specific inputs and the expected result.  
  
 ### Activity 1: Design an app on paper
 
