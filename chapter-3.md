@@ -115,4 +115,4 @@ Attempt these before reading the answer key. Give reasons where requested.
 3. If open is missing, which rule is blocked? Does this prove that the room is closed?
 4. What should a useful explanation record, and why does an explanation not by itself guarantee a true real-world conclusion?
 
-**Concept sources:** [R4][R4], [R5][R5]. The learner/room examples and diagrams are original teaching models.
+ 
