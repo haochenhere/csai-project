@@ -1,4 +1,9 @@
-
+# Chapter 1
+ **1. Brookshear, J. G., & Brylow, D. (2020). *Computer science: An overview* (13th ed.). Pearson.**
+|> **Used in 1.1, 1.2, 1.3**.|
+> 1.1: Distinction of hardware, system software, application software; layered computing system model.
+> 1.2: Difference between abstract algorithm and concrete implemented program; pseudocode concept.
+> 1.3: Input‑process‑output model, requirements, basic software‑testing ideas for simple programs.
 
 
 
