@@ -13,3 +13,26 @@ Symbolic AI represents relevant things, relationships, and rules explicitly, the
 | Represent | Reason | Explain |
 | --- | --- | --- |
 | Define symbols and facts. | Apply rules or search procedures. | Show the conclusion and its support. |
+
+### 2.2 Facts can describe relationships
+
+A **fact** is a statement accepted for the current case. A **predicate** names a property or relationship. Enrolled(Mina, AI101) says that Mina is enrolled in AI101; argument order is part of its meaning.
+
+```mermaid
+flowchart LR
+    mina["Mina: learner"]
+    course["AI101: course"]
+    room["R2: room"]
+    mina -->|enrolled in| course
+    course -->|taught in| room
+```
+
+Mina is enrolled in AI101; AI101 is taught in room R2.
+
+*Figure: Mina is enrolled in AI101; AI101 is taught in room R2. Original diagram.*
+
+### 2.3 Use a small knowledge base
+
+A **knowledge base** stores represented knowledge such as facts and rules. A rule with a variable can apply to several individuals: Enrolled(x, AI101) → CanReadNotes(x). With Mina’s enrolment fact, substitute Mina for x.
+
+**Goal: read Boolean conditions and avoid reversing an implication.**
