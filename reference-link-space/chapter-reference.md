@@ -24,17 +24,18 @@
 5. **University of Illinois Urbana-Champaign, CS225 — "BFS & DFS"**: the "wide before deep / deep before wide" intuition, the queue- and stack-based pseudocode, and BFS's use for shortest paths.
 6. **University of Washington, CSE332 / CSE373 — "Graph Traversals"**: BFS guarantees shortest paths, DFS tends to use less space, and both share the same worst-case runtime.
 
-# Chapter 5
- [^1]: Lucas, P. (n.d.). *Expert Systems*. Radboud University. This academic overview discusses expert-system architecture, the separation of the knowledge base from problem-solving methods, and explanation facilities.
+# Appendix A: References
+
+1: Lucas, P. (n.d.). *Expert Systems*. Radboud University. This academic overview discusses expert-system architecture, the separation of the knowledge base from problem-solving methods, and explanation facilities.
 
     https://www.cs.ru.nl/P.Lucas/eolss.pdf
 
-[^2]: NASA Johnson Space Center. (n.d.). *CLIPS: A Tool for Building Expert Systems*. CLIPS is a rule-based programming language designed for developing expert systems. Its official website provides programming guides and documentation.
+2: NASA Johnson Space Center. (n.d.). *CLIPS: A Tool for Building Expert Systems*. CLIPS is a rule-based programming language designed for developing expert systems. Its official website provides programming guides and documentation.
 
     https://www.clipsrules.net/
 
     Documentation: https://www.clipsrules.net/Documentation.html
 
-[^3]: National Institute of Standards and Technology (NIST). (1989). *Guide to Expert System Building Tools for Microcomputers*. NIST Special Publication 500-188. This publication discusses inference engines, production rules, and forward- and backward-chaining inference strategies.
+3: National Institute of Standards and Technology (NIST). (1989). *Guide to Expert System Building Tools for Microcomputers*. NIST Special Publication 500-188. This publication discusses inference engines, production rules, and forward- and backward-chaining inference strategies.
 
     https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-188.pdf
