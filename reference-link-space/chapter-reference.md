@@ -25,6 +25,16 @@
 6. **University of Washington, CSE332 / CSE373 — "Graph Traversals"**: BFS guarantees shortest paths, DFS tends to use less space, and both share the same worst-case runtime.
 
 # Chapter 5
-1. **R4.** UC Berkeley CS 188, *10.6 Forward Chaining*. Applying supported implication rules to add conclusions. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
+ [^1]: Lucas, P. (n.d.). *Expert Systems*. Radboud University. This academic overview discusses expert-system architecture, the separation of the knowledge base from problem-solving methods, and explanation facilities.
 
-2. **R7.** UC Berkeley CS 188, *10.1 A Knowledge Based Agent*. Knowledge bases and drawing conclusions from represented knowledge. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/knowledge.html
+    https://www.cs.ru.nl/P.Lucas/eolss.pdf
+
+[^2]: NASA Johnson Space Center. (n.d.). *CLIPS: A Tool for Building Expert Systems*. CLIPS is a rule-based programming language designed for developing expert systems. Its official website provides programming guides and documentation.
+
+    https://www.clipsrules.net/
+
+    Documentation: https://www.clipsrules.net/Documentation.html
+
+[^3]: National Institute of Standards and Technology (NIST). (1989). *Guide to Expert System Building Tools for Microcomputers*. NIST Special Publication 500-188. This publication discusses inference engines, production rules, and forward- and backward-chaining inference strategies.
+
+    https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-188.pdf
