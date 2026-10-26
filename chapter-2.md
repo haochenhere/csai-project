@@ -36,3 +36,5 @@ Mina is enrolled in AI101; AI101 is taught in room R2.
 A **knowledge base** stores represented knowledge such as facts and rules. A rule with a variable can apply to several individuals: Enrolled(x, AI101) → CanReadNotes(x). With Mina’s enrolment fact, substitute Mina for x.
 
 **Goal: read Boolean conditions and avoid reversing an implication.**
+
+**Concept sources:** [R3][R3], [R7][R7].
