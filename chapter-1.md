@@ -111,10 +111,7 @@ Attempt these before reading the answer key. Give reasons where requested.
 3. Name one input, one processing step, and one output for the adviser.
 4. Write an expected result for a test in which room availability is unknown. Why should you decide it before running the program?
 
-**Concept sources:**  
- - **R1.** Quiroz-Vázquez, Camilo. IBM Think, *What is software development?* Software types, user needs, development stages, and testing. https://www.ibm.com/think/topics/software-development
-- **R2.** Malan, David J. Harvard CS50x 2025, *Lecture 0*, sections on inputs/outputs, algorithms, pseudocode, and Boolean expressions. https://cs50.harvard.edu/x/2025/notes/0/
-
+**Concept sources:** [R1][R1], [R2][R2].
 
 
 
