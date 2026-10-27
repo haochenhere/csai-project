@@ -46,7 +46,7 @@
 6. **University of Washington, CSE332 / CSE373 — "Graph Traversals":** BFS guarantees shortest paths, DFS tends to use less space, and both share the same worst-case runtime.
 
 
-# Chapter 5: References
+# Chapter 5
 
 1. Lucas, P. (n.d.). *Expert Systems*. Radboud University. This academic overview discusses expert-system architecture, the separation of the knowledge base from problem-solving methods, and explanation facilities.
 
