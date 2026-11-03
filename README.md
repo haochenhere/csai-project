@@ -10,7 +10,7 @@ Repository URL: TODO — add the actual GitHub repository URL.
 
 - 陈奕凯 — CEO: team coordination and milestones. GitHub username: TANYIKAI-07
 - LIM HAO CHEN — CIO: research resources and repository organization. GitHub username: haochenhere
-- CHELIBONI SARASWATHIBAVANI SRIKAR — Content Lead: learning content and Chapter 2 drafting. GitHub username: Chheliboni-Srikar
+- CHELIBONI SARASWATHIBAVANI SRIKAR — Content Lead: learning content and Chapter 2 drafting. GitHub username: Cheliboni-Srikar
 - 乔尔 — Quality Lead: accuracy, clarity, and activity review. GitHub username: joelnkrumah-jn
 - 张朝瞳 — Video and Visual Design Lead: diagrams and presentation/video planning. GitHub username: EeXuannnnn
 
