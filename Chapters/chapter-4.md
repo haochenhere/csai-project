@@ -1,5 +1,10 @@
 ## Chapter 4 : Searching and Planning
-**Outcome:** State Spaces and Search Problem, Traversals, Breath First Search and Depth First Search
+
+Outcome: Distinguish exploration order from a returned path and check the preconditions of a simple plan.
+
+Vocabulary before you start. A state describes the relevant situation. A queue removes the earliest-added item first; a stack removes the latest-added item first. Recursion is a procedure calling itself on another instance. A precondition must hold before an action; an effect describes what the action changes.
+
+Goal: separate the order of exploration from the final solution path.
 
 ### Chapter 4.1 : State Spaces and Search Problem
 In order to create a rational planning agent, we need a way to mathematically express the given environment in which the agent will exist. 
