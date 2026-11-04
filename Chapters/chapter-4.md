@@ -15,20 +15,20 @@ A state describes the relevant situation. Actions lead to successor states. A go
 Directed graph: S to A and B; A to G; B to C; C to G.
 
 *Figure: Directed graph: S to A and B; A to G; B to C; C to G. Original diagram.*
-### Chapter 4.2 : How Do Graph Traversals Work?
 
-A **graph traversal** is a procedure that, beginning from a designated start node, systematically visits every node that is reachable from it, **visiting each node exactly once**. The general framework is remarkably simple: it maintains a container (the *frontier*) of nodes that remain to be processed.
+### 4.2 Breadth-first search uses a queue
 
-```
-1. Place the start node into the frontier and mark it as visited.
-2. Repeat until the frontier is empty:
-      Remove a node v from the frontier.
-      Visit v.
-      Add every unvisited neighbour of v to the frontier.
-```
+BFS explores shallower possibilities first. Here, expand A before B when both are available, mark states when queued, and test the goal when removing a state. The returned path is S → A → G. Marking discovered states prevents repeated exploration when another route reaches the same state; on a graph with cycles, this also avoids repeatedly following the cycle.
 
-The single decisive design choice is the nature of this container: **using a queue (FIFO) yields BFS; using a stack (LIFO), or recursion, yields DFS.** The two algorithms are otherwise identical; they differ only in the order in which nodes are visited. *(Sources: Cornell CS2112 "Graph traversals"; Illinois CS225 "BFS & DFS".)*
+- Remove: S; Queue afterwards: [A, B]; Meaning: Discover the two next states.
+- Remove: A; Queue afterwards: [B, G]; Meaning: G is reached through A.
+- Remove: B; Queue afterwards: [G, C]; Meaning: C is reached through B.
+- Remove: G; Queue afterwards: Stop; Meaning: Return path S → A → G.
 
+
+Exploration order is not the plan. S, A, B, G is the removal order, but S → A → B → G is not a path in this diagram. Reconstruct the solution through the recorded parent links.
+
+Goal: connect a symbolic action description to a valid sequence of steps.
 ### Chapter 4.3 : Breadth-First Search (BFS)
 
 - **Container:** a FIFO queue — the node inserted first is the one visited first.
