@@ -8,7 +8,7 @@ Version 1.0 - substantive Markdown learning module
 **Status:** AI-assisted draft for the project team to review, personalise, and be ready to explain. The content checks are recorded separately; the required review by another team member is still pending. The package addresses the visible C and D instructions in the supplied screenshots, not any assignment sections that were not shown.
  
  ## Learning outcomes
-O
+
 By the end, a learner should be able to:
 
 1. Distinguish an application, system software, and hardware; specify an input, output, and test.
