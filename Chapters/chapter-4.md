@@ -1,55 +1,34 @@
 ## Chapter 4 : Searching and Planning
-**Outcome:** State Spaces and Search Problem, Traversals, Breath First Search and Depth First Search
 
-### Chapter 4.1 : State Spaces and Search Problem
-In order to create a rational planning agent, we need a way to mathematically express the given environment in which the agent will exist. 
-To do this, we must formally express a search problem -- given our agent’s current state.
+Outcome: Distinguish exploration order from a returned path and check the preconditions of a simple plan.
 
-[Search Problem Diagram Source](./assets/search-problem-diagram.md)
-```mermaid
-flowchart TD
-    SP["**Search Problem**"]:::core
-    SS["State Space<br/>Set of all possible states<br/>in the world"]:::elem
-    ACT["Actions<br/>Set of actions available<br/>in each state"]:::elem
-    TM["Transition Model<br/>Returns the next state given<br/>a state and an action"]:::elem
-    AC["Action Cost<br/>Cost incurred when moving<br/>from one state to another"]:::elem
-    START["Start State<br/>State where the agent<br/>initially exists"]:::elem
-    GT["Goal Test<br/>Function that takes a state<br/>and returns true if it is a goal"]:::elem
-    DONE["Solution Path"]:::result
+Vocabulary before you start. A state describes the relevant situation. A queue removes the earliest-added item first; a stack removes the latest-added item first. Recursion is a procedure calling itself on another instance. A precondition must hold before an action; an effect describes what the action changes.
 
-    SP --> SS
-    SP --> ACT
-    SP --> TM
-    SP --> AC
-    SP --> START
-    SP --> GT
+Goal: separate the order of exploration from the final solution path.
 
-    START -->|"current state s"| ACT
-    ACT -->|"pick one action a"| TM
-    TM -->|"generate new state s'"| GT
-    TM -->|"compute cost(s,a,s')"| AC
-    GT -->|"not goal continue"| ACT
-    GT -->|"goal solution found"| DONE
+### 4.1 Represent a search problem
 
-    classDef core fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
-    classDef elem fill:#f0fdf4,stroke:#15803d,color:#14532d
-    classDef result fill:#fef9c3,stroke:#a16207,color:#713f12
-```
+A state describes the relevant situation. Actions lead to successor states. A goal test says whether the target has been reached. The frontier is the collection of states or partial paths still waiting to be explored.
 
-### Chapter 4.2 : How Do Graph Traversals Work?
+![Directed edges: S to A and B; A to G; B to C; C to G. S is the start and G the goal.](../assets/state-search.png)
 
-A **graph traversal** is a procedure that, beginning from a designated start node, systematically visits every node that is reachable from it, **visiting each node exactly once**. The general framework is remarkably simple: it maintains a container (the *frontier*) of nodes that remain to be processed.
+Directed graph: S to A and B; A to G; B to C; C to G.
 
-```
-1. Place the start node into the frontier and mark it as visited.
-2. Repeat until the frontier is empty:
-      Remove a node v from the frontier.
-      Visit v.
-      Add every unvisited neighbour of v to the frontier.
-```
+*Figure: Directed graph: S to A and B; A to G; B to C; C to G. Original diagram.*
 
-The single decisive design choice is the nature of this container: **using a queue (FIFO) yields BFS; using a stack (LIFO), or recursion, yields DFS.** The two algorithms are otherwise identical; they differ only in the order in which nodes are visited. *(Sources: Cornell CS2112 "Graph traversals"; Illinois CS225 "BFS & DFS".)*
+### 4.2 Breadth-first search uses a queue
 
+BFS explores shallower possibilities first. Here, expand A before B when both are available, mark states when queued, and test the goal when removing a state. The returned path is S → A → G. Marking discovered states prevents repeated exploration when another route reaches the same state; on a graph with cycles, this also avoids repeatedly following the cycle.
+
+- Remove: S; Queue afterwards: [A, B]; Meaning: Discover the two next states.
+- Remove: A; Queue afterwards: [B, G]; Meaning: G is reached through A.
+- Remove: B; Queue afterwards: [G, C]; Meaning: C is reached through B.
+- Remove: G; Queue afterwards: Stop; Meaning: Return path S → A → G.
+
+
+Exploration order is not the plan. S, A, B, G is the removal order, but S → A → B → G is not a path in this diagram. Reconstruct the solution through the recorded parent links.
+
+Goal: connect a symbolic action description to a valid sequence of steps.
 ### Chapter 4.3 : Breadth-First Search (BFS)
 
 - **Container:** a FIFO queue — the node inserted first is the one visited first.
