@@ -1,113 +1,94 @@
-# Chapter 5: Building a Small Expert System
+## Chapter 5: Build a small expert system
 
-An expert system applies represented domain knowledge to a bounded task. To understand how these systems work, we need to look at how their underlying architecture is structured, how they process rules, and how they handle missing information.[^1]
+Outcome: Separate general rules, case facts, and the inference engine in a small expert-system design.
 
----
+Vocabulary before you start. The user interface is the part a person interacts with. The knowledge base stores general represented knowledge; working memory stores current-case facts; the inference engine is the procedure applying the rules.
 
-## 1. The Core Architecture
+Goal: identify the pieces of a rule-based expert system.
 
-A classic rule-based expert system separates its components into distinct layers rather than mixing everything into a single script.[^1]
+### 5.1 Put domain knowledge in a usable form
 
-- **Knowledge Base:** Stores general, represented domain knowledge—such as rules, axioms, and hierarchies of relations.
+An expert system applies represented domain knowledge to a bounded task. A classic rule-based design separates general rules, current-case facts, and a reasoning procedure. Our study-space adviser is a simplified learning example, not a substitute for a complete room-booking service.
 
-- **Working Memory:** Stores current-case facts for a specific session.
+![General rules and current-case facts feed the inference engine; it produces a conclusion and explanation.](../assets/expert-system.png)
 
-- **Inference Engine:** The procedure or reasoning core that applies the rules to the working memory.
+A knowledge base and current facts feed an inference engine, which returns a conclusion and explanation.
 
-- **User Interface:** The mechanism through which a person interacts with the system, collecting user needs and feeding facts into working memory.
+*Figure: A knowledge base and current facts feed an inference engine, which returns a conclusion and explanation. Original diagram.*
 
-Separating knowledge and reasoning makes inspection much easier. For example, changing a room rule in the knowledge base does not require redesigning the user interface. This separation also allows the same inference engine to be reused with different knowledge bases.[^1][^2] However, changes to rules still require rigorous testing.
+### 5.2 Make the interface gather the right facts
 
----
+A user interface collects the learner’s needs and obtains room information. Working memory holds those current-case facts. The inference engine matches them against rules in the knowledge base and records conclusions.
 
-## 2. A Concrete Rule-Based Example: The Study-Space Adviser
+### 5.3 Keep updating the knowledge
 
-To see how an inference engine chains logic together, let's look at a simplified study-space adviser.
+Rules might come from policy documents or people who understand the domain. Check their meaning with examples. Room facts can become stale; a clear explanation should reveal which facts were used and when they were obtained.
 
-Suppose our working memory contains five initial case facts:
+Useful separation. Changing a room rule need not mean redesigning the user interface. Separating knowledge and reasoning makes inspection easier, but changes still need tests.
 
-- `quiet` (learner need)
-- `power` (learner need)
-- `open_A` (room property)
-- `quiet_A` (room property)
-- `power_A` (room property)
+Goal: connect collected inputs, a rule chain, and an explainable result.
 
-*(Note on naming: `quiet` and `power` represent learner needs, while `quiet_A` and `power_A` represent specific room properties. Never substitute one for the other.)*
+Case facts: `quiet`, `power`, `open_A`, `quiet_A`, `power_A`.
 
-### The Rules
+The two rules / Positive conditions only
 
-- **R1:** `quiet AND power -> needs_quiet_power`
-- **R2:** `needs_quiet_power AND open_A AND quiet_A AND power_A -> recommend_A`
+```text
+R4: quiet AND power -> needs_quiet_power
+R5: needs_quiet_power AND open_A AND quiet_A
+    AND power_A -> recommend_A
+```
 
-### Step-by-Step Evaluation
+- What does R4 add? needs_quiet_power
+- What does R5 add? recommend_A
+- Why recommend A? A meets the known requirements.
 
-1. **Executing R1:** The engine evaluates the first rule. Because both `quiet` and `power` are present in working memory, R1 fires and adds the intermediate fact `needs_quiet_power`.
 
-2. **Executing R2:** With `needs_quiet_power` now established alongside `open_A`, `quiet_A`, and `power_A`, R2 fires, leading to the final conclusion: `recommend_A`.
+### 5.4 Repeat until no new fact is added
 
-3. **The Explanation:** Why was room A recommended? Because room A meets all the known requirements established by the rules and case facts.
+A simple engine scans the rules, adds supported conclusions, and repeats if anything new appeared. Store facts as a set (a collection without duplicates) and record each derivation. For these positive rules over finitely many possible facts, ignoring duplicate conclusions allows the process to stop.
 
-This process illustrates **forward chaining**: the inference engine begins with known facts, applies rules whose conditions are satisfied, and derives additional facts until it reaches a conclusion or can derive nothing further.[^2][^3]
+### 5.5 Handle gaps instead of guessing
 
----
+If open_A is not known, R4 can still fire but R5 cannot. Ask for A’s status. If two rooms qualify, a separate policy can rank candidates or show both; the rules have not automatically chosen a unique winner.
 
-## 3. The Execution Loop & Handling Knowledge Gaps
+Naming matters. quiet and power are learner needs; quiet_A and power_A are room properties. Never substitute one for the other.
 
-### Repeating Until No New Fact Is Added
+### Optional demonstration: run the same rules
 
-A simple forward-chaining engine scans the rules, adds supported conclusions, and repeats the loop if any new fact appeared during the previous pass. To keep things efficient, store facts as a set (a collection without duplicates) and record each derivation.
+If you have Python 3 installed, run this command from the repository folder:
 
-For positive rules over a finite set of facts, ignoring duplicate conclusions ensures the process eventually stops, provided that rule evaluation and fact insertion are implemented correctly.[^3]
+```bash
+python3 examples/study_space_adviser.py
+```
 
-### Handling Gaps Instead of Guessing
+The [example source](../examples/study_space_adviser.py) runs four labelled cases: all facts, missing availability, known closed, and contradictory status. It prints which rules fired and why. No packages or network connection are needed. A new call starts with fresh case facts, so old conclusions do not leak into another case.
 
-What happens if there is a knowledge gap—for instance, if `open_A` is not known?
+Expected full-case trace: `R4` derives `needs_quiet_power`; `R5` derives `recommend_A`. When `open_A` is unknown, the program asks for status. When `closed_A` is known, it reports the room as closed. The invalid combination `open_A` plus `closed_A` is rejected before reasoning. These are policies of our teaching example, not automatic properties of every symbolic AI system.
 
-- R1 can still fire because its inputs (`quiet` and `power`) are present.
-- R2 cannot fire because a required input (`open_A`) is missing.
+### Activity 5: Build the adviser with cards
 
-Instead of guessing or hallucinating an answer, the system must recognize the gap and prompt the user with a targeted question (e.g., *"Is room A open?"*).
+Make five fact cards: quiet, power, open_A, quiet_A, power_A. Write R4 and R5 from this chapter on separate cards. Apply them and draw the explanation chain. Remove open_A and rerun from the original remaining inputs. Write the next question the app should ask.
 
-Furthermore, if two different rooms qualify based on the rules, the rules alone do not automatically choose a unique winner. In that scenario, a separate ranking policy or tie-breaker is needed.
+Expected outcome: All five inputs support R4 then R5. Without open_A, only needs_quiet_power is added. Ask “Is room A open?” Recompute from current inputs rather than retaining an outdated recommendation.
 
-Recompute from current inputs rather than retaining outdated recommendations, especially since facts like room availability can become stale over time. A clear explanation mechanism should always reveal which facts were used and when they were obtained.[^1][^2]
+### Chapter 5 quiz
 
----
+Attempt these before opening the answers below. Give reasons where requested.
 
-## 4. Practical Application: "The Logic Forge" Interactive App
+1. What is the difference between the knowledge base, working memory, and inference engine?
+2. With the five shown input facts, which intermediate fact and final recommendation are derived?
+3. If open_A is absent, what can R4 still derive, and why can R5 not produce recommend_A?
+4. Why should an engine avoid repeatedly adding an already-known fact? What extra policy is needed if several rooms qualify?
 
-To demonstrate these concepts hands-on, developers can build a visual, browser-based app called **The Logic Forge**.
+Concept sources: [Source 7][Source7], [Source 4][Source4], [Source 10][Source10]. The learner/room examples and diagrams are original teaching models.
 
-### What the App Does
 
-The Logic Forge is a drag-and-drop sandbox designed to show that an inference engine is entirely **domain-agnostic**—meaning the core logic processor remains identical regardless of the topic.
+<details>
+<summary>Reveal quiz answers</summary>
 
-This design follows the separation between general reasoning mechanisms and domain-specific knowledge found in rule-based expert-system architectures.[^1][^2]
+1. The knowledge base holds general knowledge such as rules; working memory holds case facts; the engine applies the rules.
+2. R4 derives needs_quiet_power. With all A properties established, R5 derives recommend_A.
+3. R4 derives needs_quiet_power. R5 lacks its required open_A condition, so its conclusion is unsupported.
+4. Duplicate handling avoids useless repeated work. Ranking or presenting multiple candidates needs an explicit selection policy.
 
-### App Features
-
-- **Theme Selector (Skin Swap):** Users can switch between different knowledge pack themes (such as a Fantasy setting with dragons and castles, a Cyberpunk setting with servers and firewalls, or a School Cafeteria setting with lines and pizza).
-
-- **The Visual Workbench:** Users drag and drop fact nodes (e.g., working memory inputs) onto a canvas and wire them together using logical relationship icons like `AND`, `OR`, and `IMPLIES` arrows.
-
-- **The Engine Test:** Clicking "Run Inference Engine" triggers a forward-chaining loop that visually animates the rule evaluation—pulsing wires as facts derive new conclusions.
-
-- **The Domain-Agnostic Reveal:** With a single click, users can swap the visual skin of the entire flowchart to a completely different theme while keeping the underlying node IDs and wires identical. The engine evaluates successfully under the new domain, proving that the reasoning core does not care about the topic it is processing.
-
----
-
-# Appendix A: References
-
-[^1]: Lucas, P. (n.d.). *Expert Systems*. Radboud University. This academic overview discusses expert-system architecture, the separation of the knowledge base from problem-solving methods, and explanation facilities.
-
-    https://www.cs.ru.nl/P.Lucas/eolss.pdf
-
-[^2]: NASA Johnson Space Center. (n.d.). *CLIPS: A Tool for Building Expert Systems*. CLIPS is a rule-based programming language designed for developing expert systems. Its official website provides programming guides and documentation.
-
-    https://www.clipsrules.net/
-
-    Documentation: https://www.clipsrules.net/Documentation.html
-
-[^3]: National Institute of Standards and Technology (NIST). (1989). *Guide to Expert System Building Tools for Microcomputers*. NIST Special Publication 500-188. This publication discusses inference engines, production rules, and forward- and backward-chaining inference strategies.
-
-    https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-188.pdf
+</details>
