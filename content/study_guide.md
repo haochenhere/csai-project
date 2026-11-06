@@ -337,3 +337,293 @@ Concept sources: [Source 4][Source4], [Source 5][Source5]. The learner/room exam
 4. Record rules used and their supporting facts. A valid trace can still depend on false or outdated premises.
 
 </details>
+
+
+## Chapter 4 : Searching and Planning
+
+Outcome: Distinguish exploration order from a returned path and check the preconditions of a simple plan.
+
+Vocabulary before you start. A state describes the relevant situation. A queue removes the earliest-added item first; a stack removes the latest-added item first. Recursion is a procedure calling itself on another instance. A precondition must hold before an action; an effect describes what the action changes.
+
+Goal: separate the order of exploration from the final solution path.
+
+### 4.1 Represent a search problem
+
+A state describes the relevant situation. Actions lead to successor states. A goal test says whether the target has been reached. The frontier is the collection of states or partial paths still waiting to be explored.
+
+![Directed edges: S to A and B; A to G; B to C; C to G. S is the start and G the goal.](../assets/state-search.png)
+
+Directed graph: S to A and B; A to G; B to C; C to G.
+
+*Figure: Directed graph: S to A and B; A to G; B to C; C to G. Original diagram.*
+
+### 4.2 Breadth-first search uses a queue
+
+BFS explores shallower possibilities first. Here, expand A before B when both are available, mark states when queued, and test the goal when removing a state. The returned path is S → A → G. Marking discovered states prevents repeated exploration when another route reaches the same state; on a graph with cycles, this also avoids repeatedly following the cycle.
+
+- Remove: S; Queue afterwards: [A, B]; Meaning: Discover the two next states.
+- Remove: A; Queue afterwards: [B, G]; Meaning: G is reached through A.
+- Remove: B; Queue afterwards: [G, C]; Meaning: C is reached through B.
+- Remove: G; Queue afterwards: Stop; Meaning: Return path S → A → G.
+
+
+Exploration order is not the plan. S, A, B, G is the removal order, but S → A → B → G is not a path in this diagram. Reconstruct the solution through the recorded parent links.
+
+Goal: connect a symbolic action description to a valid sequence of steps.
+### Chapter 4.3 : Breadth-First Search (BFS)
+
+- **Container:** a FIFO queue — the node inserted first is the one visited first.
+- **Effect:** nodes are visited **in order of increasing distance from the start**, expanding one "layer" (all nodes at the same distance) before the next — like ripples spreading outward on water.
+- On the example graph (A→B, A→D, A→E, B→C), BFS from A visits nodes in the order **A → B → D → E → C** (level 0: A; level 1: B, D, E; level 2: C).
+- **Principal use:** finding the **shortest path (fewest steps) on unweighted graphs**, because the first time a target node is reached is necessarily via a shortest route. Its memory requirement can be large when a single level contains many nodes.
+
+### Chapter 4.4 Depth-First Search (DFS)
+
+- **Container:** a LIFO stack, or equivalently recursion (the call stack).
+- **Effect:** the algorithm **follows a single path as deeply as possible until a dead end, then backtracks** to explore the remaining branches — like walking a maze by always going forward until blocked, then retreating to try another route.
+- On the same graph, DFS from A visits nodes in the order **A → B → C → D → E** (descending A→B→C, then backtracking to visit D and E).
+- **Principal use:** cycle detection, topological sort, connected components, and path-existence checks. On graphs that are deep and narrow, it typically uses less memory than BFS.
+
+### Summary Comparison
+
+
+| Aspect | BFS | DFS |
+| --- | --- | --- |
+| Core structure | Queue (FIFO) | Stack / recursion (LIFO) |
+| Strategy | Layer by layer, near before far | Deep first, then backtrack |
+| Best suited for | Shortest path on unweighted graphs | Cycle detection, topological sort, components |
+| Time complexity | O(V + E) | O(V + E) — identical |
+| Memory | Can be large (many nodes per level) | Often smaller on deep, narrow graphs |
+
+### Sources (trusted, publicly available)
+
+1. **Chapter 4.1** : https://inst.eecs.berkeley.edu/~cs188/textbook/search/state.html
+2. **Chapter 4.2** : https://www.youtube.com/watch?v=pcKY4hjDrxk
+3. **General Understanding of BFS and DFS** : https://www.puppygraph.com/blog/breadth-first-search
+4. **Cornell University, CS2112 — "Graph traversals"**: the traversal framework, the BFS queue trace (`A B D E C`), the DFS stack trace, the O(V + E) analysis, and the note that DFS often requires less space.
+5. **University of Illinois Urbana-Champaign, CS225 — "BFS & DFS"**: the "wide before deep / deep before wide" intuition, the queue- and stack-based pseudocode, and BFS's use for shortest paths.
+6. **University of Washington, CSE332 / CSE373 — "Graph Traversals"**: BFS guarantees shortest paths, DFS tends to use less space, and both share the same worst-case runtime.
+
+## Chapter 5: Build a small expert system
+
+Outcome: Separate general rules, case facts, and the inference engine in a small expert-system design.
+
+Vocabulary before you start. The user interface is the part a person interacts with. The knowledge base stores general represented knowledge; working memory stores current-case facts; the inference engine is the procedure applying the rules.
+
+Goal: identify the pieces of a rule-based expert system.
+
+### 5.1 Put domain knowledge in a usable form
+
+An expert system applies represented domain knowledge to a bounded task. A classic rule-based design separates general rules, current-case facts, and a reasoning procedure. Our study-space adviser is a simplified learning example, not a substitute for a complete room-booking service.
+
+![General rules and current-case facts feed the inference engine; it produces a conclusion and explanation.](../assets/expert-system.png)
+
+A knowledge base and current facts feed an inference engine, which returns a conclusion and explanation.
+
+*Figure: A knowledge base and current facts feed an inference engine, which returns a conclusion and explanation. Original diagram.*
+
+### 5.2 Make the interface gather the right facts
+
+A user interface collects the learner’s needs and obtains room information. Working memory holds those current-case facts. The inference engine matches them against rules in the knowledge base and records conclusions.
+
+### 5.3 Keep updating the knowledge
+
+Rules might come from policy documents or people who understand the domain. Check their meaning with examples. Room facts can become stale; a clear explanation should reveal which facts were used and when they were obtained.
+
+Useful separation. Changing a room rule need not mean redesigning the user interface. Separating knowledge and reasoning makes inspection easier, but changes still need tests.
+
+Goal: connect collected inputs, a rule chain, and an explainable result.
+
+Case facts: `quiet`, `power`, `open_A`, `quiet_A`, `power_A`.
+
+The two rules / Positive conditions only
+
+```text
+R4: quiet AND power -> needs_quiet_power
+R5: needs_quiet_power AND open_A AND quiet_A
+    AND power_A -> recommend_A
+```
+
+- What does R4 add? needs_quiet_power
+- What does R5 add? recommend_A
+- Why recommend A? A meets the known requirements.
+
+
+### 5.4 Repeat until no new fact is added
+
+A simple engine scans the rules, adds supported conclusions, and repeats if anything new appeared. Store facts as a set (a collection without duplicates) and record each derivation. For these positive rules over finitely many possible facts, ignoring duplicate conclusions allows the process to stop.
+
+### 5.5 Handle gaps instead of guessing
+
+If open_A is not known, R4 can still fire but R5 cannot. Ask for A’s status. If two rooms qualify, a separate policy can rank candidates or show both; the rules have not automatically chosen a unique winner.
+
+Naming matters. quiet and power are learner needs; quiet_A and power_A are room properties. Never substitute one for the other.
+
+### Optional demonstration: run the same rules
+
+If you have Python 3 installed, run this command from the repository folder:
+
+```bash
+python3 examples/study_space_adviser.py
+```
+
+The [example source](../examples/study_space_adviser.py) runs four labelled cases: all facts, missing availability, known closed, and contradictory status. It prints which rules fired and why. No packages or network connection are needed. A new call starts with fresh case facts, so old conclusions do not leak into another case.
+
+Expected full-case trace: `R4` derives `needs_quiet_power`; `R5` derives `recommend_A`. When `open_A` is unknown, the program asks for status. When `closed_A` is known, it reports the room as closed. The invalid combination `open_A` plus `closed_A` is rejected before reasoning. These are policies of our teaching example, not automatic properties of every symbolic AI system.
+
+### Activity 5: Build the adviser with cards
+
+Make five fact cards: quiet, power, open_A, quiet_A, power_A. Write R4 and R5 from this chapter on separate cards. Apply them and draw the explanation chain. Remove open_A and rerun from the original remaining inputs. Write the next question the app should ask.
+
+Expected outcome: All five inputs support R4 then R5. Without open_A, only needs_quiet_power is added. Ask “Is room A open?” Recompute from current inputs rather than retaining an outdated recommendation.
+
+### Chapter 5 quiz
+
+Attempt these before opening the answers below. Give reasons where requested.
+
+1. What is the difference between the knowledge base, working memory, and inference engine?
+2. With the five shown input facts, which intermediate fact and final recommendation are derived?
+3. If open_A is absent, what can R4 still derive, and why can R5 not produce recommend_A?
+4. Why should an engine avoid repeatedly adding an already-known fact? What extra policy is needed if several rooms qualify?
+
+Concept sources: [Source 7][Source7], [Source 4][Source4], [Source 10][Source10]. The learner/room examples and diagrams are original teaching models.
+
+
+<details>
+<summary>Reveal quiz answers</summary>
+
+1. The knowledge base holds general knowledge such as rules; working memory holds case facts; the engine applies the rules.
+2. R4 derives needs_quiet_power. With all A properties established, R5 derives recommend_A.
+3. R4 derives needs_quiet_power. R5 lacks its required open_A condition, so its conclusion is unsupported.
+4. Duplicate handling avoids useless repeated work. Ranking or presenting multiple candidates needs an explicit selection policy.
+
+</details>
+
+## Chapter 6: Test, explain, and improve
+
+Outcome: Design normal, missing-information, inconsistent-input, and update tests; explain the limits of a reasoning trace.
+
+Vocabulary before you start. A test case specifies starting inputs and an expected result. An explanation trace records the supporting facts and reasoning steps; coverage describes which situations the model or tests address.
+
+Goal: compare actual results with expectations and look for missing cases.
+
+### 6.1 Start with a concrete expected result
+
+A test specifies the initial facts, rules or policy, and expected output. Decide the expectation independently of the program’s output. Test rule logic as well as input validation and the displayed explanation.
+
+- All five case-study facts: Derive needs_quiet_power and recommend_A.
+- No open_A fact: Do not derive recommend_A through R5; ask for status.
+- Both open_A and closed_A: Flag the inconsistent input under our validation policy.
+- Replace open_A with closed_A: Recompute; do not retain the old R5 recommendation.
+
+
+### 6.2 Keep rules and inputs consistent
+
+Contradictory room-status inputs should be noticed rather than silently resolved. This adviser uses a validation rule that rejects “open” and “closed” together. If multiple valid recommendations remain, decide how to show or rank them.
+
+Save the case that exposed the bug. A regression test reruns a useful case after later changes. Example: when availability changes, confirm that a recommendation derived from old facts disappears after recomputation.
+
+Goal: explain where symbolic methods help, and what their explanations cannot guarantee.
+
+- Explicit rules are inspectable: Writing and maintaining enough rules takes effort.
+- Reasoning can show a clear trace: A clear trace can still use mistaken premises.
+- Domain constraints are expressible: Unrepresented situations may fall outside coverage.
+- Rules can be edited directly: Changes can interact with other rules unexpectedly.
+
+
+### 6.3 Symbols need a connection to the world
+
+A symbol such as quiet_A means little without a way to establish what counts as quiet and whether room A meets it now. Ambiguous meanings and stale facts can defeat a technically correct rule chain. The application should show missing support and accept corrections.
+
+- Specify: Write the expected result.; Run: Obtain the actual result.; Compare: Explain a match or investigate a difference.
+
+
+### 6.4 Symbolic and learned methods can cooperate
+
+A learned component is a model whose behaviour is fitted from data. As an original design extension, a symbolic component could check policy rules while a learned component estimates a property from data. These approaches are not mutually exclusive. If a sensor model estimates room noise, treat the estimate and its uncertainty appropriately rather than pretending it is an infallible logical fact.
+
+Final self-check. Can you state the software’s purpose, define its symbols, trace a rule, name a missing fact, and design a test that could reveal an error? If so, you can explain the core of this module.
+
+### Activity 6: Audit and improve the adviser
+
+Create four test cases: all facts present, one required fact missing, contradictory room status, and a changed status after an earlier recommendation. Write the expected result before tracing. Add one improvement, such as showing fact timestamps or asking a clearer question.
+
+Expected outcome: Expect a recommendation only with the required support. Ask on missing status; flag contradictory status; recompute after updates. An improvement is to show when each room fact was last checked.
+
+### Chapter 6 quiz
+
+Attempt these before opening the answers below. Give reasons where requested.
+
+1. For the case-study rules, what should happen when open_A is missing? How is this different from known closed_A?
+2. Under the stated validation policy, what should happen if both open_A and closed_A are supplied?
+3. Why does an explanation trace not guarantee that the suggested room is actually suitable now?
+4. Name one strength and one limitation of symbolic AI. Give one sensible role for a learned component alongside rules.
+
+Concept sources: [Source 1][Source1], [Source 7][Source7]. The learner/room examples and diagrams are original teaching models.
+
+
+<details>
+<summary>Reveal quiz answers</summary>
+
+1. Missing status calls for more information. Known closed_A supplies negative availability information; R5 still lacks open_A.
+2. Flag or reject the inconsistent case before presenting a status-dependent recommendation.
+3. The premises may be wrong, stale, or poorly defined even if the derivation follows its rules correctly.
+4. Example: inspectable rules, but costly maintenance. A learned model could estimate noise while rules check stated constraints.
+
+</details>
+
+## Glossary
+
+- Software: Programs and supporting instructions/data that perform tasks.
+- Algorithm: Clear steps for solving a specified task.
+- Symbol: A defined representation of an entity, property, or idea.
+- Fact: A statement accepted for the current reasoning case.
+- Predicate: A named property or relationship with arguments.
+- Knowledge base: Stored represented knowledge, including rules or facts.
+- Inference: Deriving a conclusion using supported reasoning steps.
+- Rule: An explicit relationship between conditions and a conclusion.
+- Forward chaining: Starting with facts and deriving their consequences.
+- Backward chaining: Starting with a goal and seeking its required support.
+- Working memory: The facts held for the current case.
+- Inference engine: The procedure that applies knowledge to case facts.
+- State: A description of the relevant situation in a search model.
+- Goal test: A check that a target condition has been reached.
+- Precondition: A condition that must hold before an action is applied.
+- Effect: A modelled change caused by an action.
+- Expert system: A system applying domain knowledge to a bounded task.
+- Regression test: A retained test used to detect a returning defect.
+- Premise: A condition used to support an inference.
+- Subgoal: A smaller goal that supports another goal.
+- Frontier: Search states or partial paths still waiting to be explored.
+- Boolean: A true-or-false value.
+- Pseudocode: A readable algorithm description independent of one programming language.
+
+
+## References
+
+These sources support the underlying concepts. The worked room examples, activities, lists of expected outcomes, and diagrams were written for this module; no source illustrations or textbook passages were copied. Sources reopened and checked for the relevant concepts on 29 October 2026. Older course editions are identified deliberately. References explain the concepts; the room rules and validation policies are original, simplified teaching choices.
+
+- Source 1. Quiroz-Vázquez, Camilo. IBM Think, *What is software development?* Software types, user needs, development stages, and testing. https://www.ibm.com/think/topics/software-development
+- Source 2. Malan, David J. Harvard CS50x 2025, *Lecture 0*, sections on inputs/outputs, algorithms, pseudocode, and Boolean expressions. https://cs50.harvard.edu/x/2025/notes/0/
+- Source 3. UC Berkeley CS 188, *10.3 Propositional Logic*. Propositions, truth assignments, and logical connectives. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html
+- Source 4. UC Berkeley CS 188, *10.6 Forward Chaining*. Applying supported implication rules to add conclusions. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
+- Source 5. Harvey, Brian. UC Berkeley, *Reasoning with Computers*, section “Forward and Backward Chaining”. Directions of reasoning and the need to state an inference system's limits. https://people.eecs.berkeley.edu/~bh/logic.html
+- Source 6. UC Berkeley CS 188, *1.3 Uninformed Search*. Frontiers, breadth-first and depth-first exploration, and equal-cost conditions for BFS optimality. https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
+- Source 7. UC Berkeley CS 188, *10.1 A Knowledge Based Agent*. Knowledge bases and drawing conclusions from represented knowledge. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/knowledge.html
+
+- Source 8. UC Berkeley CS 188, *10.7 First Order Logic*. Objects, predicates, arguments, and variables. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/first-order-logic.html
+- Source 9. Poole, David, and Alan Mackworth. *Artificial Intelligence: Foundations of Computational Agents*, first edition, section 8.2, “Forward Planning”. States, action preconditions/effects, and plans. https://artint.info/html1e/ArtInt_206.html
+- Source 10. Giarratano, Joseph C. *CLIPS 6.4 User’s Guide*, “Just the Facts” and “Following the Rules”. Rule-based expert systems, facts, and inference engines. https://www.clipsrules.net/documentation/v642/ug642.pdf
+
+[Source1]: https://www.ibm.com/think/topics/software-development
+[Source2]: https://cs50.harvard.edu/x/2025/notes/0/
+[Source3]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html
+[Source4]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
+[Source5]: https://people.eecs.berkeley.edu/~bh/logic.html
+[Source6]: https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
+[Source7]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/knowledge.html
+
+[Source8]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/first-order-logic.html
+[Source9]: https://artint.info/html1e/ArtInt_206.html
+[Source10]: https://www.clipsrules.net/documentation/v642/ug642.pdf
+
