@@ -1,0 +1,6 @@
+$ python3 examples/truth_table.py
+A  B | A AND B | A OR B | NOT A | IF A THEN B
+T  T |    T    |   T    |   F   |      T
+T  F |    F    |   T    |   F   |      F
+F  T |    F    |   T    |   T   |      T
+F  F |    F    |   F    |   T   |      T

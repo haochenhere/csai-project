@@ -1,0 +1,4 @@
+$ python3 examples/study_space_adviser.py quiet power quiet_A power_A
+Inputs: power, power_A, quiet, quiet_A
+R4: power AND quiet -> needs_quiet_power
+Availability is unknown. Ask: Is room A open?

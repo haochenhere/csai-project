@@ -1,0 +1,9 @@
+// DLLM guide section 1.3: add two numbers on the Little Man Computer
+// https://peterhigginson.co.uk/lmc/  Paste into the Assembly Language box, then press RUN.
+        INP          // read the first number into the accumulator
+        STA first    // store it in the memory box labelled first
+        INP          // read the second number
+        ADD first    // accumulator = second number + first number
+        OUT          // show the result in the OUTPUT box
+        HLT          // stop
+first   DAT          // one memory box for data

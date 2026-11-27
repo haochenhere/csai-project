@@ -1,0 +1,10 @@
+$ python3 examples/my_computer.py   (computer used to prepare the guide; your values will differ)
+HARDWARE (physical parts)
+  Processor (CPU):     Intel(R) Xeon(R) Processor @ 2.10GHz
+  Logical processors:  2
+  Main memory (RAM):   7.8 GiB
+  Storage (this drive): 252.0 GiB total, 25.5 GiB free
+SYSTEM SOFTWARE (manages the hardware)
+  Operating system:    Linux 6.18.44-fc-v880
+APPLICATION SOFTWARE (does a task for you)
+  This program, run by Python 3.13.18

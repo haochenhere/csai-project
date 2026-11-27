@@ -1,0 +1,15 @@
+You:  I need a quiet room
+Bot:  Why do you need a quiet room?
+You:  I am tired of my notes
+Bot:  How long have you been tired of your notes?
+You:  My mother says I work too hard
+Bot:  Tell me more about your family.
+You:  I am not happy
+Bot:  How long have you been not happy?
+You:  The library is noisy
+Bot:  Please go on.
+$ python3 examples/eliza_mini.py "I need you to listen" "My father works late because of his job"
+You:  I need you to listen
+Bot:  Why do you need I to listen?
+You:  My father works late because of his job
+Bot:  Is that the real reason?

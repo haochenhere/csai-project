@@ -1,0 +1,4 @@
+$ python3 examples/plan_checker.py --without socket_working walk plug
+Start: at_entrance, desk_free
+Step 1: walk runs. State: at_desk, desk_free
+Step 2: plug cannot run. Missing precondition: socket_working

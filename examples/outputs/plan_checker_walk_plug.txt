@@ -1,0 +1,5 @@
+$ python3 examples/plan_checker.py walk plug
+Start: at_entrance, desk_free, socket_working
+Step 1: walk runs. State: at_desk, desk_free, socket_working
+Step 2: plug runs. State: at_desk, desk_free, laptop_plugged, socket_working
+Goal reached.

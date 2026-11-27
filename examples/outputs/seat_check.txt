@@ -1,0 +1,6 @@
+$ python3 examples/seat_check.py
+seats=0  expected=False  actual=True   FAIL
+seats=1  expected=True   actual=True   PASS
+seats=4  expected=True   actual=True   PASS
+seats=5  expected=False  actual=False  PASS
+1 test(s) failed. Compare expected and actual, then fix accept().
