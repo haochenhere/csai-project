@@ -14,11 +14,11 @@ Team DLLM • Software and Symbolic AI • Edition 4.0 • 21 November 2026, sel
 
 | Member (as in README) | Recorded role | GitHub username |
 |---|---|---|
-| 陈奕凯 | CEO and coordination | To be confirmed by member |
-| LIM HAO CHEN | CIO and resources | To be confirmed by member |
-| CHELIBONI SARASWATHIBAVANI SRIKAR | Content Lead | Cheliboni-Srikar (confirmation needed) |
-| 乔尔 | Quality Lead | To be confirmed by member |
-| 张朝瞳 | Video and visual lead | To be confirmed by member |
+| 陈奕凯 | CEO and coordination | TANYIKAI-07 |
+| LIM HAO CHEN | CIO and resources | haochenhere |
+| CHELIBONI SARASWATHIBAVANI SRIKAR | Content Lead | Cheliboni-Srikar |
+| 乔尔 | Quality Lead | joelnkrumah-jn |
+| 张朝瞳 | Video and visual lead | EeXuannnnn |
 
 ## What the source snapshot contains
 
