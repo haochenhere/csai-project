@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="259.2pt" viewBox="0 0 576 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T14:33:37.543087</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.2 
+L 576 259.2 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.4 36.72 
+L 46.8 36.72 
+L 46.8 32.4 
+L 14.4 32.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #d7141a"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.72 159.12 
+L 177.12 159.12 
+L 177.12 54.72 
+L 18.72 54.72 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 213.12 159.12 
+L 371.52 159.12 
+L 371.52 54.72 
+L 213.12 54.72 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 407.52 159.12 
+L 565.92 159.12 
+L 565.92 54.72 
+L 407.52 54.72 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 213.12 256.32 
+L 371.52 256.32 
+L 371.52 204.12 
+L 213.12 204.12 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Archivo Black'; text-anchor: start; fill: #111111" x="14.4" y="26.61" transform="rotate(-0 14.4 26.61)">INPUT → PROCESS → OUTPUT: MINA ASKS FOR A ROOM</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 14.4 154.8 
+L 172.8 154.8 
+L 172.8 50.4 
+L 14.4 50.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 208.8 154.8 
+L 367.2 154.8 
+L 367.2 50.4 
+L 208.8 50.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 403.2 154.8 
+L 561.6 154.8 
+L 561.6 50.4 
+L 403.2 50.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 208.8 252 
+L 367.2 252 
+L 367.2 199.8 
+L 208.8 199.8 
+z
+" clip-path="url(#p0697168bae)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 14.4 72.72 
+L 172.8 72.72 
+L 172.8 50.4 
+L 14.4 50.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 208.8 72.72 
+L 367.2 72.72 
+L 367.2 50.4 
+L 208.8 50.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 403.2 72.72 
+L 561.6 72.72 
+L 561.6 50.4 
+L 403.2 50.4 
+z
+" clip-path="url(#p0697168bae)" style="fill: #111111"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 208.8 222.12 
+L 367.2 222.12 
+L 367.2 199.8 
+L 208.8 199.8 
+z
+" clip-path="url(#p0697168bae)" style="fill: #8a8a8a"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="22.32" y="64.9" transform="rotate(-0 22.32 64.9)">INPUT</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="92.7725" transform="rotate(-0 22.32 92.7725)">Mina’s need: quiet</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="110.7725" transform="rotate(-0 22.32 110.7725)">Room status: unknown</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #d7141a" x="22.32" y="146.7725" transform="rotate(-0 22.32 146.7725)">Information going in</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="216.72" y="64.9" transform="rotate(-0 216.72 64.9)">PROCESS</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="216.72" y="92.7725" transform="rotate(-0 216.72 92.7725)">Compare what is known</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="216.72" y="110.7725" transform="rotate(-0 216.72 110.7725)">with the recommendation</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="216.72" y="128.7725" transform="rotate(-0 216.72 128.7725)">rule</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #d7141a" x="216.72" y="146.7725" transform="rotate(-0 216.72 146.7725)">What the program does</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="411.12" y="64.9" transform="rotate(-0 411.12 64.9)">OUTPUT</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="411.12" y="92.7725" transform="rotate(-0 411.12 92.7725)">A question:</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="411.12" y="110.7725" transform="rotate(-0 411.12 110.7725)">“Is the room open?”</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #d7141a" x="411.12" y="146.7725" transform="rotate(-0 411.12 146.7725)">The result given back</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="216.72" y="214.3" transform="rotate(-0 216.72 214.3)">STORAGE (§1.1)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="216.72" y="242.1725" transform="rotate(-0 216.72 242.1725)">Room facts kept for later</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 178.2 102.6 
+Q 190.8 102.6 200.045898 102.6 
+" clip-path="url(#p0697168bae)" style="fill: none; stroke: #d7141a; stroke-width: 3; stroke-linecap: round"/>
+    <path d="M 191.245898 98.2 
+L 200.045898 102.6 
+L 191.245898 107 
+z
+" clip-path="url(#p0697168bae)" style="fill: #d7141a; stroke: #d7141a; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 372.6 102.6 
+Q 385.2 102.6 394.445898 102.6 
+" clip-path="url(#p0697168bae)" style="fill: none; stroke: #d7141a; stroke-width: 3; stroke-linecap: round"/>
+    <path d="M 385.645898 98.2 
+L 394.445898 102.6 
+L 385.645898 107 
+z
+" clip-path="url(#p0697168bae)" style="fill: #d7141a; stroke: #d7141a; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 288 163.516068 
+Q 288 177.84 288 192.163932 
+" clip-path="url(#p0697168bae)" style="fill: none; stroke: #8a8a8a; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 283.6 172.316068 
+L 288 163.516068 
+L 292.4 172.316068 
+z
+" clip-path="url(#p0697168bae)" style="fill: #8a8a8a; stroke: #8a8a8a; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 292.4 183.363932 
+L 288 192.163932 
+L 283.6 183.363932 
+z
+" clip-path="url(#p0697168bae)" style="fill: #8a8a8a; stroke: #8a8a8a; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-style: italic; font-size: 10px; font-family: 'Fira Sans'; text-anchor: middle; fill: #8a8a8a" x="93.6" y="221.15" transform="rotate(-0 93.6 221.15)">A useful output need not</text>
+   </g>
+   <g id="text_18">
+    <text style="font-style: italic; font-size: 10px; font-family: 'Fira Sans'; text-anchor: middle; fill: #8a8a8a" x="93.6" y="237.35" transform="rotate(-0 93.6 237.35)">be a recommendation.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0697168bae">
+   <rect x="0" y="0" width="576" height="259.2"/>
+  </clipPath>
+ </defs>
+</svg>

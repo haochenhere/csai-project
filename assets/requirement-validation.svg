@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="295.2pt" viewBox="0 0 576 295.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T14:33:37.682442</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 295.2 
+L 576 295.2 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.4 36.72 
+L 46.8 36.72 
+L 46.8 32.4 
+L 14.4 32.4 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 302.4 36.72 
+L 334.8 36.72 
+L 334.8 32.4 
+L 302.4 32.4 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 18.72 117.72 
+L 263.52 117.72 
+L 263.52 49.32 
+L 18.72 49.32 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 18.72 286.92 
+L 263.52 286.92 
+L 263.52 130.32 
+L 18.72 130.32 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 306.72 83.52 
+L 425.52 83.52 
+L 425.52 54.72 
+L 306.72 54.72 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 457.92 83.52 
+L 569.52 83.52 
+L 569.52 54.72 
+L 457.92 54.72 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 306.72 121.32 
+L 425.52 121.32 
+L 425.52 92.52 
+L 306.72 92.52 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 457.92 121.32 
+L 569.52 121.32 
+L 569.52 92.52 
+L 457.92 92.52 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 306.72 159.12 
+L 425.52 159.12 
+L 425.52 130.32 
+L 306.72 130.32 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 457.92 159.12 
+L 569.52 159.12 
+L 569.52 130.32 
+L 457.92 130.32 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 306.72 196.92 
+L 425.52 196.92 
+L 425.52 168.12 
+L 306.72 168.12 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 457.92 196.92 
+L 569.52 196.92 
+L 569.52 168.12 
+L 457.92 168.12 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 306.72 234.72 
+L 425.52 234.72 
+L 425.52 205.92 
+L 306.72 205.92 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 457.92 234.72 
+L 569.52 234.72 
+L 569.52 205.92 
+L 457.92 205.92 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Archivo Black'; text-anchor: start; fill: #111111" x="14.4" y="26.61" transform="rotate(-0 14.4 26.61)">MAKE IT TESTABLE</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 14.4 113.4 
+L 259.2 113.4 
+L 259.2 45 
+L 14.4 45 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 14.4 282.6 
+L 259.2 282.6 
+L 259.2 126 
+L 14.4 126 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 15px; font-family: 'Archivo Black'; text-anchor: start; fill: #111111" x="302.4" y="26.61" transform="rotate(-0 302.4 26.61)">VALIDATION</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 302.4 79.2 
+L 421.2 79.2 
+L 421.2 50.4 
+L 302.4 50.4 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 453.6 79.2 
+L 565.2 79.2 
+L 565.2 50.4 
+L 453.6 50.4 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 302.4 117 
+L 421.2 117 
+L 421.2 88.2 
+L 302.4 88.2 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 453.6 117 
+L 565.2 117 
+L 565.2 88.2 
+L 453.6 88.2 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 302.4 154.8 
+L 421.2 154.8 
+L 421.2 126 
+L 302.4 126 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 453.6 154.8 
+L 565.2 154.8 
+L 565.2 126 
+L 453.6 126 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 302.4 192.6 
+L 421.2 192.6 
+L 421.2 163.8 
+L 302.4 163.8 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 453.6 192.6 
+L 565.2 192.6 
+L 565.2 163.8 
+L 453.6 163.8 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 302.4 230.4 
+L 421.2 230.4 
+L 421.2 201.6 
+L 302.4 201.6 
+z
+" clip-path="url(#p54e660927f)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 453.6 230.4 
+L 565.2 230.4 
+L 565.2 201.6 
+L 453.6 201.6 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 14.4 67.32 
+L 259.2 67.32 
+L 259.2 45 
+L 14.4 45 
+z
+" clip-path="url(#p54e660927f)" style="fill: #8a8a8a"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 14.4 148.32 
+L 259.2 148.32 
+L 259.2 126 
+L 14.4 126 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="22.32" y="59.5" transform="rotate(-0 22.32 59.5)">VAGUE</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="87.3725" transform="rotate(-0 22.32 87.3725)">“Help the student.”</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #d7141a" x="22.32" y="105.3725" transform="rotate(-0 22.32 105.3725)">No condition, no visible result</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="22.32" y="140.5" transform="rotate(-0 22.32 140.5)">TESTABLE</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="168.3725" transform="rotate(-0 22.32 168.3725)">When availability is unknown,</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="186.3725" transform="rotate(-0 22.32 186.3725)">ask for the status before</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="204.3725" transform="rotate(-0 22.32 204.3725)">recommending the room.</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="240.3725" transform="rotate(-0 22.32 240.3725)">Condition: availability unknown</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="258.3725" transform="rotate(-0 22.32 258.3725)">Result you can see: a question</text>
+   </g>
+   <g id="patch_30">
+    <path d="M 136.8 118.8 
+Q 136.8 122.04 136.8 121.925898 
+" clip-path="url(#p54e660927f)" style="fill: none; stroke: #d7141a; stroke-width: 3; stroke-linecap: round"/>
+    <path d="M 141.2 113.125898 
+L 136.8 121.925898 
+L 132.4 113.125898 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a; stroke: #d7141a; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono'; text-anchor: start" x="309.6" y="67.527539" transform="rotate(-0 309.6 67.527539)">open</text>
+   </g>
+   <g id="patch_31">
+    <path d="M 426.6 64.8 
+Q 438.3 64.8 447.763932 64.8 
+" clip-path="url(#p54e660927f)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 438.963932 60.4 
+L 447.763932 64.8 
+L 438.963932 69.2 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111; stroke: #111111; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono'; text-anchor: start" x="309.6" y="105.35584" transform="rotate(-0 309.6 105.35584)">closed</text>
+   </g>
+   <g id="patch_32">
+    <path d="M 426.6 102.6 
+Q 438.3 102.6 447.763932 102.6 
+" clip-path="url(#p54e660927f)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 438.963932 98.2 
+L 447.763932 102.6 
+L 438.963932 107 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111; stroke: #111111; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono'; text-anchor: start" x="309.6" y="143.127949" transform="rotate(-0 309.6 143.127949)">unknown</text>
+   </g>
+   <g id="patch_33">
+    <path d="M 426.6 140.4 
+Q 438.3 140.4 447.763932 140.4 
+" clip-path="url(#p54e660927f)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 438.963932 136 
+L 447.763932 140.4 
+L 438.963932 144.8 
+z
+" clip-path="url(#p54e660927f)" style="fill: #111111; stroke: #111111; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono'; text-anchor: start" x="309.6" y="180.927949" transform="rotate(-0 309.6 180.927949)">maybe</text>
+   </g>
+   <g id="patch_34">
+    <path d="M 426.6 178.2 
+Q 438.3 178.2 447.763932 178.2 
+" clip-path="url(#p54e660927f)" style="fill: none; stroke: #d7141a; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 438.963932 173.8 
+L 447.763932 178.2 
+L 438.963932 182.6 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a; stroke: #d7141a; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono'; text-anchor: start" x="309.6" y="218.75584" transform="rotate(-0 309.6 218.75584)">open AND closed</text>
+   </g>
+   <g id="patch_35">
+    <path d="M 426.6 216 
+Q 438.3 216 447.763932 216 
+" clip-path="url(#p54e660927f)" style="fill: none; stroke: #d7141a; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 438.963932 211.6 
+L 447.763932 216 
+L 438.963932 220.4 
+z
+" clip-path="url(#p54e660927f)" style="fill: #d7141a; stroke: #d7141a; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Fira Sans'; text-anchor: middle; fill: #ffffff" x="509.4" y="68.3175" transform="rotate(-0 509.4 68.3175)">ACCEPT</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Fira Sans'; text-anchor: middle; fill: #ffffff" x="509.4" y="106.1175" transform="rotate(-0 509.4 106.1175)">ACCEPT</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Fira Sans'; text-anchor: middle; fill: #ffffff" x="509.4" y="143.9175" transform="rotate(-0 509.4 143.9175)">ACCEPT</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Fira Sans'; text-anchor: middle; fill: #ffffff" x="509.4" y="181.7175" transform="rotate(-0 509.4 181.7175)">REJECT</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Fira Sans'; text-anchor: middle; fill: #ffffff" x="509.4" y="219.5175" transform="rotate(-0 509.4 219.5175)">REJECT</text>
+   </g>
+   <g id="text_22">
+    <text style="font-style: italic; font-size: 10px; font-family: 'Fira Sans'; text-anchor: middle; fill: #111111" x="433.8" y="271.55" transform="rotate(-0 433.8 271.55)">Accepted input can still be wrong about the world:</text>
+   </g>
+   <g id="text_23">
+    <text style="font-style: italic; font-size: 10px; font-family: 'Fira Sans'; text-anchor: middle; fill: #111111" x="433.8" y="287.75" transform="rotate(-0 433.8 287.75)">a room marked “open” may really be locked.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p54e660927f">
+   <rect x="0" y="0" width="576" height="295.2"/>
+  </clipPath>
+ </defs>
+</svg>

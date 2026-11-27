@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="295.2pt" viewBox="0 0 576 295.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T14:33:37.962587</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 295.2 
+L 576 295.2 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.4 36.72 
+L 46.8 36.72 
+L 46.8 32.4 
+L 14.4 32.4 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #d7141a"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.72 207.72 
+L 328.32 207.72 
+L 328.32 51.12 
+L 18.72 51.12 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #111111"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 357.12 207.72 
+L 569.52 207.72 
+L 569.52 51.12 
+L 357.12 51.12 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #111111"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 18.72 288.72 
+L 569.52 288.72 
+L 569.52 232.92 
+L 18.72 232.92 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #111111"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Archivo Black'; text-anchor: start; fill: #111111" x="14.4" y="26.61" transform="rotate(-0 14.4 26.61)">A REASONING TRACE: WHAT IT SHOWS AND WHAT IT CANNOT</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 14.4 203.4 
+L 324 203.4 
+L 324 46.8 
+L 14.4 46.8 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 352.8 203.4 
+L 565.2 203.4 
+L 565.2 46.8 
+L 352.8 46.8 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 14.4 284.4 
+L 565.2 284.4 
+L 565.2 228.6 
+L 14.4 228.6 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 14.4 69.12 
+L 324 69.12 
+L 324 46.8 
+L 14.4 46.8 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #111111"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 352.8 69.12 
+L 565.2 69.12 
+L 565.2 46.8 
+L 352.8 46.8 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #d7141a"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 14.4 250.92 
+L 565.2 250.92 
+L 565.2 228.6 
+L 14.4 228.6 
+z
+" clip-path="url(#p3d9038bb07)" style="fill: #8a8a8a"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="22.32" y="61.3" transform="rotate(-0 22.32 61.3)">THE TRACE SHOWS</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="89.1725" transform="rotate(-0 22.32 89.1725)">Facts:  quiet, power</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="107.1725" transform="rotate(-0 22.32 107.1725)">R4 fires  →  needs_quiet_power</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="125.1725" transform="rotate(-0 22.32 125.1725)">Facts:  open_A, quiet_A, power_A</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="143.1725" transform="rotate(-0 22.32 143.1725)">R5 fires  →  recommend_A</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="179.1725" transform="rotate(-0 22.32 179.1725)">Every step names its facts and rule,</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="197.1725" transform="rotate(-0 22.32 197.1725)">so anyone can check it.</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="360.72" y="61.3" transform="rotate(-0 360.72 61.3)">IT CANNOT SHOW</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="360.72" y="89.1725" transform="rotate(-0 360.72 89.1725)">Is Room A really open now?</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="360.72" y="107.1725" transform="rotate(-0 360.72 107.1725)">Do the rules fit every learner?</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="360.72" y="125.1725" transform="rotate(-0 360.72 125.1725)">Has someone booked the room?</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #d7141a" x="360.72" y="161.1725" transform="rotate(-0 360.72 161.1725)">A supported candidate is</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #d7141a" x="360.72" y="179.1725" transform="rotate(-0 360.72 179.1725)">not a booking.</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Archivo Black'; text-anchor: start; fill: #ffffff" x="22.32" y="243.1" transform="rotate(-0 22.32 243.1)">TODAY</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11.5px; font-family: 'Fira Sans'; text-anchor: start; fill: #111111" x="22.32" y="270.9725" transform="rotate(-0 22.32 270.9725)">open_A removed, closed_A added  →  recompute  →  R4 still fires, R5 cannot  →  no recommendation</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3d9038bb07">
+   <rect x="0" y="0" width="576" height="295.2"/>
+  </clipPath>
+ </defs>
+</svg>
