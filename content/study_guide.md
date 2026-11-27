@@ -1,775 +1,819 @@
-# Study Space Detectives
+# Software and Symbolic AI
 
-Team DLLM · Software and Symbolic AI
+Team DLLM • Final learning edition 4.0 • 26 November 2026
 
-Stage 2 resource draft - version 2.0, 30 October 2026
+## How to study this guide
 
-Mina needs a place to study. Join the Study Space Detectives: inspect the clues, make a prediction, test it, and explain your decision. Our recurring rule is simple: every conclusion needs support.
+Mina needs somewhere quiet to study. Her adviser program receives information about her needs and the rooms.
 
-This guide uses seven original diagrams in the accompanying `assets/` folder. Keep the folders together when uploading or downloading. Each chapter includes a paper activity, a quiz, and explained answers. On GitHub, click “Reveal quiz answers” after attempting the questions.
+The question running through this guide: **what should it say if nobody knows whether a room is open?**
 
-Audience: beginners who can follow ordinary IF/THEN instructions. No programming language is required. A Boolean value means true or false. Pseudocode is a readable plan for a program, rather than code in one particular language.
+You will answer it twice: first as the person designing the software (Chapter 1), then as the person writing its reasoning rules (Chapter 2). On the way you will look inside a real processor, run small programs, question a Prolog knowledge base and try to fool a 1960s chatbot.
 
-Topic in one sentence: software is the program and supporting instructions/data used to perform a task; symbolic AI represents knowledge explicitly and reasons over that representation.
+**Prerequisites:** everyday computer use. No programming or formal logic is assumed; every term is explained before it is used.
 
-Status: AI-assisted draft for the project team to review, personalise, and be ready to explain. All six chapters below are drafted. The required review by another team member remains pending. See the [module outline and development status](module-outline.md) and [review record](../docs/review-and-use.md). This resource revision was prepared on 30 October 2026. It does not establish submission, peer review, or learner-trial completion.
+**You need:** a computer with a web browser. Python 3 (free from [python.org](https://www.python.org/downloads/)) lets you run the example programs; Labs 2–4 also offer free websites that need no account. Every activity has a **No computer?** route, so a pen and paper are always enough.
 
-## Learning outcomes
+**How each section works:**
 
-By the end, a learner should be able to:
+- Read the explanation and the worked example.
+- **Activities A–F** are reasoning tasks: predict, run or trace, then explain.
+- **Labs 1–4** are guided explorations of a real program or platform.
+- **Quick checks** and **Try it** boxes are short practice.
+- Answers are at the back, in [Answers and feedback](#answers). Every task ends with a **Check your work** link, and every answer links back. Try first, then check.
 
-1. Distinguish an application, system software, and hardware; specify an input, output, and test.
-2. Define the symbols used in a small knowledge base and correctly evaluate AND, OR, NOT, and implication direction.
-3. Trace forward and backward reasoning, identify missing support, and explain why a conclusion was reached.
-4. Distinguish exploration order from a returned path and check the preconditions of a simple plan.
-5. Separate general rules, case facts, and the inference engine in a small expert-system design.
-6. Design normal, missing-information, inconsistent-input, and update tests; explain the limits of a reasoning trace.
+**Companion files:**
 
-## Contents
+- **DLLM_Interactive_Study_Guide.html:** this guide as an offline web page with live simulators for most activities (open it in any browser, no internet needed).
+- examples/: the Python programs, the Little Man Computer program and the Prolog file used in the activities, with captured outputs.
+- DLLM_Final_Test_Bank.docx: exam-style questions first, answer key after.
+- DLLM_Recall_Sheet.pdf and DLLM_Coverage_Map.pdf: one-page revision and, for each section, the matching questions, slides and video timestamps.
+- DLLM_Final_Module_Slides.pptx and DLLM_Stage3_FinalVideoGuide.pdf: the slides and the three videos’ timestamps and scripts.
 
-- [Chapter 1: Software foundations](#chapter-1-software-foundations)
-- [Chapter 2: Symbols, facts, and logic](#chapter-2-symbols-facts-and-logic)
-- [Chapter 3: Reasoning with rules](#chapter-3-reasoning-with-rules)
-- [Chapter 4: Search and planning](#chapter-4-search-and-planning)
-- [Chapter 5: Build a small expert system](#chapter-5-build-a-small-expert-system)
-- [Chapter 6: Test, explain, and improve](#chapter-6-test-explain-and-improve)
-- [Glossary](#glossary)
-- [References](#references)
+### What you will learn
 
-## How to use this module
+**Chapter 1 • Software.** By the end, you can:
 
-Suggested route: allow 15-25 minutes per chapter. Attempt the prediction first, study the worked example, complete the activity, then check the feedback and chapter quiz. Use the separate 46-question test bank for broader review. These study times are suggestions, not assessment limits.
+- name the main parts of a computer and what they do (§1.1);
+- trace a tiny machine-level program inside the CPU (§1.2);
+- describe how a program is written and translated (§1.3);
+- write testable requirements and design tests with expected results (§1.4–1.5).
 
-The shared identity is Study Space Detectives. Mina is a fictional beginner; the adviser is a deliberately small model. We use navy for explanations and teal for learning prompts. Humor calls attention to a misconception rather than replacing the technical explanation.
+**Chapter 2 • Symbolic AI.** By the end, you can:
 
+- trace a conclusion from facts and rules, in logic and in Prolog (§2.1–2.3);
+- identify missing evidence (§2.2–2.3);
+- follow a search (§2.4) and check a plan (§2.5);
+- explain what a rule-based system, from expert systems to ELIZA, can and cannot establish (§2.6–2.8).
 
-Read the short explanation, inspect the visual, and predict the worked example before checking it. Complete the activity with paper or cards. Attempt the quiz before opening its answers. No programming is required; Chapter 5 also provides an optional runnable demonstration.
+**Learning route:** read Chapter 1, then Chapter 2.
 
-Notation: `R1`, `R2`, and `R3` identify the Chapter 3 reasoning rules. `R4` and `R5` identify the Chapter 5 rules. These are names, not priorities or steps. References use `Source 1`, `Source 2`, and so on. The relationship diagram uses `Room2` for a room, avoiding another use of `R2`.
+Section numbers (§1.1–§2.8), activity labels (A–F, Labs 1–4) and question IDs (TF, MC, OE) are the same in every DLLM resource. You can move between the guide, slides, videos and test bank without losing your place.
 
-Chapter 3 is the fully developed demonstration topic: its definitions, forward and backward worked examples, visual traces, transfer activity, expected outcomes, and misconception checks form one connected lesson. The other five chapters also contain substantive explanations, worked applications, activities, and answered quizzes.
+### Contents
 
-All learner facts and room names below are fictional. A recommendation means “supported by this small model”, not a verified booking or a guarantee about an actual room.
+<!--toc-->
 
-## Chapter 1: Software foundations
+<!--page-->
 
-Outcome: Distinguish an application, system software, and hardware; specify an input, output, and test.
+# Chapter 1 • Software
 
-Vocabulary before you start. A requirement states expected behaviour or a constraint. Validation checks whether inputs meet the stated rules for acceptable data.
+## 1.1 Hardware and software
 
-Goal: connect the program you use to the task it performs and the hardware underneath.
+**Hardware** is the physical equipment of a computer: the parts you could touch.
 
-### 1.1 Software and hardware
+**Software** is the programs, and the data they use, that tell the hardware what to do. Every task you do on a computer needs both.
 
-Software includes programs and supporting instructions and data. Hardware is the physical equipment that executes instructions. A study-space adviser is software; the phone running it is hardware.
+![Illustration of the main hardware parts: the processor (CPU) carries out instructions, main memory (RAM) holds running programs and their data, and storage keeps files when the power is off.](../assets/photos/hardware-parts.png)
 
-![Application software uses system software, which manages hardware.](../assets/software-layers.png)
+| Part | What it does | Remember |
+|---|---|---|
+| Processor (CPU) | Carries out program instructions, billions of times per second. | Speed is given in gigahertz (GHz); a multi-core CPU has several processing units on one chip. |
+| Main memory (RAM) | Holds the programs that are running and the data they are using right now. | Fast but **volatile**: its contents are lost when the power goes off. |
+| Storage (SSD or hard drive) | Keeps programs and files permanently. | **Non-volatile** and much larger than RAM, but slower. |
+| Input and output devices | Input devices (keyboard, touchscreen, microphone) send data in; output devices (screen, speaker, printer) present results. | A touchscreen is both. |
 
-Application software uses system-software support and physical hardware.
+Software comes in two main kinds:
 
-*Figure: Application software uses system-software support and physical hardware. Original diagram.*
+- **System software** runs the computer itself.
+- **Application software** does a task for its user: a browser, a game, or Mina’s study-space adviser.
 
-### 1.2 Inputs become useful outputs
+The **operating system** (OS) is the main system software. Windows, macOS, Android and Linux are examples. The OS:
 
-An application accepts input, processes it, and produces output. The operating system supports tasks such as managing files, memory, and devices. Keeping these roles separate makes a system easier to describe.
+- shares the CPU between programs;
+- manages memory;
+- organises files in storage;
+- controls devices through small programs called **device drivers**;
+- provides the user interface and user accounts.
 
-- Input: “I need quiet and a power socket.”
-- Processing: Check the request against room facts and rules.
-- Output: A suggested room and an explanation.
+**Utility programs**, such as backup or antivirus tools, are also system software: they help to maintain the computer.
 
+![Layers: the adviser (application software) uses operating-system services, which run on the physical hardware.](../assets/software-layers.png)
 
-Try explaining it. Point to an app on your device. Name its input, one processing step, and its output. Then name one piece of hardware it uses.
+### Lab 1 • Find the parts inside your own computer {#lab-1}
 
-Goal: distinguish an algorithm from a program, and describe success before building.
+**Goal:** Connect the categories above to a real machine. **You need:** a computer with Python 3, or the settings screen of any computer or phone.
 
-### 1.3 A plan and its implementation
+**Steps:**
 
-An algorithm is a precise sequence of steps for completing a task; for the finite tasks here, the steps reach a stopping point. A program implements it in a programming language. “Collect needs, check facts, suggest a room” describes steps; code implements them.
+1. Open a terminal (Windows: Command Prompt or PowerShell; macOS: Terminal) in the extracted source folder.
+2. Type `python3 examples/my_computer.py` (Windows: `py -3 examples\my_computer.py`) and press Enter.
+3. Copy the processor, RAM, storage and operating-system lines into a three-column table: part, value on your computer, hardware or software.
 
-- Define need: State the expected behaviour.
-- Design: Plan inputs, rules, and outputs.
-- Implement: Express the design in code.
-- Test and improve: Compare expected and actual results, then revise.
+![Output of examples/my_computer.py on the computer used to prepare this guide (captured 26 November 2026). Your values will differ.](../assets/screens/lab1-my-computer.png)
 
+**Predict first:** before running, guess which is larger on your computer, RAM or storage, and by roughly how much.
 
-Worked plan / A very small adviser
+**Reflect:** (a) Why does a computer need both RAM and storage? (b) Which line describes system software? (c) The program you ran is application software. What did it need from the operating system to find your RAM size?
 
-```text
-Input: needs_quiet, room_A_quiet, room_A_open
-If any required input is unknown:
-    ask for the missing information
-Otherwise if needs_quiet AND room_A_quiet AND room_A_open:
-    display "Room A is a candidate"
-Otherwise:
-    display "This rule does not support room A"
-```
+**No computer?** Use a phone: Settings → About phone (Android) or Settings → General → About (iPhone) shows the processor or model, storage and system version. On Windows, Settings → System → About; on a Mac, Apple menu → About This Mac.
 
-### 1.4 Define and test the requirement
+**Check your work:** [Answer to Lab 1](#ans-lab-1)
 
-A requirement describes expected behaviour or a constraint. Example: “When room availability is unknown, ask for its status rather than assuming it is open.” A test gives specific inputs and the expected result.
+## 1.2 Inputs, processing and outputs
 
-- Need: Avoid missing information; Design choice: Validate required inputs; Concrete check: Unknown status → ask
-- Need: Keep reasoning inspectable; Design choice: Record rules used; Concrete check: Show rule IDs in explanation
-- Need: Allow corrections; Design choice: Edit facts, then recompute; Concrete check: Changed status → rerun
+- An **input** is information supplied to a program.
+- **Processing** is what the program does with it.
+- An **output** is the result it gives back.
 
+![Input, process and output for Mina’s request: her need and the unknown status go in, the program compares them with the rule, and a question comes out. Storage keeps room facts for later.](../assets/ipo-mina.png)
 
-Software meets symbolic AI. Symbolic AI represents knowledge explicitly and reasons over it. An if-statement alone does not automatically make an application AI.
+**Worked example:** Mina asks for quiet. The room’s status is unknown. The inputs are her need and the available room information. Processing checks what is known against the recommendation rule. The output is a question: “Is the room open?” A useful output need not be a recommendation.
 
-### Activity 1: The adviser’s first day
+**Quick check:** A weather app receives a temperature and displays “Below freezing.” Which is the input, which is the processing, and which is the output? **Check your work:** [Answer to the §1.2 quick check](#ans-q12)
 
-Goal: connect software inputs, processing, outputs and testable requirements.
+### Where processing happens: inside the CPU
 
-Preparation: paper and a pen. Read sections 1.1-1.4. Mina needs quiet and power, but room availability has not been supplied.
+A program is stored in memory as a list of **instructions**, next to the data it works on. This **stored-program** idea is used by almost every computer.
 
-Task: sketch three labelled areas: inputs, processing and output. Write a missing-availability requirement. Predict the output for an open room and for unknown availability before checking the example.
+Inside the CPU:
 
-Observation: record each input set beside the expected action. Compare a rule-based response with “recommend the first room.”
+- the **control unit** directs each step;
+- the **arithmetic logic unit** (ALU) does calculations and comparisons;
+- **registers** are tiny, very fast storage places.
 
-Reflection: which requirement prevents the adviser from confidently recommending a room whose status it does not know? Why would copying a program’s output into the expected-answer column hide errors?
+Two registers matter here:
 
-Hint: unknown information calls for a question, not a guess.
+- the **program counter** holds the memory address of the next instruction;
+- the **accumulator** holds the value currently being worked on.
 
-Feedback: learner needs and room facts are inputs; applying rules is processing; a supported candidate with reasons or a missing-information question is output. Unknown availability should produce “Is room A open?” before an availability-dependent recommendation. A test needs an independent expectation.
+The CPU repeats the **fetch–decode–execute cycle**:
 
-Case note: Mina says, “A confident answer is lovely. An open door is better.” The joke points to a real limit: software needs accurate inputs.
+1. **Fetch:** copy the instruction at the address in the program counter from memory, then add 1 to the program counter.
+2. **Decode:** the control unit works out what the instruction means.
+3. **Execute:** carry it out, for example by adding a number with the ALU or copying a value to memory.
 
-Review: Test Bank TF01-TF03, MC01-MC03 and OE01.
+![The fetch–decode–execute cycle: the program counter points to the next instruction in memory; the CPU fetches it, decodes it and executes it, then repeats.](../assets/fde-cycle.png)
 
-### Explore a curated resource
+### Lab 2 • Watch a processor add two numbers {#lab-2}
 
-Harvard CS50x 2025, David J. Malan, Lecture 0 notes: https://cs50.harvard.edu/x/2025/notes/0/ . Read “Computer Science and Problem Solving,” “Algorithms” and “Pseudocode.” Use this to compare a problem’s inputs and outputs with its implementation. Task: write the adviser’s input, processing and output before looking at code. This is an older English-language course edition; the full lecture includes material beyond our scope. No account is needed for the notes. If access is blocked, sections 1.2-1.4 and Activity 1 provide the complete local task. The named sections were inspected by the assistant on 30 October 2026; team access checking remains pending.
+**About the platform:** the **Little Man Computer** (LMC) is a teaching model of a CPU. It has 100 numbered memory boxes, an accumulator, a program counter, an input box and an output box.
 
-### Chapter 1 quiz
+Peter Higginson’s free LMC simulator runs in a browser with no account: [peterhigginson.co.uk/lmc](https://peterhigginson.co.uk/lmc/). Offline, use the LMC panel in DLLM_Interactive_Study_Guide.html (§1.2). It uses the same instructions and box names, with a simpler layout.
 
-Attempt these before opening the answers below. Give reasons where requested.
+**Goal:** See the fetch–decode–execute cycle happen one instruction at a time. **You need:** a browser, and the program below (also in examples/lmc_add.txt).
 
-1. Classify a study-space app, an operating system, and a physical screen as application software, system software, or hardware.
-2. What is the difference between an algorithm and a program? Use the room-adviser task as your example.
-3. Name one input, one processing step, and one output for the adviser.
-4. Write an expected result for a test in which room availability is unknown. Why should you decide it before running the program?
+~~~text
+        INP          // read a number into the accumulator
+        STA first    // store it in the memory box labelled first
+        INP          // read a second number
+        ADD first    // accumulator = second number + first number
+        OUT          // copy the accumulator to the output box
+        HLT          // stop
+first   DAT          // one memory box for data
+~~~
 
-Concept sources: [Source 1][Source1], [Source 2][Source2]. The learner/room examples and diagrams are original teaching models.
+**Steps:**
 
+1. Paste the program into the assembly-language box and press **SUBMIT**. The simulator translates each line into a three-digit number and loads it into memory boxes 0–6.
+2. Press **STEP** (not RUN) so the program runs one instruction at a time. When it asks for input, type 7 and press Enter; for the second input type 5.
+3. After each step, write down the program counter and the accumulator.
 
-<details>
-<summary>Reveal quiz answers</summary>
+![The offline LMC panel in DLLM_Interactive_Study_Guide.html after running the program with inputs 7 and 5 (screenshot, 26 November 2026; memory boxes 20–99 cropped).](../assets/screens/lab2-lmc-guide.png)
 
-1. App: application software. Operating system: system software. Physical screen: hardware.
-2. The algorithm is the plan, such as collect needs and apply room rules. A program implements that plan in a language.
-3. Example: input “needs quiet”; process checks room facts; output suggests a suitable room with reasons.
-4. Example: ask for availability. Expected behaviour comes from the requirement, not from copying the program’s output.
+**Predict first:** what will the output box show? Which memory box will the label first refer to?
 
-</details>
+**Observe:** (a) Which number does STA first become in memory box 1 after SUBMIT? (b) How does the program counter change at each step? **Modify:** change ADD to SUB, press SUBMIT again and enter 5 then 7. Predict the output before you run it.
 
-## Chapter 2: Symbols, facts, and logic
+**No computer?** Trace the program on paper with columns for step, program counter, instruction, accumulator, memory box 6 and output.
 
-Outcome: Define the symbols used in a small knowledge base and correctly evaluate AND, OR, NOT, and implication direction.
+**Check your work:** [Answer to Lab 2](#ans-lab-2)
 
-Vocabulary before you start. A symbol is a defined representation. A Boolean condition evaluates to true or false when its inputs are specified. A predicate’s arguments are the values inside its parentheses, in a meaningful order.
+## 1.3 Algorithms and programs
 
-Goal: turn everyday statements into symbols whose meanings are clear.
+An **algorithm** is a precise procedure for solving a specified problem. In our examples it is a finite sequence of steps that stops for every permitted input.
 
-### 2.1 What is symbolic AI?
+- A **program** carries out the steps in a language a computer can execute.
+- **Pseudocode** writes the steps without exact programming syntax.
 
-Symbolic AI represents relevant things, relationships, and rules explicitly, then manipulates that representation through reasoning or search. The symbols are a model of a situation. Define meanings such as “quiet” precisely.
+**Worked example:** For this simplified exercise, the room already meets Mina’s needs. Only its availability remains to be checked.
 
-- Represent: Define symbols and facts; Reason: Apply rules or search procedures; Explain: Show the conclusion and its support.
+~~~text
+IF the status is unknown: ask whether the room is open.
+ELSE IF the room is closed: do not recommend it.
+ELSE: offer the open room as a candidate.
+~~~
 
+![The same algorithm as a flowchart. Diamonds are decisions and boxes are actions; each input follows exactly one path.](../assets/room-status-flowchart.png)
 
-### 2.2 Facts can describe relationships
+Trace the first input, “unknown.” Only the first branch runs. This stops the program treating missing information as evidence that a room is open.
 
-A fact is a statement accepted for the current case. A predicate names a property or relationship. Enrolled(Mina, AI101) says that Mina is enrolled in AI101; argument order is part of its meaning.
+The full model in §2.6 also checks room properties. Here is the same algorithm as a real Python program, examples/room_status.py:
+
+~~~text
+if status == "unknown":
+    print("Is the room open?")
+elif status == "closed":
+    print("Do not recommend this room.")
+else:
+    print("Offer the open room as a candidate.")
+~~~
+
+### Programming languages and translators
+
+A CPU can only execute **machine code**: instructions written as numbers, like the 901 and 306 you saw in Lab 2. Code written in any other language must be translated first.
+
+- **Assembly language** gives each machine instruction a short name (INP, STA, ADD). An **assembler** translates it into machine code, as SUBMIT did.
+- **High-level languages** such as Python are closer to English and work the same on different kinds of CPU.
+- A **compiler** translates a whole high-level program into machine code before it runs.
+- An **interpreter** translates and runs the program statement by statement, each time it is run. Python is usually run by an interpreter.
+
+![Three routes from code to execution: an assembler for assembly language, a compiler that translates the whole program first, and an interpreter that translates while running.](../assets/translators.png)
+
+**Try it:** Predict the message for each input, then run `python3 examples/room_status.py unknown`, then closed, open and maybe. Which input reveals a weakness? Finally, save a copy of the file with the colon removed after `if status == "unknown"` and run it: what happens, and does any line run? **Check your work:** [Answer to the §1.3 Try it](#ans-try13)
+
+## 1.4 Requirements and validation
+
+- A **requirement** describes what a program should do.
+- **Validation** checks whether supplied inputs are acceptable.
+
+An input can pass validation and still be wrong about the real world.
+
+**Example:** “Help the student” is difficult to test. “When availability is unknown, ask for the status before recommending the room” gives a clear condition and a result you can observe.
+
+Validation protects the program from inputs it was not designed for. If one room is marked both open and closed, our adviser rejects the conflicting input. The “maybe” input in §1.3 shows the risk: a program should reject an unexpected status instead of treating it as “open”.
+
+![Left: a vague requirement becomes testable once it states a condition and a result you can see. Right: validation accepts the three expected status words and rejects anything else.](../assets/requirement-validation.png)
+
+### Activity A • Write a testable instruction {#act-a}
+
+**Goal:** Turn a vague wish into a requirement and test it against a real program. **You need:** paper or a text editor; Python 3 for step 3.
+
+**Steps:**
+
+1. Rewrite “be helpful” as one IF–THEN requirement for a room that is known to be closed.
+2. Underline the input condition once and the expected output twice.
+3. Run `python3 examples/study_space_adviser.py quiet power closed_A quiet_A power_A` and compare the message with your expected output.
+
+![Output of the adviser for a room known to be closed (captured 26 November 2026).](../assets/screens/actA-adviser-closed.png)
+
+**Reflect:** Could a classmate tell, just by reading your requirement, whether the program met it? **No computer?** Use the captured output above for step 3.
+
+**Check your work:** [Answer to Activity A](#ans-act-a)
+
+## 1.5 Testing, errors and updates
+
+A **test case** pairs inputs with an expected result. Write the expectation from the requirement before running the program, then compare it with the **actual result**.
+
+Good test plans use three kinds of test data:
+
+- **normal** data that the program should accept;
+- **boundary** data at the edges of what is allowed;
+- **invalid** (erroneous) data that it should reject.
+
+A **regression test** repeats an earlier check after a change, to catch a fault that returns.
+
+| Case | Input | Expected result in this model |
+|---|---|---|
+| Normal | Suitable room, known open | Offer a candidate. |
+| Missing | Suitable room, status unknown | Ask whether it is open. |
+| Invalid | Both open and closed | Reject the inconsistent status. |
+| Update | Previously open, now closed | Recompute; remove the old recommendation. |
+
+Faults come in three kinds:
+
+- A **syntax error** breaks the rules of the language, so the program will not start (the missing colon in §1.3).
+- A **runtime error** stops a program while it runs, for example when it tries to open a file that does not exist.
+- A **logic error** lets the program run but gives the wrong result, like treating “maybe” as open.
+
+Logic errors are only found by comparing actual results with expected ones.
+
+![Three kinds of error, each with a tiny example and what you actually see. The real Python messages were captured on 27 November 2026.](../assets/error-types.png)
+
+### Activity B • Catch a stale result {#act-b}
+
+**Goal:** Test a change of input, not just a single state. **You need:** Python 3, or the captured output below.
+
+**Steps:**
+
+1. Write the expected message for yesterday’s case (Room A open) and for today’s (Room A closed) before running anything.
+2. Run `python3 examples/study_space_adviser.py quiet power open_A quiet_A power_A`, then the same command with closed_A in place of open_A.
+3. Record expected and actual results side by side. Would a program that stored yesterday’s answer pass step 2?
+
+![Two runs of the adviser: yesterday’s inputs (open) and today’s (closed). Each run starts from the current facts (captured 26 November 2026).](../assets/screens/actB-update.png)
+
+**Reflect:** Why might a single successful test with an open room miss a stale-result fault? **Check your work:** [Answer to Activity B](#ans-act-b)
+
+### Worked example • A passing test can miss a bug {#we-boundary}
+
+A booking form accepts a whole number of seats from 1 to 4 inclusive. The requirement is precise: 1, 2, 3 and 4 are accepted; every other integer is rejected. Here we study integers only; text-input validation is a separate test.
+
+The buggy condition is **0 ≤ seats ≤ 4**. Testing 2 seats passes, but that one test does not check the lower boundary. A **boundary** is an edge where the required behaviour changes.
+
+| Seats | Expected | Buggy result | Meaning |
+|---|---|---|---|
+| 0 | Reject | Accept | Lower-bound bug revealed. |
+| 1 | Accept | Accept | First permitted value. |
+| 4 | Accept | Accept | Last permitted value. |
+| 5 | Reject | Reject | Just above the allowed range. |
+
+- **Testing** compares expected and actual behaviour.
+- **Debugging** finds and fixes the cause: here, change 0 to 1 in the lower-bound check.
+- **Regression testing** repeats these cases after the repair. It checks that the failure is fixed and that previously correct cases still work.
+
+Passing these tests supports confidence for these cases. It does not prove that every possible behaviour of the program is correct.
+
+**Run it:** `python3 examples/seat_check.py` runs the four tests against the buggy code and prints one FAIL line. Open the file, change `0 <= seats` to `1 <= seats` in accept(), save and run it again: all four tests should pass.
+
+![examples/seat_check.py before the repair: the boundary test at 0 fails (captured 26 November 2026).](../assets/screens/seat-check.png)
+
+**Try it:** A revised rule allows 2–6 seats inclusive. Write four boundary inputs and expected outcomes, then edit seat_check.py to check your answer. **Check your work:** [Answer to the §1.5 Try it](#ans-try15)
+
+### Chapter 1 quick check {#qc-1}
+
+1. Is a room-booking app hardware, system software or application software? Why?
+2. A laptop has 16 GB of RAM and 512 GB of storage. Why does it need both, and what happens to unsaved work in RAM when the battery dies?
+3. What does the program counter hold, and what happens to it during a fetch?
+4. Give one difference between a compiler and an interpreter.
+5. What is the difference between a requirement and a test case?
+6. A program passes an open-room test. Does that establish correct handling of unknown status?
+
+**Check your work:** [Answers to the Chapter 1 quick check](#ans-ch1)
+
+<!--page-->
+
+# Chapter 2 • Symbolic AI
+
+## 2.1 Symbols, facts and predicates
+
+**Symbolic AI** represents knowledge explicitly, then solves problems with operations such as applying rules or searching.
+
+- A **symbol** names something in the model.
+- A **fact** is a statement accepted for this case.
+- A **rule** says what may follow if its conditions hold.
+- A **knowledge base** stores the represented knowledge.
+
+A **predicate** names a property or relationship. Its argument positions have meanings.
+
+In Enrolled(person, course), Enrolled(Mina, AI101) says Mina is enrolled in AI101. Swapping the arguments changes the claim. A **variable**, such as x, is a placeholder.
 
 ![Mina is enrolled in AI101; AI101 is taught in Room2.](../assets/knowledge-relations.png)
 
-Mina is enrolled in AI101; AI101 is taught in Room2.
+**Worked example:** Fact: Enrolled(Mina, AI101). Rule: IF Enrolled(x, AI101), THEN CanReadNotes(x). Substitute Mina for x. The condition now matches the fact, so the rule supports CanReadNotes(Mina). It says nothing about whether Mina teaches the course.
 
-*Figure: Mina is enrolled in AI101; AI101 is taught in Room2. Original diagram.*
+**Recall test:** Is Enrolled(Mina, AI101) a rule? Explain in one sentence. **Check your work:** [Answer to the §2.1 recall test](#ans-rec21)
 
-### 2.3 Use a small knowledge base
+### Facts and rules in Prolog
 
-A knowledge base stores represented knowledge such as facts and rules. A rule with a variable can apply to several individuals: Enrolled(x, AI101) → CanReadNotes(x). Here, `x` stands for any learner. With Mina’s enrolment fact, substitute Mina for `x`.
+**Prolog** is a programming language built on facts, rules and questions.
 
-Worked example:
+- Names of things start with a lower-case letter; variables start with a capital letter.
+- A fact ends with a full stop: `enrolled(mina, ai101).`
+- A rule is written conclusion first. Read `:-` as “if” and a comma as “and”: `can_read_notes(X) :- enrolled(X, ai101).`
+- You then ask a **query**, and Prolog searches its facts and rules for an answer.
 
-1. Define `Enrolled(person, course)` and `CanReadNotes(person)`.
-2. Record the case fact `Enrolled(Mina, AI101)`.
-3. Read the rule as “For any learner x, if x is enrolled in AI101, x may read the notes.”
-4. Replace `x` with `Mina`: `Enrolled(Mina, AI101) → CanReadNotes(Mina)`.
-5. The condition is supported, so derive `CanReadNotes(Mina)`.
+![How to read the parts of a Prolog fact, rule and query.](../assets/prolog-anatomy.png)
 
-A fact describes this case; the rule describes a reusable relationship. Reversing the argument order changes the meaning. This is a small introduction to predicates, not a full first-order logic course.
+### Lab 3 • Ask a Prolog knowledge base {#lab-3}
 
-Goal: read Boolean conditions and avoid reversing an implication.
+**About the platform:** **SWISH** is a free web version of SWI-Prolog provided by the SWI-Prolog project: [swish.swi-prolog.org](https://swish.swi-prolog.org/). Running a program needs no account; signing in is only for saving. If the site is unavailable, use the expected results in the answer section to check your predictions.
 
-### 2.4 AND, OR, and NOT
+**Goal:** Use a real reasoning system and explain each answer it gives. **You need:** a browser and examples/room_rules.pl.
 
-A proposition is a statement with a truth value. AND requires both statements. OR means at least one is true, including both. NOT reverses a truth value. Symbols: ∧, ∨, and ¬.
+![Where to type in SWISH (layout sketch): the program goes in the left pane, the query in the bottom-right box, and answers appear above it.](../assets/swish-layout.png)
+
+**Steps:**
+
+1. Open SWISH and choose **Program**. Paste the whole of examples/room_rules.pl into the left pane.
+2. Type the first query below into the query box at the bottom right, including the final full stop, and press **Run!**. If an answer has a variable, press **Next** to ask for another answer.
+3. Before each query, write your prediction: true, false, or the value of the variable.
+
+~~~text
+enrolled(mina, ai101).
+enrolled(ai101, mina).
+can_read_notes(Who).
+can_read_notes(sam).
+recommend(mina, Room).
+open(room_b).
+~~~
+
+**Reflect:** (a) Why does the second query fail? (b) Prolog answers false to open(room_b). Does that mean Room B is known to be closed? (c) To answer recommend(mina, Room), Prolog starts from the goal and looks for rules that could prove it. Which method from §2.3 is that?
+
+**Check your work:** [Answer to Lab 3](#ans-lab-3)
+
+## 2.2 Logic and IF–THEN rules
+
+- **AND** requires both inputs.
+- Inclusive **OR** requires at least one, including both.
+- **NOT** reverses a known Boolean truth value.
+
+An implication, “IF A THEN B,” lets you infer B when A is established. B alone does not establish A.
 
 | A | B | A AND B | A OR B | NOT A |
 |---|---|---|---|---|
-| T | T | T | T | F |
-| T | F | F | T | F |
-| F | T | F | T | T |
-| F | F | F | F | T |
+| True | True | True | True | False |
+| True | False | False | True | False |
+| False | True | False | True | True |
+| False | False | False | False | True |
 
+**Worked example:** IF student THEN library access. Mina has access. Does that prove she is a student? No: a visitor might also have access. But if you know Mina is a student, the rule supports access.
 
-### 2.5 IF points in a direction
+![Every student is inside the set of people with access, but not everyone with access is a student.](../assets/implication-sets.png)
 
-A → B reads “IF A THEN B”. If A is established and the rule is accepted, infer B. From “enrolled learners can read the notes”, knowing someone can read them does not alone prove enrolment; another rule might also grant access.
+**Common exam mistake:** An absent fact and a false fact differ. If the file does not say “open,” this adviser cannot conclude “closed.” The truth table above describes known True/False values; missing information describes what the adviser knows.
 
-Useful example / All required conditions must hold
+### Activity C • Read a rule in the correct direction {#act-c}
 
-```text
-IF needs_quiet AND room_A_quiet AND room_A_open
-THEN room_A_is_a_candidate
-```
+**Goal:** Apply a rule without reversing it. **You need:** the truth-table simulator in DLLM_Interactive_Study_Guide.html (§2.2), or paper.
 
-Worked check: suppose `needs_quiet = true`, `room_A_quiet = true`, and `room_A_open = false`. The three-part AND is false, so the rule does not support a candidate. If all three are true, it supports a candidate. If availability has not been supplied, ask about it before making an availability-dependent recommendation.
+**Steps:**
 
-Missing is not automatically false. This truth table evaluates fully specified T/F inputs. If room_A_open is absent from our knowledge, it is unknown to us. That is a knowledge gap, not a third value in this table. Do not infer “closed” without a stated policy or evidence.
+1. Write the rule “ticket AND gate open → may enter.”
+2. In the simulator, let A stand for ticket and B for gate open. Set A and B for each case and read the A AND B line: (a) ticket and gate open; (b) ticket only. On paper, use the AND column of the table.
+3. Now suppose you only know (c) that someone may enter. Record what is supported and what remains unknown in each case.
+4. Run `python3 examples/truth_table.py`. Its last column shows IF A THEN B. In which single row is the implication false?
 
-### Activity 2: The mixed-up fact cards
+![The truth-table simulator in DLLM_Interactive_Study_Guide.html (screenshot, 26 November 2026).](../assets/screens/actC-truth.png)
 
-Goal: interpret predicate arguments, evaluate connectives and avoid reversing implication.
+**Reflect:** Could a staff pass also permit entry? What does that tell you about case (c)? **Check your work:** [Answer to Activity C](#ans-act-c)
 
-Preparation: paper; sections 2.1-2.5. Define Enrolled(person, course). Cards: Enrolled(Mina, AI101), Enrolled(AI101, Mina), CanReadNotes(Mina). Rule: Enrolled(x, AI101) -> CanReadNotes(x).
+## 2.3 Forward and backward chaining
 
-Task: identify the intended enrolment card. Substitute Mina for x and record the derived fact. Now suppose only CanReadNotes(Mina) is known: decide whether enrolment follows. Finally evaluate A AND B, A OR B and NOT A for A=true, B=false.
+Use this small model of a quiet-room type:
 
-Observation: write the argument roles and each supported step. Circle any conclusion you cannot justify.
+- **quiet**: Mina wants quiet;
+- **solo**: she studies alone;
+- **open**: the room is known open;
+- **suitable**: her needs fit the assumed room type;
+- **recommend**: the rules support a candidate.
 
-Reflection: how can swapping two names change a fact? Why does knowing an effect not automatically identify its cause?
+~~~text
+R1: quiet AND solo → suitable
+R2: suitable AND open → recommend
+~~~
 
-Hint: a one-way arrow is not a two-way agreement.
+**Forward chaining** starts with facts. Begin with quiet, solo and open:
 
-Feedback: Enrolled(Mina, AI101) has the intended person/course order. It supports CanReadNotes(Mina) through substitution. CanReadNotes(Mina) alone does not prove enrolment. The Boolean results are false, true, false. Missing room_A_open is unknown under this guide’s policy; it does not prove closed.
+1. Both R1 conditions hold: add suitable.
+2. R2 now has suitable and open: add recommend.
+3. No rule adds a new fact: stop.
 
-Review: Test Bank TF04-TF07, MC04-MC07 and OE02.
+Keep the input facts, and do not add a conclusion that is already present. R1 and R2 are labels, not priorities.
 
-### Chapter 2 quiz
+![Forward reasoning: the first rule adds suitable; the second uses it with open.](../assets/forward-chain.png)
 
-Attempt these before opening the answers below. Give reasons where requested.
+**Backward chaining** starts with a goal and looks for support:
 
-1. Translate Enrolled(Mina, AI101) into an ordinary sentence. What does the argument order tell you?
-2. For A = true and B = false, give A AND B, A OR B, and NOT A.
-3. Given only A → B and B, can you conclude A? Explain briefly.
-4. If room_A_open is missing, does our guide assume the room is closed? What should the application do if availability is required?
+1. To support recommend, R2 needs suitable and open.
+2. To support suitable, R1 needs quiet and solo.
+3. Check the three input facts.
 
-Concept sources: [Source 3][Source3], [Source 7][Source7], [Source 8][Source8]. The learner/room examples and diagrams are original teaching models.
+It never grants the goal just because we want it. Prolog (Lab 3) answers queries this way. In larger searches, keep track of goals already being explored to avoid going round in circles.
 
+![Backward reasoning: the goal recommend needs R2, R2 needs suitable and open, and suitable needs R1’s two input facts.](../assets/backward-chain.png)
 
-<details>
-<summary>Reveal quiz answers</summary>
+### Activity D • Be the inference engine {#act-d}
 
-1. Mina is enrolled in AI101. The first argument is the learner and the second is the course under this definition.
-2. False, true, and false. AND needs both; inclusive OR needs at least one; NOT reverses A.
-3. No. The rule provides a direction from A to B; B can hold for another reason.
-4. No. The status is unknown in this case. Ask for or obtain the required availability fact.
+**Goal:** Identify the first unsupported step. **You need:** the forward-chaining simulator in DLLM_Interactive_Study_Guide.html (§2.3), or paper with R1 and R2 copied.
 
-</details>
+**Steps:**
 
-## Chapter 3: Reasoning with rules
+1. Predict, for each case, which new facts will be added and in what order: A: quiet, solo, open; B: quiet, solo; C: solo, open.
+2. In the simulator, set each fact to given or unknown for case A and press **Forward chaining**. Note each rule that fires and the fact it adds. Repeat for B and C, starting fresh each time.
+3. Compare your predictions with the simulator’s trace.
 
-Outcome: Trace forward and backward reasoning, identify missing support, and explain why a conclusion was reached.
+![The forward-chaining simulator part-way through a case (screenshot, 26 November 2026).](../assets/screens/actD-chain.png)
 
-### 3.1 The reasoning task and vocabulary
+**Reflect:** What should the adviser ask in case B? **Transfer:** R3 says group AND group_room_open → recommend_group_room. With only group, what is missing?
 
-We want a study-space adviser to decide whether the rules support a recommendation. A fact is a statement accepted for this case. A rule relates conditions to a conclusion. Inference means deriving a conclusion by an accepted reasoning step. A premise is a supporting condition; a conclusion is what follows when the rule is applied.
+**Check your work:** [Answer to Activity D](#ans-act-d)
 
-Here is the complete vocabulary for this example. Nothing else is needed to complete the activity.
+## 2.4 Search: visited order versus solution path
 
-- `quiet`: The learner needs a quiet place.
-- `solo`: The learner will study alone.
-- `open`: The modelled quiet room is known to be open.
-- `suitable`: The needs fit the type of quiet room under R1.
-- `recommend`: The recommendation is supported under R2.
+- A **state** is a situation.
+- An **action** moves between states.
+- A **goal** is what you want to reach.
+- The **frontier** holds states waiting to be explored.
 
+Two ways to choose the next state:
 
-The distinction matters: `quiet` describes a learner's need; it does not itself establish that any real room is quiet. These are deliberately simplified room-selection rules. This Chapter 3 model assumes the room is a quiet-room type; it does not infer room quietness from a learner need. Chapter 5 checks quiet_A explicitly.
+- Breadth-first search (**BFS**) uses a queue: the first state added is the first removed.
+- Depth-first search (**DFS**) follows one branch deeply, using a stack or recursion.
 
-```text
-R1: IF quiet AND solo THEN suitable
-R2: IF suitable AND open THEN recommend
-```
+![Directed graph: S leads to A and B; A leads to G; B leads to C; C leads to G.](../assets/state-search.png)
 
-The general reasoning pattern is: if a rule's conditions are established, its conclusion may be added. For `A → B`, knowing A supports B. Knowing B alone does not establish A. [Source 3][Source3] [Source 4][Source4]
+**Worked BFS:** Start at S. Choose A before B, mark states when queued, and check for the goal on removal. Record a parent the first time a state is discovered.
 
-### 3.2 Worked example: forward chaining
+| Remove | Queue after removal and expansion | What changed? |
+|---|---|---|
+| S | A, B | Both have parent S. |
+| A | B, G | G has parent A. |
+| B | G, C | C has parent B. |
+| G | Stop | Follow parents back to S. |
 
-Forward chaining begins with available facts and derives supported consequences. Start with exactly these inputs:
+**Result:** the removal order is S, A, B, G, but the path is S → A → G. There is no edge A → B, so the removal order is not a path. DFS choosing B first can find S → B → C → G instead.
 
-```text
-quiet, solo, open
-```
+BFS gives a fewest-action path here. When every action costs the same, that is also a least-cost path. It need not be the fastest route when travel times differ.
 
-1. Check R1. Both `quiet` and `solo` are known, so add `suitable`.
-2. Keep the original facts. The known facts are now `quiet`, `solo`, `open`, and `suitable`.
-3. Check R2. Both `suitable` and `open` are now known, so add `recommend`.
-4. Check whether anything else can be added. No new conclusion remains in this two-rule example, so stop.
+- BFS and DFS are **uninformed**: they ignore how close a state seems to the goal.
+- **Informed** (heuristic) searches, such as A* search, use an estimate of the remaining distance to choose which state to explore next.
 
-![R1 uses quiet and solo to derive suitable; R2 uses suitable and open to derive recommend.](../assets/forward-chain.png)
+**Run it:** `python3 examples/search_demo.py` prints the BFS frontier after every removal; add `dfs` for depth-first search.
 
-Forward reasoning from quiet, solo, and open through R1 to suitable and R2 to recommend.
+![examples/search_demo.py running breadth-first search (captured 26 November 2026).](../assets/screens/search-bfs.png)
 
-- Step: Start; Rule checked: None; Conditions established? Initial inputs supplied; New fact: None; Why? No rule has fired yet.
-- Step: 1; Rule checked: R1; Conditions established? `quiet`: yes; `solo`: yes; New fact: `suitable`; Why? Both required inputs hold.
-- Step: 2; Rule checked: R2; Conditions established? `suitable`: yes; `open`: yes; New fact: `recommend`; Why? R1 supplied the intermediate fact.
-- Step: 3; Rule checked: R1 and R2; Conditions established? No new conclusion; New fact: None; Why? Re-adding known facts is unnecessary.
+**Try it:** (a) If the two edges on the A route take ten minutes each and the three edges on the B route take one minute each, which route is faster? (b) Open search_demo.py, change `"B": ["C"]` to `"B": ["C", "G"]`, and predict the BFS and DFS paths before running both. **Check your work:** [Answer to the §2.4 Try it](#ans-try24)
 
+## 2.5 Planning: can the next action run?
 
-The proof trace is the recorded chain of supporting facts and rules: `quiet` and `solo` support `suitable` via R1; `suitable` and `open` support `recommend` via R2. This is an explanation of the model's derivation. It is not evidence that every input fact is true in the real world.
+- A **plan** is an ordered sequence of actions.
+- A **precondition** must hold before an action can run.
+- An **effect** changes the state.
 
-### 3.3 Change one input: what if open is missing?
+In our example, a fact that an action does not change stays as it was.
 
-Restart from the current inputs `quiet` and `solo`; do not keep a recommendation from an earlier case.
+| Action | Must already hold | Change |
+|---|---|---|
+| Walk to desk | At entrance; desk free | Add at desk; remove at entrance. |
+| Plug in | At desk; socket working | Add laptop plugged. |
 
-- R1 needs quiet and solo: Both are known: add `suitable`.
-- R2 needs suitable and open: `open` is missing: R2 cannot add `recommend`.
-- Can we say the room is closed? No. The missing statement does not establish its opposite.
-- What should the interface do? Ask “Is the quiet room open?” or report missing support.
+![Starting at the entrance, walk to the desk before plugging in the laptop.](../assets/action-plan.png)
 
+**Worked example:** Start with at entrance, desk free, socket working. Walk is allowed; now at desk holds and at entrance no longer holds. The socket fact remains. Plug is now allowed, so laptop plugged follows. Reversing the order fails: at desk is missing at the start.
 
-In this lesson, unknown means that the knowledge base does not establish the needed statement or its opposite. It describes our information, not a third truth value in the earlier Boolean truth table. We do not adopt an unstated “anything unproved is false” policy.
+### Activity E • Remove one precondition {#act-e}
 
-### 3.4 Worked example: backward chaining
+**Goal:** Identify precisely where a plan fails. **You need:** Python 3 and examples/plan_checker.py, or paper with both actions copied.
 
-Backward chaining begins with a goal and looks for support. The goal is `recommend`.
+**Steps:**
 
-1. Find a rule that concludes `recommend`: R2.
-2. R2 requires both `suitable` and `open`; these become subgoals, meaning smaller goals needed to support the main goal.
-3. To support `suitable`, find R1. It requires `quiet` and `solo`.
-4. Check whether `quiet` and `solo` are input facts. If they are, R1 supports `suitable`.
-5. Check `open`. If it is supplied, R2 supports the main goal. If it is missing, obtain that information or report the proof gap.
+1. Predict what happens if the starting state lacks socket working and the plan is Walk, then Plug. After each step, list the facts that hold.
+2. Run `python3 examples/plan_checker.py --without socket_working walk plug`.
+3. Then run `python3 examples/plan_checker.py plug walk`. Which precondition does the checker report as missing?
 
-![To prove recommend, R2 requires suitable and open; R1 supports suitable from quiet and solo.](../assets/backward-chain.png)
+![examples/plan_checker.py without socket_working (captured 26 November 2026).](../assets/screens/actE-plan.png)
 
-Backward proof tree: recommend requires suitable and open; suitable requires quiet and solo.
+**Reflect:** Does being at the desk establish that its socket works? **Check your work:** [Answer to Activity E](#ans-act-e)
 
-Forward and backward chaining describe different directions of reasoning, not different meanings of these two rules. In larger systems, a procedure must also track repeated facts or repeated goals to avoid cycling. A loop such as “X implies Y; Y implies X” supplies no starting evidence for either statement. Backward reasoning is useful when one particular question is the focus. [Source 5][Source5]
+## 2.6 An expert system checks Room A
 
-### 3.5 Common mistakes and how to detect them
+An **expert system** applies represented domain knowledge to a case. It has four parts:
 
-- Apply an AND rule when only one condition is known: `quiet` alone does not satisfy R1. `solo` is also required.
-- Treat the conclusion as proof of its premise: `A → B` and B do not establish A; another rule could also support B.
-- Treat a missing fact as its opposite: Missing `open` is not a fact `closed`.
-- Keep conclusions after changing the original inputs: For this simple design, clear derived facts and recompute from current inputs.
-- Trust a result because its explanation is neat: A valid derivation can still start from a false room-status fact.
+- the **knowledge base** stores general rules;
+- **working memory** holds the current case facts and derived facts;
+- the **inference engine** matches rules and adds conclusions;
+- the **interface** collects inputs and presents the result.
 
+![General rules and current facts feed the inference engine, which produces a conclusion and explanation.](../assets/expert-system.png)
 
-### Activity 3: Become the inference engine
+**In the real world:** MYCIN, built at Stanford University in the 1970s, used about 600 IF–THEN rules to identify bacteria causing blood infections and to suggest antibiotics. It could explain which rules it had used. In tests its advice compared well with specialists, but it was not used in routine hospital care.
 
-Goal: trace forward and backward reasoning and identify missing support.
+Strengths and limits of expert systems:
 
-Preparation: five paper cards labelled quiet, solo, open, suitable, recommend; two rule cards. R1: quiet AND solo -> suitable. R2: suitable AND open -> recommend. The model assumes a quiet-room type.
+- They work well in narrow, stable domains whose rules experts can state.
+- Collecting those rules is slow: the **knowledge-acquisition bottleneck**.
+- They cannot reason about cases their rules do not cover.
 
-Task: start case A with quiet, solo, open. Add supported conclusions one at a time and write the rule ID. Restart case B with quiet, solo. Restart case C with solo, open. Then work backward from recommend. Allow 2-3 minutes for the three cases.
+Now drop the quiet-room assumption from §2.3. Distinguish Mina’s needs, quiet and power, from room properties, open_A, quiet_A and power_A. The suffix A refers to Room A.
 
-Observation: record each new fact, its supporting conditions and the first missing condition. Do not carry conclusions between cases.
+~~~text
+R4: quiet AND power → needs_quiet_power
+R5: needs_quiet_power AND open_A AND quiet_A AND power_A → recommend_A
+~~~
 
-Reflection: why does case B fail to support recommend even though the learner’s needs still fit? Does an unsupported recommendation establish that the room is closed?
+**Worked trace:** With all five inputs, R4 adds needs_quiet_power. R5 then has all its conditions and adds recommend_A. Remove quiet_A and start fresh. R4 still fires, but R5 cannot. A learner wanting quiet does not prove a room is quiet.
 
-Hint: check both conditions before adding a card. A desired goal is not an initial fact.
+### Activity F • Predict before running {#act-f}
 
-Feedback: A adds suitable through R1, then recommend through R2. B adds suitable only; R2 needs open. C lacks quiet for R1, so suitable and recommend remain unsupported. Backward reasoning needs suitable and open, then quiet and solo for suitable. Missing open does not establish closed.
+**Goal:** Explain a changed result. **You need:** the adviser simulator in DLLM_Interactive_Study_Guide.html (§2.6) or examples/study_space_adviser.py.
 
-Transfer challenge: ticket AND gate_open -> may_enter. Knowing may_enter alone does not prove ticket. Explain an alternative way permission could be granted.
+**Steps:**
 
-Review: Test Bank TF08-TF11, MC08-MC10 and OE03. Video 01 explains the same rule trace.
+1. Predict the last rule that fires and the message for three cases: the full case (all five inputs); the full case without open_A; and the full case with both open_A and closed_A.
+2. Set Mina’s needs, Room A’s properties and its status in the simulator (or run `python3 examples/study_space_adviser.py` followed by the input names) and record the result of each case.
+3. Explain any difference between your prediction and the result.
 
-### Explore a curated resource
+![The expert-system simulator for the case missing open_A (screenshot, 26 November 2026).](../assets/screens/actF-adviser.png)
 
-UC Berkeley CS188, “10.6 Forward Chaining”: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html . Inspect the opening definition and the worked example, not the entire course. Predict which conditions must be available before each conclusion is added. Compare this with our two-rule card activity. The page uses a more detailed bookkeeping algorithm; its internal flags should not be confused with proof that an absent real-world fact is false. The English text needs no account. Our sections 3.1-3.4 and diagrams are a complete offline alternative. Inspected by the assistant on 30 October 2026; another-device/network access test remains pending.
+**Reflect:** Why reject contradictory status instead of choosing one? **Check your work:** [Answer to Activity F](#ans-act-f)
 
-### Chapter 3 quiz
+## 2.7 What an explanation can and cannot show
 
-Attempt these before opening the answers below. Give reasons where requested.
+A **reasoning trace** names the facts and rules supporting a conclusion. That makes a recommendation inspectable.
 
-1. With facts quiet, solo, open and the two displayed rules, which new facts follow, and in what dependency order?
-2. How does backward chaining begin differently from forward chaining?
-3. If open is missing, which rule is blocked? Does this prove that the room is closed?
-4. What should a useful explanation record, and why does an explanation not by itself guarantee a true real-world conclusion?
+The trace cannot check whether a room is really open, or whether the rules cover every learner’s needs. A supported candidate is not a booking.
 
-Concept sources: [Source 4][Source4], [Source 5][Source5]. The learner/room examples and diagrams are original teaching models.
+![A reasoning trace lists the facts and rules behind recommend_A, but it cannot check the real world. When an input changes, recompute.](../assets/explanation-trace.png)
 
+**Worked example:** Yesterday’s open_A produced recommend_A. Today, remove open_A, add closed_A, and recompute from the current inputs. R4 may still fire, but R5 lacks open_A. Keeping yesterday’s recommendation would be a software fault (§1.5).
 
-<details>
-<summary>Reveal quiz answers</summary>
+A **learned model** fits its behaviour from data. A symbolic rule states an explicit condition.
 
-1. R1 derives suitable; then R2 derives recommend. suitable is the intermediate supporting fact.
-2. Backward chaining begins with a goal and seeks support. Forward chaining begins with known facts and derives consequences.
-3. R2 lacks open, so recommend is not supported by it. Missing open does not establish closed.
-4. Record rules used and their supporting facts. A valid trace can still depend on false or outdated premises.
+The two can cooperate: a model estimates noise from a microphone, then explicit rules check room constraints. The estimate can be uncertain.
 
-</details>
+A useful improvement: show when a room fact was last checked, and ask for confirmation if it is old.
 
-## Chapter 4: Search and planning
+## 2.8 ELIZA: conversation from pattern rules
 
-Outcome: Distinguish exploration order from a returned path and check the preconditions of a simple plan.
+In 1966 Joseph Weizenbaum at MIT wrote **ELIZA**, one of the first chatbots. Its best-known script, DOCTOR, imitated a therapist who turns statements back into questions.
 
-Vocabulary before you start. A state describes the relevant situation. A queue removes the earliest-added item first; a stack removes the latest-added item first. Recursion is a procedure calling itself on another instance. A precondition must hold before an action; an effect describes what the action changes.
+ELIZA is symbolic. For each sentence it:
 
-Goal: separate the order of exploration from the final solution path.
+1. looks for a **keyword pattern**;
+2. picks the matching reply template;
+3. swaps pronouns (“my” becomes “your”) before echoing words back.
 
-### 4.1 Represent a search problem
+If nothing matches, it gives a general reply such as “Please go on.”
 
-A state describes the relevant situation. Actions lead to successor states. A goal test says whether the target has been reached. The frontier is the collection of states or partial paths still waiting to be explored.
+ELIZA has no model of meaning, yet many users felt it understood them. This tendency to read understanding into a program is now called the **ELIZA effect**.
 
-![Directed edges: S to A and B; A to G; B to C; C to G. S is the start and G the goal.](../assets/state-search.png)
+Modern chatbots learn their behaviour from huge amounts of text instead of hand-written patterns. That makes them far more fluent, but much harder to explain rule by rule (§2.7).
 
-Directed graph: S to A and B; A to G; B to C; C to G.
+~~~text
+Pattern: I need (something)   →  Reply: Why do you need (something)?
+Pattern: I am (something)     →  Reply: How long have you been (something)?
+No pattern matches            →  Reply: Please go on.
+~~~
 
-*Figure: Directed graph: S to A and B; A to G; B to C; C to G. Original diagram.*
+![ELIZA’s four steps: match a pattern, capture the rest of the sentence, swap pronouns, fill a reply template. With no match it uses a stock reply.](../assets/eliza-pipeline.png)
 
-### 4.2 Breadth-first search uses a queue
+### Lab 4 • Find the limits of ELIZA {#lab-4}
 
-BFS explores shallower possibilities first. Here, expand A before B when both are available, mark states when queued, and test the goal when removing a state. The returned path is S → A → G. Marking discovered states prevents repeated exploration when another route reaches the same state; on a graph with cycles, this also avoids repeatedly following the cycle.
+**About the platform:** a free JavaScript version of ELIZA (written by Michael Wallace and enhanced by George Dunlop) runs at [web.njit.edu/~ronkowit/eliza.html](https://web.njit.edu/~ronkowit/eliza.html), with no account.
 
-- Remove: S; Queue afterwards: [A, B]; Meaning: Discover the two next states.
-- Remove: A; Queue afterwards: [B, G]; Meaning: G is reached through A.
-- Remove: B; Queue afterwards: [G, C]; Meaning: C is reached through B.
-- Remove: G; Queue afterwards: Stop; Meaning: Return path S → A → G.
+Offline, use the ELIZA panel in DLLM_Interactive_Study_Guide.html (§2.8) or `python3 examples/eliza_mini.py`. Both use the four rules in examples/eliza_mini.py, so their replies are fully predictable.
 
+**Goal:** Explain a chatbot’s replies in terms of rules, not understanding. **You need:** a browser or Python 3.
 
-Exploration order is not the plan. S, A, B, G is the removal order, but S → A → B → G is not a path in this diagram. Reconstruct the solution through the recorded parent links.
+**Steps:**
 
-Goal: connect a symbolic action description to a valid sequence of steps.
+1. In the offline panel or eliza_mini.py, predict ELIZA’s reply to each sentence, then type it: “I need a quiet room”; “I am tired because of exams”; “My mother says I work too hard”; “The library is busy.”
+2. The second sentence contains both “I am” and “because”. Which rule won, and why?
+3. Find a sentence that makes the mini ELIZA reply with broken grammar or nonsense. Explain which rule fired.
+4. Spend two minutes with the online ELIZA. Write down one reply that seems understanding and one that gives the trick away.
 
-### 4.3 Compare BFS with depth-first search
+![The offline ELIZA panel in DLLM_Interactive_Study_Guide.html (screenshot, 26 November 2026).](../assets/screens/lab4-eliza.png)
 
-DFS follows a branch deeply before backing up; a stack or recursion can manage its frontier. If it explores B first here, it may return S → B → C → G. BFS returns a fewest-action path when actions have equal cost; DFS does not generally guarantee that.
+**Reflect:** Does an appropriate reply prove that a program understands? **Check your work:** [Answer to Lab 4](#ans-lab-4)
 
-![Walking replaces at entrance with at desk; plugging in requires at desk and socket working.](../assets/action-plan.png)
+<!--page-->
 
-Walk changes at_entrance to at_desk; plugging in then establishes laptop_plugged when socket_working holds.
+### Chapter 2 quick check {#qc-2}
 
-*Figure: Walk changes at_entrance to at_desk; plugging in then establishes laptop_plugged when socket_working holds. Original diagram.*
+1. What does Enrolled(Mina, AI101) mean? What would swapping the arguments change?
+2. With quiet and solo but no open, what does R1 add? What blocks R2?
+3. Why is S, A, B, G not a valid path in the graph in §2.4?
+4. Why can R4 fire without quiet_A while R5 cannot?
+5. Can a correct trace establish that a room’s status is current?
+6. In Prolog, a query about a fact that is not in the program returns false. What does false mean there?
+7. Give one reason why ELIZA’s replies do not show understanding.
 
-- Action: Walk to desk; Preconditions: at entrance AND desk free; Effects in this toy model: Add at_desk; remove at_entrance.
-- Action: Plug in laptop; Preconditions: at desk AND socket working; Effects in this toy model: Add laptop_plugged.
+**Check your work:** [Answers to the Chapter 2 quick check](#ans-ch2)
 
+## Recall sheet and glossary
 
-### 4.4 Check the whole sequence
+Cover the right column. Explain each distinction out loud, then give an example.
 
-A precondition must hold before an action; an effect is the change the action models. A plan is a sequence of actions intended to reach a goal. “Plug in, then walk” fails because the first action needs at_desk. “Walk, then plug in” reaches at_desk AND laptop_plugged when the listed starting facts hold.
+| Prompt | What a complete short answer says |
+|---|---|
+| Hardware / software | Physical equipment / programs and supporting instructions or data. |
+| CPU / RAM / storage | Executes instructions / holds running programs and data, volatile / keeps files, non-volatile. |
+| System / application software | Runs the computer (OS, drivers, utilities) / performs a user task. |
+| Input / process / output | Given data / operations on it / resulting message or action. |
+| Fetch–decode–execute | Copy the next instruction (program counter + 1) / work out its meaning / carry it out. |
+| Program counter / accumulator | Address of the next instruction / value being worked on. |
+| Algorithm / program | Plan of steps / implementation in a programming language. |
+| Machine code / assembly / high-level | Numbers the CPU runs / named instructions / English-like and portable. |
+| Compiler / interpreter / assembler | Translate whole program first / translate while running / assembly to machine code. |
+| Requirement / test | Desired behaviour / specific input and expected result. |
+| Normal / boundary / invalid data | Should be accepted / at the edge of the range / should be rejected. |
+| Syntax / runtime / logic error | Will not start / stops while running / runs but gives a wrong result. |
+| Testing / debugging | Compare outputs with expectations / locate and repair the cause of a fault. |
+| Validation / regression test | Check that an input is acceptable / repeat earlier tests after a change. |
+| Fact / rule | Statement about a case / condition that supports a conclusion. |
+| Predicate / argument / variable | Property or relation / the entity in a defined position / a placeholder such as x. |
+| Prolog false | Cannot be proved from the program (closed world), not “known false”. |
+| AND / inclusive OR | All conditions / at least one condition. |
+| IF A THEN B | A supports B; B alone does not establish A. |
+| Unknown / false | Not established / known not to hold. State the model’s policy. |
+| Forward / backward | Start with facts and add conclusions / start with a goal and seek support. |
+| BFS / DFS | Queue, shallow states first / pursue one branch deeply. |
+| Uninformed / informed search | Ignores distance to goal / uses a heuristic estimate (e.g. A*). |
+| Search order / path | States examined / connected steps from start to goal. |
+| Precondition / effect | Needed before an action / changed by the action. |
+| Rule base / working memory / engine | General rules / case facts / procedure applying rules. |
+| Trace / reality | Explains support inside the model / still check input accuracy. |
+| Symbolic AI / learned model | Explicit knowledge and rules / behaviour fitted from data. |
+| ELIZA effect | Reading understanding into a program that only matches patterns. |
 
-Reasoning and action are different. A rule can derive knowledge without moving anything. A planning action changes a modelled world state. The plan is only as useful as its action model and current facts; a blocked desk can invalidate an earlier plan.
+**Answer patterns:** Definition: name the term and its distinguishing feature. Rule trace: list inputs → name the rule → give the new fact → state what is blocked. Test: input → expected result → reason. Search: write the queue and path separately. CPU trace: step → program counter → instruction → accumulator.
 
-### Activity 4: The shortest route is not the visit list
+<!--page-->
 
-Goal: distinguish search exploration from a returned path and check action preconditions.
+## Answers and feedback {#answers}
 
-Preparation: paper and five node labels. Draw directed edges S->A, S->B, A->G, B->C, C->G. All edges cost one action. BFS chooses A before B, marks discovery on enqueue and tests the goal on removal.
+Use this section after you have tried a task. Each answer explains why, and links back to its task. A different wording earns credit when its reasoning is valid.
 
-Task: write the queue after each removal. Reconstruct the solution from parent links. Compare DFS choosing B first. For planning, start with at_entrance, desk_free, socket_working. Apply Walk, which requires at_entrance and desk_free, adds at_desk and removes at_entrance. Apply Plug, which requires at_desk and socket_working, and adds laptop_plugged. Repeat without socket_working.
+### Lab 1 • Parts of your own computer {#ans-lab-1}
 
-Observation: keep removal order and returned path in separate columns. After each action, cross out removed facts and write added facts; retain unchanged facts.
+Sample result from the computer used to prepare this guide: an Intel Xeon processor with 2 logical processors, 7.8 GiB of RAM and 252 GiB of storage, running Linux. Your values will differ. (a) Storage is usually many times larger than RAM. RAM is fast but volatile and holds only what is running now; storage is slower and cheaper per gigabyte and keeps files when the power is off, so a computer needs both. (b) The operating-system line describes system software. (c) The program asked the operating system for the information (on Linux by reading a system file; on Windows through an operating-system function); applications reach hardware through the OS. [Back to Lab 1](#lab-1)
 
-Reflection: why is S-A-B-G not a valid route? Why can a valid walk still fail to achieve a plugged-in laptop?
+### Quick check • §1.2 {#ans-q12}
 
-Hint: a path needs an edge between every consecutive pair. An action needs all of its preconditions.
+The temperature is the input; comparing it with the freezing threshold is processing; the displayed message is the output. [Back to §1.2](#s1-2)
 
-Feedback: BFS queues are [A,B], [B,G], [G,C], then stop on G. Removal order is S,A,B,G; path is S-A-G with two actions. DFS via B may return S-B-C-G with three actions. Walk then Plug succeeds with the stated initial facts. Without socket_working, Plug is blocked.
+### Lab 2 • Little Man Computer {#ans-lab-2}
 
-Review: Test Bank TF12-TF15, MC11-MC14 and OE04.
+With inputs 7 and 5 the output is **12**. The label first refers to memory box 6, the box after the six instructions, so STA first becomes **306** (3 means store, 06 is the address). Program counter and accumulator after each step: INP: 1, 7; STA: 2, 7 (box 6 now holds 7); INP: 3, 5; ADD: 4, 12; OUT: 5, 12 (output shows 12); HLT: the program stops. Each step is one fetch–decode–execute cycle: the program counter rises by 1 on every fetch. With SUB and inputs 5 then 7, the output is **2**: the accumulator holds the second number, 7, and SUB takes away the stored first number, 5. Order matters. [Back to Lab 2](#lab-2)
 
-### Explore a curated resource
+### Try it • §1.3 {#ans-try13}
 
-UC Berkeley CS188, “1.3 Uninformed Search”: https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html . Compare the Depth-First Search and Breadth-First Search sections. Task: identify the frontier discipline of each, then explain why equal costs matter for a fewest-action BFS result. The page also covers complexity notation and tree-search limitations beyond this activity. The English text needs no login. Our graph, queue trace and Activity 4 provide a local fallback. Inspected by the assistant on 30 October 2026; team access checking remains pending.
+unknown → “Is the room open?”; closed → “Do not recommend this room.”; open → “Offer the open room as a candidate.” The weakness is **maybe**: it falls through to the ELSE branch and the program offers the room, a logic error. Validation (§1.4) should reject unexpected status words. Without the colon, Python reports `SyntaxError: expected ':'` and **no line runs**, not even the lines before the mistake, because Python checks the whole file before executing it.
 
-### Chapter 4 quiz
+![Real output of room_status.py for unknown, closed and maybe (27 November 2026).](../assets/screens/room-status.png)
 
-Attempt these before opening the answers below. Give reasons where requested.
+[Back to §1.3](#s1-3)
 
-1. What path does the displayed BFS return from S to G, and how many actions does that path contain?
-2. Why is the removal order S, A, B, G different from the returned path?
-3. If DFS explores B before A, what first solution path may it find? Is it a fewest-action path here?
-4. Why is “plug in, then walk” invalid from the given starting state? What fact blocks plugging in if socket_working is unknown?
+### Activity A • Write a testable instruction {#ans-act-a}
 
-Concept sources: [Source 6][Source6], [Source 9][Source9]. The learner/room examples and diagrams are original teaching models.
+Example requirement: “If the room is known closed, do not recommend it and tell the learner it is closed.” The input condition is “known closed”; the expected output is “no recommendation, plus a closed-status message.” The adviser printed “Room A is known closed; these rules do not support recommending it,” which meets the requirement. A classmate can judge this because the condition and the observable result are both stated. [Back to Activity A](#act-a)
 
+### Activity B • Catch a stale result {#ans-act-b}
 
-<details>
-<summary>Reveal quiz answers</summary>
+Expected: yesterday, Room A supported; today, Room A known closed and not recommended. The adviser recomputes from the current facts on each run, so the second run prints the closed message. A program that saved yesterday’s recommendation would still show Room A: expected and actual would differ, and the test would fail. A single successful test checks one state; the update test checks a **transition**, which is where stale results hide. [Back to Activity B](#act-b)
 
-1. S → A → G, containing two actions (two arrows).
-2. Search explores alternative branches. The final path follows parent links; there is no A → B arrow.
-3. S → B → C → G, with three actions. It is longer than the two-action path in this example.
-4. Plugging in requires at_desk before the walk. If socket_working is unknown, that required precondition is not established.
+### Try it • §1.5 {#ans-try15}
 
-</details>
+1 rejects, 2 accepts, 6 accepts, 7 rejects. Also test a middle value such as 4. In seat_check.py, change the condition to `2 <= seats <= 6` and the test list to these values; after the change, run every test again (a regression check). [Back to the worked example](#we-boundary)
 
-## Chapter 5: Build a small expert system
+### Chapter 1 quick check {#ans-ch1}
 
-Outcome: Separate general rules, case facts, and the inference engine in a small expert-system design.
+1. Application software: it performs a task for its user. 2. RAM holds the programs and data in use and is fast; storage keeps files permanently and is larger. RAM is volatile, so unsaved work is lost when power fails. 3. The address of the next instruction; during a fetch the instruction at that address is copied and the program counter increases by 1. 4. A compiler translates the whole program before it runs; an interpreter translates and runs it statement by statement. 5. A requirement states the desired behaviour; a test case supplies specific inputs and an expected result to check it. 6. No. Run a separate unknown-status case with an independently predicted answer. [Back to the quick check](#qc-1)
 
-Vocabulary before you start. The user interface is the part a person interacts with. The knowledge base stores general represented knowledge; working memory stores current-case facts; the inference engine is the procedure applying the rules.
+### Recall test • §2.1 {#ans-rec21}
 
-Goal: identify the pieces of a rule-based expert system.
+No. Enrolled(Mina, AI101) is a fact: it states one case. A rule has a condition and a conclusion, such as IF Enrolled(x, AI101) THEN CanReadNotes(x), and can apply to many students. [Back to §2.1](#s2-1)
 
-### 5.1 Put domain knowledge in a usable form
+### Lab 3 • Prolog knowledge base {#ans-lab-3}
 
-An expert system applies represented domain knowledge to a bounded task. A classic rule-based design separates general rules, current-case facts, and a reasoning procedure. Our study-space adviser is a simplified learning example, not a substitute for a complete room-booking service.
+Results (checked with examples/room_rules.pl): enrolled(mina, ai101) → **true**. enrolled(ai101, mina) → **false**. can_read_notes(Who) → **Who = mina**, then Next gives **Who = lee**. can_read_notes(sam) → **false** (Sam is enrolled in bio200). recommend(mina, Room) → **Room = room_a**. open(room_b) → **false**. (a) The argument order is person, course; no fact has a course first. (b) No. Prolog uses the **closed-world assumption**: false means “cannot be proved from this program”, not “known to be false”. Our adviser makes the opposite policy choice and asks when status is unknown (§2.2). (c) Backward chaining: Prolog starts from the goal, finds the recommend rule, then tries to prove suitable(mina) and open(Room). [Back to Lab 3](#lab-3)
 
-![General rules and current-case facts feed the inference engine; it produces a conclusion and explanation.](../assets/expert-system.png)
+### Activity C • Rule direction {#ans-act-c}
 
-A knowledge base and current facts feed an inference engine, which returns a conclusion and explanation.
+(a) The rule supports entry. (b) The gate condition is missing, so the rule does not support entry; nothing is proved either way. (c) “May enter” alone proves neither a ticket nor an open gate: a staff pass might be another route to the same result. The truth table’s IF A THEN B column is false in one row only: A true and B false. [Back to Activity C](#act-c)
 
-*Figure: A knowledge base and current facts feed an inference engine, which returns a conclusion and explanation. Original diagram.*
+### Activity D • Be the inference engine {#ans-act-d}
 
-### 5.2 Make the interface gather the right facts
+A: R1 adds suitable, then R2 adds recommend; then nothing changes. B: R1 adds suitable only; R2 lacks open, so ask “Is the room open?” C: R1 lacks quiet, so neither conclusion follows. Missing support for a recommendation does not establish its opposite. Transfer: group_room_open is missing. A rule label identifies a rule; it does not give it priority. [Back to Activity D](#act-d)
 
-A user interface collects the learner’s needs and obtains room information. Working memory holds those current-case facts. The inference engine matches them against rules in the knowledge base and records conclusions.
+### Try it • §2.4 {#ans-try24}
 
-### 5.3 Keep updating the knowledge
+(a) The B route takes 3 × 1 = 3 minutes; the A route takes 2 × 10 = 20 minutes. “Fewest edges” and “least time” are different questions. (b) BFS still removes S, A, B, G and finds S → A → G, because A’s branch is explored first and G is already queued when B is expanded. DFS now removes S, B, G and finds S → B → G, the new direct edge. [Back to §2.4](#s2-4)
 
-Rules might come from policy documents or people who understand the domain. Check their meaning with examples. Room facts can become stale; a clear explanation should reveal which facts were used and when they were obtained.
+### Activity E • Remove one precondition {#ans-act-e}
 
-Useful separation. Changing a room rule need not mean redesigning the user interface. Separating knowledge and reasoning makes inspection easier, but changes still need tests.
+Walk runs: at desk is added and at entrance removed. Plug cannot run: socket working is missing, as the checker reports. The plan has not reached its goal. The missing fact does not prove the socket is broken: ask for that information. With Plug first, the checker reports that at_desk is missing. [Back to Activity E](#act-e)
 
-Goal: connect collected inputs, a rule chain, and an explainable result.
+### Activity F • Predict before running {#ans-act-f}
 
-Case facts: `quiet`, `power`, `open_A`, `quiet_A`, `power_A`.
+Full case: R4, then R5; Room A is supported. Without open_A: R4 only; the adviser asks whether Room A is open. Both open_A and closed_A: validation rejects the input before any rule runs. Choosing one status silently could recommend a closed room; rejecting the conflict asks for correct information. [Back to Activity F](#act-f)
 
-The two rules / Positive conditions only
+### Lab 4 • ELIZA {#ans-lab-4}
 
-```text
-R4: quiet AND power -> needs_quiet_power
-R5: needs_quiet_power AND open_A AND quiet_A
-    AND power_A -> recommend_A
-```
+Mini ELIZA replies: “Why do you need a quiet room?”; “How long have you been tired because of exams?”; “Tell me more about your family.”; “Please go on.” In the second sentence the “I am” rule is listed before the “because” rule, and the first matching rule wins. A nonsense example: “I need you to listen” gives “Why do you need I to listen?”, because the pronoun swap turns “you” into “I” without knowing grammar. The online ELIZA has many more rules, so its replies vary, but the same giveaways appear: echoed words, and general replies when no keyword matches. An appropriate reply does not prove understanding; it shows that a pattern matched. [Back to Lab 4](#lab-4)
 
-- What does R4 add? needs_quiet_power
-- What does R5 add? recommend_A
-- Why recommend A? A meets the known requirements.
+### Chapter 2 quick check {#ans-ch2}
 
+1. Mina is enrolled in AI101. The first argument is the person, the second the course; swapping them changes the claim. 2. R1 adds suitable; R2 lacks open. 3. No edge connects A to B. 4. R4 uses learner needs; R5 also needs actual room properties. 5. No. The trace establishes support inside the model; the input still needs verification. 6. It cannot be proved from the program’s facts and rules (closed-world assumption); it is not a statement that the fact is known to be false. 7. It matches keywords and fills templates; it has no representation of what the words mean, as its grammatical mistakes and general replies show. [Back to the quick check](#qc-2)
 
-### 5.4 Repeat until no new fact is added
+<!--page-->
 
-A simple engine scans the rules, adds supported conclusions, and repeats if anything new appeared. Store facts as a set (a collection without duplicates) and record each derivation. For these positive rules over finitely many possible facts, ignoring duplicate conclusions allows the process to stop.
+## References and learning resources
 
-### 5.5 Handle gaps instead of guessing
+Access note: every link below was opened and its named section confirmed on 25–26 November 2026. Public pages normally open without an account. Course pages can move; the section and heading identify the intended reading. The printed worked examples and captured outputs are the offline fallback for every resource.
 
-If open_A is not known, R4 can still fire but R5 cannot. Ask for A’s status. If two rooms qualify, a separate policy can rank candidates or show both; the rules have not automatically chosen a unique winner.
+These selected resources are for clarification and practice, not extra material to memorise. All diagrams and fictional cases are carried forward from the DLLM source, prepared with AI assistance.
 
-Naming matters. quiet and power are learner needs; quiet_A and power_A are room properties. Never substitute one for the other.
+**Little Man Computer (Lab 2, §1.2):** Peter Higginson’s browser simulator of a simple CPU. Use it to watch the program counter and accumulator change as you STEP through a program. Free, no account; works on desktop browsers. Offline alternative: the LMC panel in the interactive guide. [peterhigginson.co.uk/lmc](https://peterhigginson.co.uk/lmc/)
 
-### Optional demonstration: run the same rules
+**SWISH (Lab 3, §§2.1–2.3):** the SWI-Prolog project’s web environment. Paste examples/room_rules.pl, run the six queries, and explain each answer. No account needed to run code. Offline alternative: the expected results in the Lab 3 answer. [swish.swi-prolog.org](https://swish.swi-prolog.org/)
 
-If you have Python 3 installed, run this command from the repository folder:
+**ELIZA (Lab 4, §2.8):** a JavaScript version of Weizenbaum’s 1966 chatbot hosted at NJIT. Try to make it reveal that it only matches patterns. No account. Offline alternative: examples/eliza_mini.py or the interactive guide’s ELIZA panel. [web.njit.edu/~ronkowit/eliza.html](https://web.njit.edu/~ronkowit/eliza.html)
 
-```bash
-python3 examples/study_space_adviser.py
-```
+**Software:** Harvard CS50x 2025, Lecture 0 notes, “Algorithms” and “Pseudocode.” Use the examples to distinguish a plan from its implementation; write your own three-line room-status algorithm. The longer notes go beyond this module. Offline alternative: §1.3. [cs50.harvard.edu/x/2025/notes/0](https://cs50.harvard.edu/x/2025/notes/0/)
 
-The [example source](../examples/study_space_adviser.py) runs four labelled cases: all facts, missing availability, known closed, and contradictory status. It prints which rules fired and why. No packages or network connection are needed. A new call starts with fresh case facts, so old conclusions do not leak into another case.
+**Rules and logic:** UC Berkeley CS188 online textbook, §10.3 “Propositional Logic” and §10.6 “Forward Chaining.” Compare one truth-table row and one rule application with §§2.2–2.3. The textbook uses more formal notation. Offline alternative: Activity D. [Propositional logic](https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html) and [Forward chaining](https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html)
 
-Expected full-case trace: `R4` derives `needs_quiet_power`; `R5` derives `recommend_A`. When `open_A` is unknown, the program asks for status. When `closed_A` is known, it reports the room as closed. The invalid combination `open_A` plus `closed_A` is rejected before reasoning. These are policies of our teaching example, not automatic properties of every symbolic AI system.
+**Search:** UC Berkeley CS188 online textbook, §1.3 “Uninformed Search” (§1.3.1 DFS, §1.3.2 BFS). Identify the frontier rule for BFS and DFS, then explain the two paths in §2.4. Skip the complexity analysis. Offline alternative: the printed queue trace and examples/search_demo.py. [Uninformed search](https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html)
 
-### Activity 5: Run the adviser, then remove one fact
+**Planning:** Poole and Mackworth, Artificial Intelligence: Foundations of Computational Agents, first edition, §8.2 “Forward Planning.” Use it to check preconditions and effects in §2.5. [artint.info §8.2](https://artint.info/html1e/ArtInt_206.html)
 
-Goal: distinguish learner needs from room properties and inspect an expert-system trace.
+**Expert systems:** CLIPS 6.4 User’s Guide, Chapter 1 “Just the Facts” and Chapter 2 “Following the Rules.” Our model illustrates the concepts; no CLIPS installation is needed. [CLIPS User’s Guide (PDF)](https://www.clipsrules.net/documentation/v642/ug642.pdf)
 
-Preparation: read the five symbols and R4/R5 above. Paper works for the whole activity. Optional computer route: Python 3, the supplied examples/study_space_adviser.py, and a terminal. No packages, login or internet are needed after Python is available.
+<!--page-->
 
-Task: predict the output with quiet, power, open_A, quiet_A, power_A. Apply R4 and R5 on paper. Optionally run `python3 examples/study_space_adviser.py` from the package folder and compare its four labelled cases. Remove quiet_A from your full input set and predict again. For a meaningful code change, add a labelled missing-quietness case to the cases list and run it; preserve the original file as a comparison.
+## Video practice and offline alternatives
 
-Observation: record the rules fired, new facts, missing conditions and displayed status. In the missing-quietness case, distinguish an unknown property from a claim that the room is noisy.
+The three DLLM MP4 files are separate assignment attachments. Open them in an ordinary local media player; no account or internet connection is needed after download. DLLM_Stage3_FinalVideoGuide.pdf gives their complete scripts and actual timestamps. These are original AI-assisted teaching adaptations of the guide’s concepts. The videos cover §§1.4–2.7; §1.1–§1.3 hardware and languages, Prolog and §2.8 ELIZA are practised in this guide and the test bank only.
 
-Reflection: why can the learner fact quiet not replace quiet_A? Which component stores R5, and which applies it?
+**Video 01 — Software and Symbolic AI, 13:15.** Watch the essential module route, then pause at the three-case inference task at 05:57; the debrief starts at 06:45. Offline: Activity D. Answer with the first missing condition, not just yes or no.
 
-Hint: needs_quiet_power comes from learner needs, while R5 also requires the room’s three properties.
+**Video 02 — Facts Rules Inference, 5:20.** Watch Jonathan’s doors for §§2.2–2.3 and §2.7. At 04:18, pause and predict which rule is blocked before the explanation at 04:26. Notice the difference between a given fact and a derived permission. The controller opening the gate is an action after inference. Offline: trace R1 and R2 in Activity D.
 
-Feedback: all five inputs support R4 then R5. Without quiet_A, only needs_quiet_power follows and recommend_A is unsupported. R5 belongs to the knowledge base; the inference engine applies it to working memory. The optional program’s generic missing-property message asks the user to check remaining needs/properties; it does not infer noisy.
+![Video 02 at 01:50: Rule 2 uses the derived fact verified and the reading door_powered; inference is shown step by step.](../assets/video02-example.png)
 
-Offline fallback: use the exact rules and expected trace in this chapter. The program output capture below shows the assistant-run demonstration, not a teammate review.
+**Video 03 — Tests and Valid Plans, 3:22.** At 00:43, pause and identify an input exposing the booking-range bug. At 02:19, pause as soon as the prompt starts (the answer follows straight away) and predict whether Plug can run first. Offline: the boundary table in §1.5 and Activity E in §2.5.
 
-Review: Test Bank TF16-TF18, MC15-MC17 and OE05.
+![Video 03 at 01:20: expected and faulty results for 0, 1, 4 and 5 on the number line.](../assets/video03-example.png)
 
-### Captured demonstration output
-
-The following excerpt comes from executing the supplied Python program on 30 October 2026. It is a reproducible assistant check.
-
-```text
-All five facts
-Inputs: open_A, power, power_A, quiet, quiet_A
-R4: power AND quiet -> needs_quiet_power
-R5: needs_quiet_power AND open_A AND power_A AND quiet_A -> recommend_A
-Room A is supported by the current facts and rules.
-
-Missing availability
-Inputs: power, power_A, quiet, quiet_A
-R4: power AND quiet -> needs_quiet_power
-Availability is unknown. Ask: Is room A open?
-
-Known closed
-Inputs: closed_A, power, power_A, quiet, quiet_A
-R4: power AND quiet -> needs_quiet_power
-Room A is known closed; these rules do not support recommending it.
-
-Conflicting status
-Inputs: closed_A, open_A, power, power_A, quiet, quiet_A
-Validation: Conflicting status: room A cannot be open and closed in this model.
-```
-
-### Chapter 5 quiz
-
-Attempt these before opening the answers below. Give reasons where requested.
-
-1. What is the difference between the knowledge base, working memory, and inference engine?
-2. With the five shown input facts, which intermediate fact and final recommendation are derived?
-3. If open_A is absent, what can R4 still derive, and why can R5 not produce recommend_A?
-4. Why should an engine avoid repeatedly adding an already-known fact? What extra policy is needed if several rooms qualify?
-
-Concept sources: [Source 7][Source7], [Source 4][Source4], [Source 10][Source10]. The learner/room examples and diagrams are original teaching models.
-
-
-<details>
-<summary>Reveal quiz answers</summary>
-
-1. The knowledge base holds general knowledge such as rules; working memory holds case facts; the engine applies the rules.
-2. R4 derives needs_quiet_power. With all A properties established, R5 derives recommend_A.
-3. R4 derives needs_quiet_power. R5 lacks its required open_A condition, so its conclusion is unsupported.
-4. Duplicate handling avoids useless repeated work. Ranking or presenting multiple candidates needs an explicit selection policy.
-
-</details>
-
-## Chapter 6: Test, explain, and improve
-
-Outcome: Design normal, missing-information, inconsistent-input, and update tests; explain the limits of a reasoning trace.
-
-Vocabulary before you start. A test case specifies starting inputs and an expected result. An explanation trace records the supporting facts and reasoning steps; coverage describes which situations the model or tests address.
-
-Goal: compare actual results with expectations and look for missing cases.
-
-### 6.1 Start with a concrete expected result
-
-A test specifies the initial facts, rules or policy, and expected output. Decide the expectation independently of the program’s output. Test rule logic as well as input validation and the displayed explanation.
-
-- All five case-study facts: Derive needs_quiet_power and recommend_A.
-- No open_A fact: Do not derive recommend_A through R5; ask for status.
-- Both open_A and closed_A: Flag the inconsistent input under our validation policy.
-- Replace open_A with closed_A: Recompute; do not retain the old R5 recommendation.
-
-
-### 6.2 Keep rules and inputs consistent
-
-Contradictory room-status inputs should be noticed rather than silently resolved. This adviser uses a validation rule that rejects “open” and “closed” together. If multiple valid recommendations remain, decide how to show or rank them.
-
-Save the case that exposed the bug. A regression test reruns a useful case after later changes. Example: when availability changes, confirm that a recommendation derived from old facts disappears after recomputation.
-
-Goal: explain where symbolic methods help, and what their explanations cannot guarantee.
-
-- Explicit rules are inspectable: Writing and maintaining enough rules takes effort.
-- Reasoning can show a clear trace: A clear trace can still use mistaken premises.
-- Domain constraints are expressible: Unrepresented situations may fall outside coverage.
-- Rules can be edited directly: Changes can interact with other rules unexpectedly.
-
-
-### 6.3 Symbols need a connection to the world
-
-A symbol such as quiet_A means little without a way to establish what counts as quiet and whether room A meets it now. Ambiguous meanings and stale facts can defeat a technically correct rule chain. The application should show missing support and accept corrections.
-
-- Specify: Write the expected result.; Run: Obtain the actual result.; Compare: Explain a match or investigate a difference.
-
-
-### 6.4 Symbolic and learned methods can cooperate
-
-A learned component is a model whose behaviour is fitted from data. As an original design extension, a symbolic component could check policy rules while a learned component estimates a property from data. These approaches are not mutually exclusive. If a sensor model estimates room noise, treat the estimate and its uncertainty appropriately rather than pretending it is an infallible logical fact.
-
-Final self-check. Can you state the software’s purpose, define its symbols, trace a rule, name a missing fact, and design a test that could reveal an error? If so, you can explain the core of this module.
-
-### Activity 6: Catch the stale recommendation
-
-Goal: design tests that reveal missing support, conflicts and stale conclusions.
-
-Preparation: R4/R5, the five full-case input facts, paper, and optionally the supplied Python example.
-
-Task: write expected outcomes for four cases before running: all five facts; remove open_A; supply open_A and closed_A together; and replace open_A with closed_A after an earlier successful case. Trace or run them. Propose one improvement and a test that would check it.
-
-Observation: compare actual and expected outcomes. Keep the before/after input sets and note whether recommend_A remains after support changes.
-
-Reflection: what does a passing logic test establish, and what must still be checked about the real room? How could timestamps help?
-
-Hint: clear derived facts and recompute each fresh case. The explicit validation policy rejects contradictory room status.
-
-Feedback: the full case supports recommend_A; missing availability prompts a question; contradictory status is rejected; known closed must not retain the previous recommendation. A plausible improvement displays when room facts were last checked and requests confirmation when they are stale. A clear trace alone does not verify the world.
-
-Review: Test Bank TF19-TF20, MC18-MC20 and OE06.
-
-### Chapter 6 quiz
-
-Attempt these before opening the answers below. Give reasons where requested.
-
-1. For the case-study rules, what should happen when open_A is missing? How is this different from known closed_A?
-2. Under the stated validation policy, what should happen if both open_A and closed_A are supplied?
-3. Why does an explanation trace not guarantee that the suggested room is actually suitable now?
-4. Name one strength and one limitation of symbolic AI. Give one sensible role for a learned component alongside rules.
-
-Concept sources: [Source 1][Source1], [Source 7][Source7]. The learner/room examples and diagrams are original teaching models.
-
-
-<details>
-<summary>Reveal quiz answers</summary>
-
-1. Missing status calls for more information. Known closed_A supplies negative availability information; R5 still lacks open_A.
-2. Flag or reject the inconsistent case before presenting a status-dependent recommendation.
-3. The premises may be wrong, stale, or poorly defined even if the derivation follows its rules correctly.
-4. Example: inspectable rules, but costly maintenance. A learned model could estimate noise while rules check stated constraints.
-
-</details>
-
-## Glossary
-
-- Software: Programs and supporting instructions/data that perform tasks.
-- Algorithm: Clear steps for solving a specified task.
-- Symbol: A defined representation of an entity, property, or idea.
-- Fact: A statement accepted for the current reasoning case.
-- Predicate: A named property or relationship with arguments.
-- Knowledge base: Stored represented knowledge, including rules or facts.
-- Inference: Deriving a conclusion using supported reasoning steps.
-- Rule: An explicit relationship between conditions and a conclusion.
-- Forward chaining: Starting with facts and deriving their consequences.
-- Backward chaining: Starting with a goal and seeking its required support.
-- Working memory: The facts held for the current case.
-- Inference engine: The procedure that applies knowledge to case facts.
-- State: A description of the relevant situation in a search model.
-- Goal test: A check that a target condition has been reached.
-- Precondition: A condition that must hold before an action is applied.
-- Effect: A modelled change caused by an action.
-- Expert system: A system applying domain knowledge to a bounded task.
-- Regression test: A retained test used to detect a returning defect.
-- Premise: A condition used to support an inference.
-- Subgoal: A smaller goal that supports another goal.
-- Frontier: Search states or partial paths still waiting to be explored.
-- Boolean: A true-or-false value.
-- Pseudocode: A readable algorithm description independent of one programming language.
-
-
-## References
-
-These sources support the underlying concepts. The worked room examples, activities, lists of expected outcomes, and diagrams were written for this module; no source illustrations or textbook passages were copied. Sources reopened and checked for the relevant concepts on 29 October 2026. Older course editions are identified deliberately. References explain the concepts; the room rules and validation policies are original, simplified teaching choices.
-
-- Source 1. Quiroz-Vázquez, Camilo. IBM Think, *What is software development?* Software types, user needs, development stages, and testing. https://www.ibm.com/think/topics/software-development
-- Source 2. Malan, David J. Harvard CS50x 2025, *Lecture 0*, sections on inputs/outputs, algorithms, pseudocode, and Boolean expressions. https://cs50.harvard.edu/x/2025/notes/0/
-- Source 3. UC Berkeley CS 188, *10.3 Propositional Logic*. Propositions, truth assignments, and logical connectives. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html
-- Source 4. UC Berkeley CS 188, *10.6 Forward Chaining*. Applying supported implication rules to add conclusions. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
-- Source 5. Harvey, Brian. UC Berkeley, *Reasoning with Computers*, section “Forward and Backward Chaining”. Directions of reasoning and the need to state an inference system's limits. https://people.eecs.berkeley.edu/~bh/logic.html
-- Source 6. UC Berkeley CS 188, *1.3 Uninformed Search*. Frontiers, breadth-first and depth-first exploration, and equal-cost conditions for BFS optimality. https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
-- Source 7. UC Berkeley CS 188, *10.1 A Knowledge Based Agent*. Knowledge bases and drawing conclusions from represented knowledge. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/knowledge.html
-
-- Source 8. UC Berkeley CS 188, *10.7 First Order Logic*. Objects, predicates, arguments, and variables. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/first-order-logic.html
-- Source 9. Poole, David, and Alan Mackworth. *Artificial Intelligence: Foundations of Computational Agents*, first edition, section 8.2, “Forward Planning”. States, action preconditions/effects, and plans. https://artint.info/html1e/ArtInt_206.html
-- Source 10. Giarratano, Joseph C. *CLIPS 6.4 User’s Guide*, “Just the Facts” and “Following the Rules”. Rule-based expert systems, facts, and inference engines. https://www.clipsrules.net/documentation/v642/ug642.pdf
-
-[Source1]: https://www.ibm.com/think/topics/software-development
-[Source2]: https://cs50.harvard.edu/x/2025/notes/0/
-[Source3]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html
-[Source4]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
-[Source5]: https://people.eecs.berkeley.edu/~bh/logic.html
-[Source6]: https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
-[Source7]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/knowledge.html
-
-[Source8]: https://inst.eecs.berkeley.edu/~cs188/textbook/logic/first-order-logic.html
-[Source9]: https://artint.info/html1e/ArtInt_206.html
-[Source10]: https://www.clipsrules.net/documentation/v642/ug642.pdf
+**Running the examples:** Python 3 only, with no additional packages. From the extracted source folder run any command shown in the activities, for example `python3 examples/study_space_adviser.py`; Windows may use `py -3`. Captured outputs are in examples/outputs/. Change current input facts and predict the next message before running; do not inject yesterday’s derived recommendation as a new input.
