@@ -1,0 +1,55 @@
+# Improvement Summary: Study Guide and Test Bank
+
+Team DLLM • Edition 4.0 • 27 November 2026 (revised after teacher feedback received 26 November 2026)
+
+## Basis for the revision
+
+Sources: the teacher’s written feedback on the team’s materials (received 26 November 2026; the study-guide, test-bank and Markdown points are answered here), the Final Study Guide and Test Bank brief, and earlier revision requests from the Content Lead recorded in docs/ai-use.md. AI assistance is documented in docs/ai-use.md. No classmate trial result or team approval has been invented; a non-author review of every question and a beginner trial are still required (see “Not yet evidenced”).
+
+## Teacher feedback and what changed
+
+| Feedback | What changed and why | Location and how it was checked |
+|---|---|---|
+| Study guide did not cover all necessary knowledge points. | Added the missing core topics without renumbering existing sections: the main hardware parts and their roles, system software, the operating system and device drivers (§1.1); the CPU, registers and the fetch–decode–execute cycle (§1.2); machine code, assembly, high-level languages, assemblers, compilers and interpreters (§1.3); normal, boundary and invalid test data and syntax, runtime and logic errors (§1.5); Prolog facts, rules, queries and the closed-world assumption (§2.1); informed search (§2.4); a real expert system (MYCIN) and expert-system limits (§2.6); a new §2.8 on ELIZA and pattern-matching chatbots. The recall sheet and glossary gained the new terms. | DLLM_Final_Study_Guide.pdf §§1.1–2.8 (41 pages). Module outline updated (content/module-outline.md). Each new topic is tested in the bank and listed in DLLM_Coverage_Map.pdf. |
+| Learning activities not rich or well designed; paper-and-pencil activities are less attractive than ones using electronic platforms or real code. | Every activity now has an on-screen route. Four new Labs use real platforms and programs: Lab 1 runs examples/my_computer.py on the learner’s own computer; Lab 2 steps through a program on the Little Man Computer; Lab 3 queries a Prolog knowledge base in SWISH; Lab 4 tests ELIZA. Activities A–F now run the team’s Python programs or the interactive page’s simulators; the worked boundary example asks learners to edit and re-run seat_check.py. Paper routes remain as a fallback. | Guide Labs 1–4 and Activities A–F. All program outputs quoted in the guide were produced by running the programs; tests/ (18 tests) checks them. |
+| Activities lacked clear instructions and visual cues such as screenshots of the interface. | Each activity now has the same structure (Goal, You need, numbered Steps, Predict first, Reflect, No computer?, Check your work) and a screenshot of the interface or the program output the learner should see: 12 screenshots plus a labelled layout sketch for SWISH. | Guide pages 4–24; assets/screens/. Screenshots were captured from the actual programs and from DLLM_Interactive_Study_Guide.html on 26 November 2026. |
+| Answers should not be placed directly after the exercises or activities. | All feedback, quick-check answers and Try-it answers moved to a new “Answers and feedback” section at the back. Each task ends with a “Check your work” link to its answer; each answer links back. | Guide pages 26–29. 83 internal links checked in the PDF: every task link opens its answer page and every “Back to” link returns to the task. See the first image below. |
+| Did not have images where there should be images (for example, a photo of the CPU when discussing the CPU). | Added a labelled illustration of the CPU, RAM, SSD and input/output devices (§1.1), a real screenshot of the learner’s own hardware report (Lab 1), new diagrams for the fetch–decode–execute cycle and translators, and screenshots for every activity. A second pass on 27 November added nine teaching diagrams to the sections that still had no picture: input–process–output (§1.2), a flowchart of room_status.py (§1.3), testable requirements and validation (§1.4), the three kinds of error with real Python messages (§1.5), the parts of a Prolog fact, rule and query, IF–THEN as sets (§2.2), backward chaining (§2.3), what a reasoning trace can show (§2.7) and how ELIZA builds a reply (§2.8), plus the room_status.py output in the answers. Every section now has at least one image (33 in total). | Guide §§1.1–2.8 and assets/ (PNG with editable SVG). **Not fully done:** real photographs of a CPU, RAM and an SSD could not be downloaded in the production environment; the team should add photographs (team photos or freely licensed images) to assets/photos/ and credit them in assets/README.md. |
+| Content Lead review, 27 November: the text looked cluttered next to the new visual aids, with long paragraphs for concepts. | Every concept explanation was rewritten into short paragraphs (one to three sentences) and lists of key terms; no fact or definition was removed, so the test bank still matches. Body text is slightly larger (10.6 pt) with more line spacing (16 pt) and more space between paragraphs and around pictures. When a picture does not fit at the bottom of a page, the next few lines of text now fill the space and the picture moves to the top of the next page, instead of leaving a gap. | DLLM_Final_Study_Guide.pdf (41 pages; was 35) and DLLM_Interactive_Study_Guide.html. All pages rendered and inspected. |
+| Did not set necessary hyperlinks (table of contents, resource links). | Kept the clickable contents page, bookmarks and resource links, and added internal links between every task and its answer, plus links to the three online platforms. | PDF link annotations counted: 83 internal and 13 web links; contents entries open the right pages. |
+| Guide not attractive or visual enough; did not follow visual design principles. | One consistent page structure per activity type; numbered steps with hanging indents; screenshots beside the steps they illustrate; consistent labels; whole sections flow without forced half-empty pages (39 pages in the first draft, 32 after layout fixes, 41 after the readability pass); headings kept with their text. | All pages rendered and inspected. See the second and third images below. |
+| Test bank questions could not be used directly as exam questions; some too simple; some needed context; not all self-contained. | Every question rewritten to be self-contained: rules, graphs, programs, predicates and definitions are stated in the question (for example MC14 now gives the graph’s edges and the search settings). Simple recall items were replaced by application items (TF01 now asks about a touchscreen as both input and output device; MC28 traces an LMC program). Extended responses carry marks and a marking scheme. | content/practice-bank.md; DLLM_Final_Test_Bank.docx and .pdf. Computed answers checked by running code: LMC traces (MC28, OE09), ELIZA replies (MC39, OE12), Prolog queries (MC34, OE11), BFS paths (MC14, MC15). |
+| Coverage insufficient; did not test all basic and important knowledge points; 20 + 20 + 6 is only the minimum. | Expanded to 40 true/false, 40 multiple-choice and 12 extended responses. Items 01–24 keep their topics so slide and video references stay valid; items 25–40 and OE09–OE12 cover the new knowledge points. Every section has at least one true/false and one multiple-choice item and at least four items in total. Multiple-choice keys are balanced (10 each of A–D). | DLLM_Coverage_Map.pdf lists every item by section, with the slides and video timestamps. |
+
+**Answers moved to the back (before and after):**
+
+![Before: edition 3.0 page 6 printed the feedback directly under Activity B. After: page 11 ends with a link; page 27 holds the answer with a link back.](../assets/evidence/guide-answers-before-after.png)
+
+**New hardware content and Lab 1 (before and after):**
+
+![Before: edition 3.0 §1.1 had no images and no activity. After: edition 4.0 §1.1 shows the main parts and Lab 1 on the learner's own computer.](../assets/evidence/guide-hardware-before-after.png)
+
+**Paper activity to real program (before and after):**
+
+![Before: Activity E was paper only. After: Activity E runs examples/plan_checker.py and shows its output.](../assets/evidence/guide-activity-before-after.png)
+
+**Test bank (before and after):** TF01 before: “A phone screen is hardware.” After: “A smartphone touchscreen is a hardware device that acts as both an input device and an output device.” MC14 before: “Edges: S→A, S→B, A→G, B→C, C→G. BFS explores A before B and tests the goal on removal. What path is returned?” After: the same question also states equal costs, that states are marked when added, and where the search starts, so it can be answered without the guide.
+
+## Earlier revisions (21–26 November)
+
+| Feedback or problem | What changed and why | Location and check |
+|---|---|---|
+| The 3 November §1.5 had no example of a test that passes while a bug remains. | Added the 1–4 seat boundary example with the faulty condition 0 ≤ seats ≤ 4 and a runnable check. | Guide §1.5 worked example; examples/seat_check.py prints one FAIL line. |
+| Stage 2 deck pointed to “Guide Activities 3–6”, but the guide uses Activities A–F. | All resources use one numbering for sections, activities and question IDs. | Checked across guide, slides, notes, video guide and coverage map. |
+| Self-check 25 Nov: no contents page with page numbers and no PDF bookmarks. | Added a clickable contents page and bookmarks. | Guide page 2. |
+| Self-check 25 Nov: false true/false answers did not always state the correct version. | Every false item now has a “Corrected:” statement. | Answer key, all 21 false items. |
+| Content Lead request 26 Nov: make the study guide interactive. | Added DLLM_Interactive_Study_Guide.html (offline): answer reveals, simulators, flash cards and a practice arena for every bank question. Rebuilt on 27 November for edition 4.0 with LMC and ELIZA simulators and all 92 questions. A fillable PDF was also made, then dropped at the Content Lead’s request. | Study Guide package; browser-tested. Not yet tried by a learner. |
+| Content Lead request 26 Nov: page decorations looked blocky. | Leftover-space art redrawn as detailed collages matched to each section. | All pages rendered and checked. |
+
+## Suggestions not adopted
+
+The brief names TensorFlow Playground as an optional platform. It is not used: the module is symbolic AI, and §2.7 only contrasts learned models briefly. The interactive web page remains an optional supplement; the PDF guide and Word test bank are the required deliverables.
+
+## Not yet evidenced
+
+A team member other than the author must still check every question with the question-review sheet; a non-author beginner must try at least one Lab and one Activity and the team must record where they became confused; real hardware photographs must be added to §1.1; the online platforms (LMC, SWISH, ELIZA) must be opened once on a school computer to confirm access. None of these results is claimed here.

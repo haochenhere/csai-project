@@ -1,0 +1,209 @@
+--- 21-Nov/content/study-guide.md
++++ 25-Nov/content/study-guide.md
+@@ -8,15 +8,21 @@
+ 
+ No programming or formal logic is assumed. Bring a pen. Cover the feedback while you work. After each chapter, answer its quick check without looking back; then use the bank to practise the sections you missed. The questions rehearse this module, not a prediction of the exam paper.
+ 
+-### Contents and outcomes
++### What you will learn
+ 
+ **Chapter 1 • Software.** 1.1 Hardware and software; 1.2 Inputs, processing and outputs; 1.3 Algorithms and programs; 1.4 Requirements and validation; 1.5 Testing and updates. By the end, classify a component, describe what it does, and design a test with an expected result.
+ 
+ **Chapter 2 • Symbolic AI.** 2.1 Symbols, facts and predicates; 2.2 Logic and IF–THEN rules; 2.3 Forward and backward chaining; 2.4 Search; 2.5 Planning; 2.6 Expert systems; 2.7 Explanations and limits. By the end, trace a conclusion, identify missing evidence, follow a search, and explain what a small expert system can and cannot establish.
+ 
+-**Learning route:** Read Chapter 1, then Chapter 2. Use the section numbers and activity letters across the guide, bank, slides and tutorial guide. A separate release checklist records team verification.
++**Learning route:** Read Chapter 1, then Chapter 2. Section numbers (§1.1–§2.7), activity letters (A–F) and question IDs (TF, MC, OE) are the same in every DLLM resource, so you can move between them without losing your place.
++
++**Companion files:** DLLM_Final_Test_Bank.docx (questions first, answer key after); DLLM_Recall_Sheet.pdf; DLLM_Coverage_Map.pdf (for each section, the matching questions, slides and video timestamps); DLLM_Final_Module_Slides.pptx; DLLM_Stage3_FinalVideoGuide.pdf (viewing order, timestamps and full narration).
+ 
+ **First pass:** Try the two chapter checks. **Second pass:** Practise the worked traces with the final line covered. **Last pass:** Use the recall sheet, then answer an extended question in your own words.
++
++### Contents
++
++<!--toc-->
+ 
+ <!--page-->
+ 
+@@ -309,8 +315,11 @@
+ | Precondition / effect | Needed before an action / changed by the action. |
+ | Rule base / working memory / engine | General rules / case facts / procedure applying rules. |
+ | Testing / debugging | Compare outputs with expectations / locate and repair the cause of a fault. |
++| Validation / regression test | Check that an input is acceptable / repeat earlier tests after a change. |
+ | Boundary | A value at the edge of an allowed range; test on both sides. |
++| Symbolic AI / learned model | Explicit knowledge and rules / behaviour fitted from data. |
+ | Predicate / argument | Property or relation / the entity in a defined position. |
++| Variable | A placeholder such as x that a specific case can replace. |
+ | Frontier / state | States waiting for exploration / a represented situation. |
+ | Trace / reality | Explains support inside the model / still check input accuracy. |
+ 
+@@ -320,36 +329,36 @@
+ 
+ ## References and optional practice
+ 
+-Access note: the linked university notes and planning chapter were checked on 21 November 2026. Public pages normally open without an account. Course pages can move; the section and named heading identify the intended reading. The printed worked examples are the offline fallback.
++Access note: every link below was opened and its named section confirmed on 25 November 2026. Public pages normally open without an account. Course pages can move; the section and named heading identify the intended reading. The printed worked examples are the offline fallback.
+ 
+ The guide, card activities and graph are sufficient offline. These selected readings are for clarification, not extra material to memorise. All diagrams and fictional cases are carried forward from the DLLM source, prepared with AI assistance.
+ 
+ **Software:** Harvard CS50x 2025, Lecture 0 notes, “Algorithms” and “Pseudocode.” Use the examples to distinguish a plan from its implementation; write your own three-line room-status algorithm. The longer notes go beyond this module. Offline alternative: §1.3. https://cs50.harvard.edu/x/2025/notes/0/
+ 
+-**Rules and logic:** UC Berkeley CS188, “Propositional Logic” and “Forward Chaining.” Compare one truth-table row and one rule application with §§2.2–2.3. The textbook uses more formal notation. Offline alternative: Activity D. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html and https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
+-
+-**Search:** UC Berkeley CS188, “Uninformed Search.” Identify the frontier rule for BFS and DFS, then explain the two paths in §2.4. Skip the complexity analysis for this exercise. Offline alternative: the printed queue trace. https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
+-
+-**Planning:** Poole and Mackworth, Artificial Intelligence: Foundations of Computational Agents, first edition, “Forward Planning.” Use it to check preconditions and effects in §2.5. https://artint.info/html1e/ArtInt_206.html
+-
+-**Expert systems:** CLIPS 6.4 User’s Guide, “Just the Facts” and “Following the Rules.” Our paper model illustrates the concepts; no CLIPS installation or commands are needed. https://www.clipsrules.net/documentation/v642/ug642.pdf
++**Rules and logic:** UC Berkeley CS188 online textbook, §10.3 “Propositional Logic” and §10.6 “Forward Chaining.” Compare one truth-table row and one rule application with §§2.2–2.3. The textbook uses more formal notation. Offline alternative: Activity D. https://inst.eecs.berkeley.edu/~cs188/textbook/logic/propositional.html and https://inst.eecs.berkeley.edu/~cs188/textbook/logic/forward.html
++
++**Search:** UC Berkeley CS188 online textbook, §1.3 “Uninformed Search” (§1.3.1 DFS, §1.3.2 BFS). Identify the frontier rule for BFS and DFS, then explain the two paths in §2.4. Skip the complexity analysis for this exercise. Offline alternative: the printed queue trace. https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html
++
++**Planning:** Poole and Mackworth, Artificial Intelligence: Foundations of Computational Agents, first edition, §8.2 “Forward Planning.” Use it to check preconditions and effects in §2.5. https://artint.info/html1e/ArtInt_206.html
++
++**Expert systems:** CLIPS 6.4 User’s Guide, Chapter 1 “Just the Facts” and Chapter 2 “Following the Rules.” Our paper model illustrates the concepts; no CLIPS installation or commands are needed. https://www.clipsrules.net/documentation/v642/ug642.pdf
+ 
+ <!--page-->
+ 
+ ## Video practice and offline alternatives
+ 
+-The three DLLM MP4 files are separate assignment attachments. Open them in an ordinary local media player; no account or internet connection is needed after download. The Tutorial Guide gives their complete scripts and actual timestamps. These are original AI-assisted teaching adaptations of the guide’s concepts.
+-
+-**Video 01 — Software and Symbolic AI, 13:15.** Watch the essential module route, then pause at the three-case inference task at 05:57. Offline: Activity D and its feedback. Answer with the first missing condition, not just yes or no.
++The three DLLM MP4 files are separate assignment attachments. Open them in an ordinary local media player; no account or internet connection is needed after download. DLLM_Stage3_FinalVideoGuide.pdf gives their complete scripts and actual timestamps. These are original AI-assisted teaching adaptations of the guide’s concepts.
++
++**Video 01 — Software and Symbolic AI, 13:15.** Watch the essential module route, then pause at the three-case inference task at 05:57; the debrief starts at 06:45. Offline: Activity D and its feedback. Answer with the first missing condition, not just yes or no.
+ 
+ **Video 02 — Facts Rules Inference, 5:20.** Watch Jonathan’s doors for §§2.2–2.3 and §2.7. At 04:18, pause and predict which rule is blocked before the explanation at 04:26. Notice the difference between a given fact and a derived permission. The controller opening the gate is an action after inference. Offline: trace R1 and R2 in Activity D.
+ 
+-![Video 02 at 01:50: facts support a permission; inference is shown as a sequence.](../assets/video02-example.png)
+-
+-<!--page-->
+-
+-**Video 03 — Tests and Valid Plans, 3:22.** At 00:43, pause and identify an input exposing the booking-range bug. At 02:19, predict whether Plug can run first. Offline: the boundary table in §1.5 and Activity E in §2.5. Zero reveals the bug; Plug first fails because at_desk is missing.
+-
+-![Video 03 at 01:20: compare expected and faulty outputs at both boundaries.](../assets/video03-example.png)
++![Video 02 at 01:50: Rule 2 uses the derived fact verified and the reading door_powered; inference is shown step by step.](../assets/video02-example.png)
++
++<!--page-->
++
++**Video 03 — Tests and Valid Plans, 3:22.** At 00:43, pause and identify an input exposing the booking-range bug. At 02:19, pause as soon as the prompt starts (the answer follows straight away) and predict whether Plug can run first. Offline: the boundary table in §1.5 and Activity E in §2.5. Zero reveals the bug; Plug first fails because at_desk is missing.
++
++![Video 03 at 01:20: expected and faulty results for 0, 1, 4 and 5 on the number line.](../assets/video03-example.png)
+ 
+ **Optional code:** Python 3 only, with no additional packages. From the supplied source directory run `python3 examples/study_space_adviser.py` and `python3 examples/boundary_demo.py`. Windows may use `py -3`. Captured outputs and setup instructions are included. Change current input facts and predict the next message before running; do not inject yesterday’s derived recommendation as a new input.
+--- 21-Nov/content/practice-bank.md
++++ 25-Nov/content/practice-bank.md
+@@ -8,7 +8,7 @@
+ 
+ Start with TF01–TF08 and MC01–MC08 for Software; then work through Symbolic AI. TF21–TF22, MC21–MC22 and OE07 revisit boundary testing. TF23–TF24, MC23–MC24 and OE08 extend reasoning and planning.
+ 
+-For each extended response, write approximately 100 words or more, or an equivalent labelled trace, algorithm, diagram or test table. Explain why steps are justified. Questions come first; all solutions and marking guidance follow.
++Answer every question in this order, then mark your work with the answer key, which starts after OE08 under the heading “Answer key”. For each extended response, write approximately 100 words or more, or an equivalent labelled trace, algorithm, diagram or test table. Explain why steps are justified. Questions come first; all solutions and marking guidance follow.
+ 
+ ## Coverage
+ 
+@@ -224,7 +224,7 @@
+ 
+ Choose one answer.
+ 
+-**MC13 · §2.3** R2 is suitable AND open → recommend. To prove recommend, what does backward chaining seek first?
++**MC13 · §2.3** R2 is suitable AND open → recommend. To support recommend, what does backward chaining seek first?
+ 
+ A. Quiet and solo immediately, ignoring open
+ 
+@@ -394,37 +394,37 @@
+ 
+ **TF01 · True** It is a physical component.
+ 
+-**TF02 · False** It is application software: it performs a task for a user.
++**TF02 · False** It is application software: it performs a task for a user. **Corrected:** A room-booking application is application software.
+ 
+ **TF03 · True** The system can ask for availability instead of naming a room.
+ 
+-**TF04 · False** It is a plan of steps and can be described in pseudocode or plain language.
++**TF04 · False** It is a plan of steps and can be described in pseudocode or plain language. **Corrected:** An algorithm can be written in any precise form; a program implements it in a language such as Python.
+ 
+ **TF05 · True** It specifies both an input condition and an observable response.
+ 
+-**TF06 · False** An acceptable input can still be inaccurate or outdated.
++**TF06 · False** An acceptable input can still be inaccurate or outdated. **Corrected:** Passing validation shows the input is acceptable, not that the room is really open.
+ 
+ **TF07 · True** An independent expectation can reveal a wrong actual result.
+ 
+-**TF08 · False** A changed input needs a separate update test.
++**TF08 · False** A changed input needs a separate update test. **Corrected:** An open-room test checks one state; an update test is needed for a change to closed.
+ 
+ <!--page-->
+ 
+ ## Answer key True or false 9 to 16
+ 
+-**TF09 · False** The first position refers to a person and the second to a course.
++**TF09 · False** The first position refers to a person and the second to a course. **Corrected:** Swapping the arguments changes the meaning of the claim.
+ 
+ **TF10 · True** It needs at least one true input and allows both.
+ 
+-**TF11 · False** The rule gives a sufficient condition for B; another condition might also produce B.
++**TF11 · False** The rule gives a sufficient condition for B; another condition might also produce B. **Corrected:** From IF A THEN B and A, B follows; B alone does not establish A.
+ 
+ **TF12 · True** It applies rules whose conditions are supported and adds new facts.
+ 
+-**TF13 · False** It searches for rules and facts that would support that goal.
+-
+-**TF14 · False** Missing status leaves availability unknown.
+-
+-**TF15 · False** Successively removed states may lie on different branches.
++**TF13 · False** It searches for rules and facts that would support that goal. **Corrected:** Backward chaining starts from the goal and seeks support for it.
++
++**TF14 · False** Missing status leaves availability unknown. **Corrected:** In Mina’s adviser, missing open means availability is unknown, so the adviser asks.
++
++**TF15 · False** Successively removed states may lie on different branches. **Corrected:** The removal order records exploration; the path is rebuilt from parent links (S, A, B, G versus S → A → G).
+ 
+ **TF16 · True** Each depth adds the same cost per action.
+ 
+@@ -434,7 +434,7 @@
+ 
+ **TF17 · True** A missing condition blocks that action.
+ 
+-**TF18 · False** A need and a room property describe different things.
++**TF18 · False** A need and a room property describe different things. **Corrected:** Room A’s quietness must be supplied as quiet_A.
+ 
+ **TF19 · True** Working memory holds the case; the engine carries out the reasoning.
+ 
+@@ -442,11 +442,11 @@
+ 
+ **TF21 · True** The middle value does not distinguish the buggy lower bound from the correct one.
+ 
+-**TF22 · False** Debugging locates and repairs the program fault; the expectation must follow the requirement.
++**TF22 · False** Debugging locates and repairs the program fault; the expectation must follow the requirement. **Corrected:** Debugging changes the faulty code, not the expected output.
+ 
+ **TF23 · True** Unchanged facts persist in this planning model.
+ 
+-**TF24 · False** Rule labels identify rules; they do not specify a priority.
++**TF24 · False** Rule labels identify rules; they do not specify a priority. **Corrected:** R1 and R2 are names only; R2 fires when its conditions hold.
+ 
+ <!--page-->
+ 
+--- 21-Nov/docs/coverage-map.md
++++ 25-Nov/docs/coverage-map.md
+@@ -2,7 +2,7 @@
+ 
+ Team DLLM • Edition 3.0 • 21 November 2026
+ 
+-All section labels refer to the two-chapter guide. Numbers 01–03 identify videos, not chapters. Original six-chapter content is retained using the conversion in module-outline.md.
++All section labels refer to the two-chapter guide. Numbers 01–03 identify videos, not chapters. Original six-chapter content is retained using the conversion in module-outline.md. Video times are minutes:seconds in the named video; per-slide video times are in the presenter notes.
+ 
+ | Guide | Test bank | Slides | Video selection |
+ |---|---|---|---|
+@@ -11,9 +11,9 @@
+ | 1.4 Requirements and validation | TF05–06; MC06; OE01–02 | 5 | 01 10:48 |
+ | 1.5 Tests and updates | TF07–08,21–22; MC07–08,21–22; OE02,07 | 6–8,24 | 01 10:48; 03 00:14–02:05 |
+ | 2.1 Representation | TF09; MC09; OE03 | 9 | 01 02:09; predicate example not selected |
+-| 2.2 Logic | TF10–11; MC10–11; OE03 | 10–11 | 01 03:01; 02 |
+-| 2.3 Chaining | TF12–14,24; MC12–13; OE04 | 12–15 | 01 03:44–07:34; 02 |
++| 2.2 Logic | TF10–11; MC10–11; OE03 | 10–11 | 01 03:01; 02 00:58–01:31 |
++| 2.3 Chaining | TF12–14,24; MC12–13; OE04 | 12–15 | 01 03:44–07:34; 02 01:31–02:07, 04:18 |
+ | 2.4 Search | TF15–16; MC14–15; OE05 | 16–18 | 01 07:34–09:17 |
+ | 2.5 Planning | TF17,23; MC16,23; OE05,08 | 19–20 | 01 08:24; 03 02:05–03:22 |
+ | 2.6 Expert systems | TF18–19; MC17–19; OE06 | 21–23 | 01 09:17–10:48 |
+-| 2.7 Explanation and limits | TF20; MC20,24; OE06,08 | 24–26 | 01 10:48–12:38; 02 |
++| 2.7 Explanation and limits | TF20; MC20,24; OE06,08 | 24–26 | 01 10:48–12:38; 02 02:36, 04:39 |

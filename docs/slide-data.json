@@ -1,0 +1,212 @@
+[
+ {
+  "slide": 1,
+  "title": "Should Mina trust this recommendation?",
+  "clicks": 4,
+  "notes": "TIME: 2 minutes. Opening hook (cut to the chase: no team introduction beyond one sentence).\nSAY: \"Meet Mina. She needs a quiet room to study, and our adviser says: go to Room A. But nobody knows whether Room A is open. Should she trust it?\"\nCLICK 1–3: reveal the three facts one at a time; pause after the third.\nCLICK 4: \"Decide now: should the adviser recommend Room A, refuse it, or ask a question? Show me one, two or three fingers.\"\nEXPECT: a split class; many choose 'recommend'. Do not give the answer: we return to it on slide 33, after building the software and the reasoning.\nWATCH FOR: students treating 'not known to be open' as 'closed', or as 'open'.\nLINKS: Guide \"How to study this guide\"; Video 01 00:19 (same question).\nCREDITS: original Team DLLM artwork, inspired by the look of Persona 5; no game assets."
+ },
+ {
+  "slide": 2,
+  "title": "Today: three things you will be able to do",
+  "clicks": 0,
+  "notes": "TIME: 1 minute. Goals and roadmap; keep it brief.\nSAY: \"By the end you will be able to do three things.\" Read the goals, then point along the route: \"Two chapters. First how software runs and how we test it; then how a rule-based AI reasons. We finish back with Mina.\"\nTRANSITION: \"Let's start with the machine itself.\"\nLINKS: Guide \"What you will learn\"; Video 01 00:48 (route)."
+ },
+ {
+  "slide": 3,
+  "title": "What is inside the computer?",
+  "clicks": 1,
+  "notes": "TIME: 2 minutes. §1.1 Hardware.\nSAY: \"Hardware is the physical equipment, the parts you could touch. Four kinds matter today.\" Point to each panel: \"The processor, or CPU, carries out instructions, billions per second. Main memory, RAM, holds the programs that are running right now. Storage, an SSD or hard drive, keeps files when the power is off. And input and output devices connect us to it.\"\nCLICK 1: \"The key contrast: RAM is fast but volatile; storage is permanent.\"\nASK: \"Your laptop battery dies while you type. What do you lose?\" EXPECT: changes since the last save, because they were only in RAM; the saved file survives on storage.\nWATCH FOR: 'memory' used for both RAM and storage.\nLINKS: Guide §1.1; Test bank TF01, TF25, MC25; Video 01 01:22.\nCREDITS: labelled illustration by Team DLLM (original). Replace with team photographs of real parts when available."
+ },
+ {
+  "slide": 4,
+  "title": "The same parts on a real computer",
+  "clicks": 3,
+  "notes": "TIME: 2 minutes. §1.1 on a real machine (demonstration).\nSETUP: open a terminal in the extracted source folder before class. Offline fallback: this screenshot.\nDO: run python3 examples/my_computer.py (Windows: py -3 examples\\my_computer.py). It prints the processor, RAM, storage and operating system.\nCLICK 1–3: name the three categories as each label appears. \"The CPU, RAM and storage lines are hardware. The operating system is system software: it manages the hardware and shares it between programs. The program we just ran is application software, and it had to ask the operating system for these facts.\"\nASK: \"Which is bigger here, RAM or storage, and why?\" EXPECT: storage, roughly 30 times larger; it is cheaper per gigabyte and permanent.\nLINKS: Guide Lab 1 (§1.1); Test bank TF26, MC02, MC26; examples/my_computer.py.\nCREDITS: screenshot of the team's own program output, captured 26 November 2026."
+ },
+ {
+  "slide": 5,
+  "title": "Hardware, system or application?",
+  "clicks": 4,
+  "notes": "TIME: 2 minutes. Quick sort (whole class, show of hands).\nSAY: \"Hardware, system software or application software? Hands up: one finger for hardware, two for system, three for application.\" Allow 20 seconds per pair.\nCLICK 1–4: reveal each answer after the vote.\nDEBRIEF: the touchscreen is hardware and is both an input and an output device. A printer driver is system software: it lets the operating system control a device, even though you install it yourself. The booking app performs a task for its user, so it is application software, even though it runs on the operating system. The operating system is system software.\nWATCH FOR: 'it runs on the OS, so it is system software' (it is not).\nLINKS: Guide §1.1; Test bank TF01, TF02, TF26, MC01, MC26."
+ },
+ {
+  "slide": 6,
+  "title": "Software turns input into output",
+  "clicks": 4,
+  "notes": "TIME: 2 minutes. §1.2 Input, processing, output.\nSAY: \"Every program takes inputs, processes them and gives outputs. Here is Mina's case.\"\nCLICK 1: input: what she wants and what is known about Room A (its status is unknown).\nCLICK 2: processing: compare what is known with the recommendation rule.\nCLICK 3: output: a question, \"Is Room A open?\"\nCLICK 4: \"A useful output need not be a recommendation. Asking is the correct behaviour when essential information is missing.\"\nASK: \"A weather app gets 18 °C and shows 'Heating on'. Which part is processing?\" EXPECT: comparing 18 °C with the target.\nLINKS: Guide §1.2; Test bank TF03, MC03, MC04; Video 01 01:22."
+ },
+ {
+  "slide": 7,
+  "title": "Inside the CPU: fetch, decode, execute",
+  "clicks": 4,
+  "notes": "TIME: 3 minutes. §1.2 Inside the CPU: the fetch–decode–execute cycle.\nSAY: \"Programs are stored in memory as numbered boxes of instructions, next to their data. Inside the CPU, the control unit directs each step, the ALU does arithmetic, and two small registers matter: the program counter holds the address of the next instruction; the accumulator holds the value being worked on.\"\nCLICK 1: FETCH: \"copy the instruction from the box the program counter names, box 3 here, then add one to the program counter.\"\nCLICK 2: DECODE: \"the control unit works out what 106 means: add the value in box 6.\"\nCLICK 3: EXECUTE: \"the ALU adds 7 to the 5 in the accumulator: 12.\"\nCLICK 4: \"Then it repeats, billions of times a second.\"\nWATCH FOR: confusing the program counter (an address) with the accumulator (a value).\nLINKS: Guide §1.2 and Lab 2; Test bank TF27, TF28, MC27, MC29."
+ },
+ {
+  "slide": 8,
+  "title": "Demo: watch a CPU add 7 + 5",
+  "clicks": 3,
+  "notes": "TIME: 4 minutes. Demonstration: Little Man Computer adds two numbers.\nSETUP: open https://peterhigginson.co.uk/lmc/ (free, no account) or, offline, DLLM_Interactive_Study_Guide.html §1.2. Have examples/lmc_add.txt ready to paste.\nSAY: \"This is a real teaching simulator of a CPU. Watch the program counter and accumulator.\"\nCLICK 1: \"Predict: with inputs 7 then 5, what will the output box show?\" Wait 15 seconds.\nDO: paste, press SUBMIT (\"this assembles the code into numbers: STA first becomes 306, because first is box 6\"), then STEP through. Type 7 and 5 when asked.\nCLICK 2: show the screenshot (the offline fallback, or confirm it matches the live run).\nCLICK 3: answer: output 12. \"Each STEP is one fetch–decode–execute cycle; the program counter rises 0, 1, 2…\"\nEXTENSION: change ADD to SUB, enter 5 then 7: output 2 (second minus first).\nLINKS: Guide Lab 2; Test bank TF29, MC28, OE09; examples/lmc_add.txt.\nCREDITS: LMC simulator by Peter Higginson; screenshot of the team's offline LMC panel (memory boxes 20–99 cropped)."
+ },
+ {
+  "slide": 9,
+  "title": "One algorithm, two forms",
+  "clicks": 2,
+  "notes": "TIME: 2 minutes. §1.3 Algorithm and program.\nSAY: \"An algorithm is a precise plan of steps that finishes. A program is that plan written in a language a computer can run.\" Read the three pseudocode lines: \"Ask if unknown; refuse if closed; otherwise offer.\"\nCLICK 1: show the Python version: \"the same three branches. Only the first branch runs for unknown.\"\nCLICK 2: the definition.\nASK: \"Three precise steps written on paper: algorithm or program?\" EXPECT: algorithm.\nLINKS: Guide §1.3; Test bank TF04, MC05; examples/room_status.py; Video 01 01:22."
+ },
+ {
+  "slide": 10,
+  "title": "From code to something the CPU can run",
+  "clicks": 3,
+  "notes": "TIME: 2 minutes. §1.3 Programming languages and translators.\nSAY: \"The CPU only runs machine code, numbers like 306. So every other language must be translated.\"\nCLICK 1: assembler: \"assembly gives each machine instruction a name; the assembler turns STA first into 306, as SUBMIT did.\"\nCLICK 2: compiler: \"translates the whole program first, then you run the machine-code file. Used for C.\"\nCLICK 3: interpreter: \"translates and runs statement by statement, every time. Python usually works this way.\"\nASK: \"A company wants to sell a ready-to-run file without the source code. Which translator?\" EXPECT: a compiler.\nLINKS: Guide §1.3; Test bank TF30, TF31, MC30, MC31."
+ },
+ {
+  "slide": 11,
+  "title": "Predict: what does it print for “maybe”?",
+  "clicks": 2,
+  "notes": "TIME: 3 minutes. Activity: predict the output (pairs, 45 seconds).\nSAY: \"Here is the program from two slides ago. Predict what it prints for unknown, closed and maybe. Tell your neighbour.\"\nCLICK 1: the real run. unknown and closed behave as designed.\nCLICK 2: \"maybe falls through to ELSE, and the program offers the room. It runs without crashing but gives a wrong answer: that is a logic error. The fix is validation: reject status words the program was not designed for.\"\nEXTENSION (optional demo): delete the colon after the first if and run again: Python reports SyntaxError and no line runs at all.\nLINKS: Guide §1.3 Try it and §1.4; Test bank TF32, OE10; examples/room_status.py.\nCREDITS: real output captured 26 November 2026."
+ },
+ {
+  "slide": 12,
+  "title": "Vague wish or testable requirement?",
+  "clicks": 2,
+  "notes": "TIME: 2 minutes. §1.4 Requirements and validation.\nSAY: \"Before we can test a program we need a requirement we can check. 'Be helpful' cannot be tested: helpful to whom, how would we know?\"\nCLICK 1: the testable version names a condition and an observable result.\nCLICK 2: \"Validation is different: it checks that an input is acceptable, for example not both open and closed. An acceptable input can still be wrong about the real world.\"\nASK: \"Validation accepts 'open'. Is the room really open?\" EXPECT: not necessarily.\nLINKS: Guide §1.4, Activity A; Test bank TF05, TF06, MC06; Video 01 10:48."
+ },
+ {
+  "slide": 13,
+  "title": "Decide the expected result before you run",
+  "clicks": 4,
+  "notes": "TIME: 3 minutes. §1.5 A test needs an expected result; three kinds of test data.\nSAY: \"A test case pairs an input with an expected result, written from the requirement before you run anything. Otherwise you will just accept whatever the program prints.\"\nCLICK 1–4: reveal each case and say its expected result.\nSAY: \"Good test plans use normal data, boundary data at the edges, and invalid data that must be rejected. The update case checks a change, which is where stale results hide.\"\nASK: \"A field accepts 1 to 100. Classify 50, 100 and 150.\" EXPECT: normal, boundary, invalid.\nLINKS: Guide §1.5; Test bank TF07, TF33, MC32, OE01; Video 03 00:14."
+ },
+ {
+  "slide": 14,
+  "title": "Can a passing test hide a bug?",
+  "clicks": 3,
+  "notes": "TIME: 4 minutes. Activity: can a passing test hide a bug? (pairs, 45 seconds)\nSAY: \"The form must accept 1 to 4 seats. The code accepts 0 to 4. Testing with 2 seats passes. Which single input would expose the bug?\"\nCLICK 1: the number line: required range in red, faulty code range underneath.\nCLICK 2: real run of seat_check.py: one FAIL line.\nCLICK 3: answer: 0. \"Test both sides of each boundary: 0, 1, 4 and 5. Debugging changes the code, 0 to 1; then regression testing re-runs every case.\"\nWATCH FOR: 'debugging' meaning changing the expected result until the test passes.\nDEMO OPTION: edit accept() in examples/seat_check.py and re-run: all pass.\nLINKS: Guide §1.5 worked example; Test bank TF21, TF22, MC21, MC22, OE07; Video 03 00:29–01:47."
+ },
+ {
+  "slide": 15,
+  "title": "Three kinds of fault",
+  "clicks": 4,
+  "notes": "TIME: 2 minutes. §1.5 Three kinds of fault.\nSAY: \"Faults come in three kinds, and each is found differently.\"\nCLICK 1: syntax: breaks the language's rules, so the program will not start. The missing colon.\nCLICK 2: runtime: the program starts, then stops, for example opening a file that is not there or dividing by zero.\nCLICK 3: logic: it runs to the end but gives the wrong answer, like offering a room for 'maybe'.\nCLICK 4: \"Only comparing actual results with expected ones finds logic errors. That is why we write expectations first.\"\nASK: \"A program stops when it divides a total by a count of zero. Which kind?\" EXPECT: runtime.\nLINKS: Guide §1.5; Test bank TF32, MC33, OE10."
+ },
+ {
+  "slide": 16,
+  "title": "Test the change, not just one state",
+  "clicks": 2,
+  "notes": "TIME: 2 minutes. §1.5 Test the change, not only one state.\nSAY: \"Here are two real runs of our adviser. Yesterday Room A was open and it was recommended. Today it is closed.\"\nCLICK 1: \"The adviser recomputes from today's facts, so the recommendation disappears.\"\nCLICK 2: \"A program that saved yesterday's answer would pass the first test and fail this one. One passing test checks one state; an update test checks a transition.\"\nASK: \"Why can't the open-room test reveal a stale result?\" EXPECT: it never changes the input.\nLINKS: Guide §1.5 Activity B; Test bank TF08, MC07, MC08, OE02; Video 01 10:48.\nCREDITS: real output of examples/study_space_adviser.py, captured 26 November 2026."
+ },
+ {
+  "slide": 17,
+  "title": "From instructions to reasoning",
+  "clicks": 0,
+  "notes": "TIME: 1 minute. Transition to Chapter 2.\nSAY: \"So far the program followed instructions someone wrote for each case. Symbolic AI writes down knowledge itself, as symbols, facts and rules, and lets a program reason with it. The question changes from 'what does the code do?' to 'what can the system conclude, and why?'\"\nLINKS: Guide Chapter 2 introduction (§2.1); Video 01 02:09."
+ },
+ {
+  "slide": 18,
+  "title": "A predicate fixes what each position means",
+  "clicks": 3,
+  "notes": "TIME: 3 minutes. §2.1 Facts, rules and predicates.\nSAY: \"A fact states something about this case. A predicate names a relation, and each argument position has a fixed meaning. In Enrolled, the first position is a person and the second a course.\"\nCLICK 1: the position labels.\nCLICK 2: \"Swap them and the claim changes: now a course is in the person slot.\"\nCLICK 3: a rule with a variable. \"Substitute Mina for x; the condition matches the fact, so the rule supports CanReadNotes(Mina). It says nothing about who teaches.\"\nASK: \"Is Enrolled(Mina, AI101) a fact or a rule?\" EXPECT: a fact.\nLINKS: Guide §2.1; Test bank TF09, MC09, OE03; Video 01 02:09."
+ },
+ {
+  "slide": 19,
+  "title": "Demo: ask a Prolog knowledge base",
+  "clicks": 3,
+  "notes": "TIME: 4 minutes. Demonstration: ask a Prolog knowledge base.\nSETUP: open https://swish.swi-prolog.org (free, no account), choose Program, paste examples/room_rules.pl. Offline fallback: the answers on this slide, checked with the team's tests.\nSAY: \"Prolog is a language of facts, rules and questions. :- means if, a comma means and, capital letters are variables.\"\nDO: run ?- can_read_notes(Who). CLICK 1: Who = mina, then Next gives lee.\nCLICK 2: \"Predict: ?- open(room_b). Nothing in the program mentions room_b.\"\nCLICK 3: false. \"False means 'cannot be proved from this program'. That is the closed-world assumption. It does NOT mean the room is known to be closed. Our adviser makes the opposite choice: it treats missing status as unknown and asks.\"\nLINKS: Guide §2.1 Lab 3; Test bank TF34, TF35, MC34, MC35, MC36, OE11; examples/room_rules.pl.\nCREDITS: SWISH by the SWI-Prolog project."
+ },
+ {
+  "slide": 20,
+  "title": "How conditions combine",
+  "clicks": 2,
+  "notes": "TIME: 2 minutes. §2.2 How conditions combine.\nSAY: \"AND needs both inputs; inclusive OR needs at least one, including both; NOT reverses a known value.\"\nASK FIRST: \"A is true, B is false. What is A AND B?\" EXPECT: false.\nCLICK 1: reveal the remaining rows.\nCLICK 2: \"Inclusive OR is true when both are true. And this table is about known values. A missing fact is not a row in it.\"\nLINKS: Guide §2.2, Activity C; Test bank TF10, MC10; Video 01 03:01; Video 02 00:58."
+ },
+ {
+  "slide": 21,
+  "title": "Two reasoning traps",
+  "clicks": 3,
+  "notes": "TIME: 2 minutes. §2.2 Two reasoning traps.\nCLICK 1: \"Trap one: reversing a rule. IF student THEN library access. Lee has access. Is Lee a student? Not necessarily: visitors and staff may also have access. The rule runs from condition to conclusion only.\"\nCLICK 2: \"Trap two: treating unknown as false. No 'open' fact does not mean 'closed'.\"\nCLICK 3: \"When support is missing, ask; don't assume.\"\nLINKS: Guide §2.2 Common exam mistake; Test bank TF11, TF14, MC11; Video 01 04:34."
+ },
+ {
+  "slide": 22,
+  "title": "Forward chaining: start with facts",
+  "clicks": 3,
+  "notes": "TIME: 3 minutes. §2.3 Forward chaining.\nSAY: \"Two rules. R1: quiet AND solo gives suitable. R2: suitable AND open gives recommend. Forward chaining starts with the facts: quiet, solo, open.\"\nCLICK 1: \"R1's conditions both hold: add suitable.\"\nCLICK 2: \"R2 now has suitable and open: add recommend.\"\nCLICK 3: \"No rule adds anything new: stop. The recommendation was derived, not given.\"\nWATCH FOR: 'R2 has priority because 2 > 1'. Labels are names, not priorities.\nLINKS: Guide §2.3; Test bank TF12, TF24, MC12; Video 01 03:44; Video 02 01:31."
+ },
+ {
+  "slide": 23,
+  "title": "Backward chaining: start with a goal",
+  "clicks": 4,
+  "notes": "TIME: 2 minutes. §2.3 Backward chaining.\nSAY: \"Backward chaining starts with a goal: can we support recommend?\"\nCLICK 1: \"R2 concludes it, so its conditions become subgoals: suitable and open.\"\nCLICK 2: \"suitable comes from R1: subgoals quiet and solo.\"\nCLICK 3: \"Check them against the facts. The goal is supported only if every subgoal is.\"\nCLICK 4: \"Prolog answers queries exactly this way. And the goal is never assumed true just because we want it.\"\nLINKS: Guide §2.3; Test bank TF13, TF36, MC13; Video 01 05:17."
+ },
+ {
+  "slide": 24,
+  "title": "Your move: be the inference engine",
+  "clicks": 0,
+  "notes": "TIME: 4 minutes. Activity: be the inference engine (pairs; 90 seconds).\nSAY: \"Same two rules. For each case, write what is added and in what order, and name the first missing condition if the chain stops.\"\nOPTIONAL DEMO after the pause: the forward-chaining simulator in DLLM_Interactive_Study_Guide.html §2.3 (screenshot shows case B).\nDo not reveal answers here: the debrief is on the next slide.\nLINKS: Guide Activity D; Test bank OE04; Video 01 05:57 (same activity, debrief at 06:45); Video 02 04:18."
+ },
+ {
+  "slide": 25,
+  "title": "Debrief: find the first missing condition",
+  "clicks": 4,
+  "notes": "TIME: 2 minutes. Debrief.\nCLICK 1: A: R1 adds suitable, R2 adds recommend.\nCLICK 2: B: R1 adds suitable; R2 lacks open. The adviser should ask \"Is the room open?\"\nCLICK 3: C: R1 lacks quiet, so nothing follows.\nCLICK 4: \"Missing support for a conclusion is not evidence for its opposite. In B we do not conclude 'closed'.\"\nASK: \"Who chose 'closed' for B? Why is that tempting?\"\nLINKS: Guide Activity D answer; Test bank TF14, OE04."
+ },
+ {
+  "slide": 26,
+  "title": "Search: what is examined vs the path",
+  "clicks": 5,
+  "notes": "TIME: 4 minutes. §2.4 Breadth-first search.\nSAY: \"States are situations; edges are actions. BFS uses a queue: first in, first out. We add A before B, and test for the goal when a state is removed.\"\nCLICK 1–4: one removal per click; say the queue aloud.\nCLICK 5: \"The order examined is S, A, B, G, but that is not a path: there is no edge from A to B. The path comes from parent links: S to A to G.\"\nASK: \"What path would DFS find if it explored B first?\" EXPECT: S, B, C, G.\nLINKS: Guide §2.4; Test bank TF15, MC14, OE05; Video 01 07:34; examples/search_demo.py."
+ },
+ {
+  "slide": 27,
+  "title": "Different strategies, different paths",
+  "clicks": 4,
+  "notes": "TIME: 3 minutes. §2.4 Different strategies, different paths.\nCLICK 1: BFS explores level by level and finds the fewest-actions path, S-A-G.\nCLICK 2: DFS following B first goes deep: S-B-C-G.\nCLICK 3: ASK: \"If the A route takes 10 minutes per edge and the B route 1 minute per edge, which is faster?\" EXPECT: B, 3 minutes against 20. Fewest steps is not least time.\nCLICK 4: informed search: \"A* uses an estimate of the remaining distance to decide what to explore next; BFS and DFS ignore the goal's direction.\"\nLINKS: Guide §2.4 Try it; Test bank TF16, TF37, MC15, MC37; Video 01 08:24.\nCREDITS: still from Team DLLM Video 01 at 07:34."
+ },
+ {
+  "slide": 28,
+  "title": "Can Plug run first?",
+  "clicks": 3,
+  "notes": "TIME: 4 minutes. §2.5 Planning (prediction + demonstration).\nSAY: \"A plan is an ordered list of actions. Each action has preconditions that must hold before it runs, and effects that change the state. Start: at the entrance, desk free, socket working.\"\nCLICK 1: \"Can Plug run first?\" 20 seconds.\nCLICK 2: \"No: at_desk is missing. Walk first; it adds at_desk and removes at_entrance; the socket fact stays.\"\nCLICK 3: the real plan checker without socket_working: Walk runs; Plug is blocked. \"Missing information does not prove the socket is broken: ask.\"\nDEMO: python3 examples/plan_checker.py --without socket_working walk plug\nLINKS: Guide §2.5 Activity E; Test bank TF17, TF23, MC16, MC23, OE08; Video 03 02:05–03:22."
+ },
+ {
+  "slide": 29,
+  "title": "Inside an expert system",
+  "clicks": 5,
+  "notes": "TIME: 3 minutes. §2.6 Parts of an expert system.\nCLICK 1–4: build the four parts: the knowledge base stores general rules; working memory holds this case's facts and derived facts; the inference engine matches rules and adds conclusions; the interface collects inputs and shows the result and explanation.\nCLICK 5: real example. \"MYCIN, Stanford, 1970s: about 600 IF–THEN rules to identify bacteria in blood infections and suggest antibiotics, and it could explain which rules it used. In tests it compared well with specialists, but it was never used in routine care. Expert systems work in narrow domains; collecting rules is slow (the knowledge-acquisition bottleneck); they fail on cases the rules do not cover.\"\nLINKS: Guide §2.6; Test bank TF19, TF38, MC17, MC38; Video 01 09:17."
+ },
+ {
+  "slide": 30,
+  "title": "A need is not a room property",
+  "clicks": 3,
+  "notes": "TIME: 3 minutes. §2.6 Learner needs vs room properties.\nSAY: \"Now drop the quiet-room assumption. R4 combines Mina's needs; R5 needs actual room properties.\"\nCLICK 1: R4 fires with quiet and power.\nCLICK 2: in this case open_A is missing, so R5 cannot fire and the adviser asks whether Room A is open (simulator screenshot).\nCLICK 3: \"Wanting quiet does not make a room quiet: quiet_A must be supplied separately. And if open_A and closed_A are both given, validation rejects the input before any rule runs.\"\nLINKS: Guide §2.6 Activity F; Test bank TF18, MC18, MC19, OE06; Video 01 10:00.\nCREDITS: screenshot of the team's expert-system simulator."
+ },
+ {
+  "slide": 31,
+  "title": "A correct trace can use a stale fact",
+  "clicks": 3,
+  "notes": "TIME: 2 minutes. §2.7 What an explanation can and cannot show.\nCLICK 1: \"Yesterday's trace: open_A, then R5, then recommend_A. Logically correct.\"\nCLICK 2: \"Today Room A is closed. Recompute from today's facts; R5 now lacks open_A. Keeping yesterday's answer would be the stale-result fault from Chapter 1.\"\nCLICK 3: \"A trace shows support inside the model. It cannot prove the input is true or current. A useful improvement: show when a room fact was last checked.\"\nLINKS: Guide §2.7; Test bank TF20, MC20, MC24; Video 01 10:48; Video 02 04:39."
+ },
+ {
+  "slide": 32,
+  "title": "Can a 1966 chatbot fool you?",
+  "clicks": 3,
+  "notes": "TIME: 4 minutes. §2.8 ELIZA: rules that imitate conversation (prediction).\nSAY: \"In 1966 Joseph Weizenbaum wrote ELIZA: it finds a keyword pattern, picks a reply template, and swaps pronouns. Rules are tried in order; the first match wins.\"\nCLICK 1: \"Predict its reply to 'I am tired because of exams'.\" 20 seconds.\nCLICK 2: answer: rule 2, I am, is tried before rule 3, because: \"How long have you been tired because of exams?\"\nCLICK 3: \"People felt ELIZA understood them. Reading understanding into pattern matching is the ELIZA effect. Modern chatbots learn from text: far more fluent, and harder to explain rule by rule.\"\nDEMO: python3 examples/eliza_mini.py, the ELIZA panel in the interactive guide, or https://web.njit.edu/~ronkowit/eliza.html.\nLINKS: Guide §2.8 Lab 4; Test bank TF39, TF40, MC39, MC40, OE12.\nCREDITS: screenshot of the team's mini ELIZA panel; online ELIZA hosted at NJIT."
+ },
+ {
+  "slide": 33,
+  "title": "Back to Mina",
+  "clicks": 4,
+  "notes": "TIME: 3 minutes. The answer to the opening question (save the best for last).\nSAY: \"Back to Mina. Everything we built answers her question.\"\nCLICK 1: software: missing status, so the right output is a question.\nCLICK 2: AI: R2 lacks open, so no recommendation, and not 'closed' either.\nCLICK 3: testing: when Room A changes, recompute; never keep yesterday's answer.\nCLICK 4: \"So the adviser should ask: is Room A open? Who voted 'ask' at the start? A confident answer is not the same as a supported one.\"\nLINKS: Guide §§1.2, 2.3, 2.7; Test bank OE01, OE04; Video 01 11:49."
+ },
+ {
+  "slide": 34,
+  "title": "Remember this, then practise",
+  "clicks": 0,
+  "notes": "TIME: 2 minutes. Takeaways and next steps.\nSAY: \"Three things to remember.\" Read the takeaways. Then: \"To practise, start with the guide's labs. Each one runs a real program or website, with a paper route. Then try the test bank: every question stands alone. The videos show the reasoning step by step.\"\nLINKS: Guide Labs 1–4 and Activities A–F; DLLM_Final_Test_Bank (TF01–TF40, MC01–MC40, OE01–OE12); Videos 01–03; DLLM_Interactive_Study_Guide.html."
+ },
+ {
+  "slide": 35,
+  "title": "Go further: resources and credits",
+  "clicks": 0,
+  "notes": "TIME: shown while taking questions.\nSAY: \"These resources go further. Each is linked from the guide's reference list with what to read and which section it supports.\"\nRESOURCES: Little Man Computer (Peter Higginson) for §1.2; SWISH (SWI-Prolog project) for §2.1; ELIZA (NJIT) for §2.8; Harvard CS50x Lecture 0 for §1.3; UC Berkeley CS188 textbook, propositional logic, forward chaining and uninformed search, for §§2.2–2.4; Poole and Mackworth §8.2 for §2.5; CLIPS User's Guide chapters 1–2 for §2.6.\nCREDITS: all diagrams, illustrations and screenshots are original Team DLLM material (AI-assisted, documented in ai-use.md); screenshots show the team's own programs and simulators; video stills from the team's Video 01. Visual style inspired by Persona 5; no game assets are used. Background music in the videos is original."
+ }
+]
