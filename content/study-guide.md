@@ -629,7 +629,7 @@ No pattern matches            →  Reply: Please go on.
 
 ### Lab 4 • Find the limits of ELIZA {#lab-4}
 
-**About the platform:** a free JavaScript version of ELIZA (written by Michael Wallace and enhanced by George Dunlop) runs at [web.njit.edu/~ronkowit/eliza.html](https://web.njit.edu/~ronkowit/eliza.html), with no account.
+**About the platform:** a free JavaScript version of ELIZA (written by Michael Wallace and enhanced by George Dunlop) runs at [web.njit.edu/~ronkowit/eliza.html](https://anthay.github.io/eliza.html), with no account.
 
 Offline, use the ELIZA panel in DLLM_Interactive_Study_Guide.html (§2.8) or `python3 examples/eliza_mini.py`. Both use the four rules in examples/eliza_mini.py, so their replies are fully predictable.
 
