@@ -28,7 +28,7 @@ Chapter 1 looks at that adviser as **software**: the computer it runs on, how a 
 1. Open [the study guide](content/study-guide.md) and read "How to study this guide" (a few minutes).
 2. Do **Lab 1** in §1.1: run `python3 examples/my_computer.py` to see your own computer's processor, memory and storage. No computer? The lab gives a phone or paper route.
 3. Work through Chapter 1, then Chapter 2, in order. In each section, read the explanation and worked example, then do the activity or lab. Predict first, then follow the **Check your work** link to the answers at the back of the guide.
-4. Practise with [the test bank](content/practice-bank.md): 40 true/false, 40 multiple-choice and 12 extended-response questions, all self-contained, with the answer key after the questions.
+4. Practise with [the test bank](content/test-bank.md): 40 true/false, 40 multiple-choice and 12 extended-response questions, all self-contained, with the answer key after the questions.
 5. Use [the coverage map](docs/coverage-map.md) to jump from any guide section to its slides, test-bank questions and video timestamps.
 6. Before an exam, use the recall sheet and glossary at the end of the guide.
 
