@@ -109,7 +109,7 @@ Python 3 is the only requirement (free from [python.org](https://www.python.org/
 | Activity C, §2.2 | `python3 examples/truth_table.py` |
 | Try it, §2.4 | `python3 examples/search_demo.py` (add `dfs` for depth-first) |
 | Activity E, §2.5 | `python3 examples/plan_checker.py --without socket_working walk plug` |
-| Lab 4, §2.8 | `python3 examples/eliza_mini.py`, or the [online ELIZA](https://web.njit.edu/~ronkowit/eliza.html) |
+| Lab 4, §2.8 | `python3 examples/eliza_mini.py`, or the [online ELIZA](https://github.com/haochenhere/csai-project) |
 
 The three websites are free and need no account. If one is unavailable, use the matching panel in the interactive study guide, or the expected results in the guide's answers section. Every activity also has a paper route, and examples/outputs/ holds the captured output of every program. To check that all programs still give the results printed in the guide and test bank: `python3 -m unittest discover -s tests -v`.
 
