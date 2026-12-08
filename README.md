@@ -60,7 +60,7 @@ Each chapter ends with a quick check, and every task has an explained answer in 
 |---|---|---|
 | Study guide (Markdown) | [content/study-guide.md](content/study-guide.md) | The complete module: explanations, worked examples, labs, activities, answers, glossary, references |
 | Study guide (PDF) | DLLM_Final_Markdown_Content.pdf, next to this source folder | Reading or printing the rendered guide, with clickable contents and links |
-| Test bank | [content/practice-bank.md](content/practice-bank.md) | Exam-style practice; the Word version is in the Study Guide and Test Bank submission |
+| Test bank | [content/practice-bank.md](content/test-bank.md) | Exam-style practice; the Word version is in the Study Guide and Test Bank submission |
 | Module outline | [content/module-outline.md](content/module-outline.md) | The learning sequence, prior knowledge and outcomes per chapter |
 | Coverage map | [docs/coverage-map.md](docs/coverage-map.md) | Which slides, questions and video segments go with each section |
 | Example programs | [examples/](examples/README.md) | The programs and files the labs and activities use, with captured output |
